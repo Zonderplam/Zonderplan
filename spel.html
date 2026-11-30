@@ -329,6 +329,9 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
 .hrow{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bar);border:2px solid var(--line);border-radius:12px;margin-bottom:6px}
 .hrow b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;background:var(--soft)}
 .hrow.w b{background:var(--good)}.hrow.l b{background:var(--bad)}
+.hrow{flex-wrap:wrap}.hdk{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 2px 38px;border-top:1px solid var(--line);margin-top:2px}
+.hdk small{display:block;font-size:11px;color:var(--soft);font-weight:700;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tdeck{display:flex;gap:3px}.tdeck i{width:28px;height:36px;border-radius:5px;background:#333 center/cover;border:2px solid var(--rc);flex:none}
 .hrow span{flex:1;min-width:0;font-weight:800}.hrow small{display:block;font-weight:600;color:var(--soft);font-size:12px}.hrow em{font-style:normal;font-weight:900;color:var(--soft)}
 .toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);background:rgba(10,20,6,.95);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;z-index:40;transition:transform .3s cubic-bezier(.2,1.3,.4,1);max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
@@ -366,7 +369,7 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
     <button class="btn" id="bJoinRef">Meedoen als scheids</button>
     <button class="btn" id="bResume" style="display:none"></button>
     <a class="link" href="./" style="text-align:center">← Terug naar Zonderplan</a>
-    <p class="small" style="text-align:center;margin:0;opacity:.6">Versie 30 nov 12:40</p>
+    <p class="small" style="text-align:center;margin:0;opacity:.6">Versie 30 nov 12:50</p>
   </div>
 </section>
 
@@ -374,7 +377,7 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
 <section class="scr" id="sCards">
   <div class="top"><button class="ib" id="bCardsBack" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="cTitle" style="flex:1;font-size:34px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mijn kaarten</h1><div class="small" id="cCount"></div></div>
   <div class="cscroll" id="cBody"></div>
-  <p class="small" style="text-align:center;margin:4px 0 0;opacity:.6">Versie 30 nov 12:40</p>
+  <p class="small" style="text-align:center;margin:4px 0 0;opacity:.6">Versie 30 nov 12:50</p>
 </section>
 
 <!-- spelers -->
@@ -617,7 +620,7 @@ async function act(fn){
 function subscribe(code){
  unsub.forEach(f=>f());unsub=[];const {F,db}=FB;
  const lost=e=>{console.warn(e);toast(e&&e.code==='permission-denied'?'Geen toegang tot dit potje: check de Firestore-regels':'Verbinding weg, opnieuw verbinden…');clearTimeout(S.reTimer);S.reTimer=setTimeout(()=>{if(S.g&&S.g.code===code&&mode==='online')subscribe(code)},3000)};
- unsub.push(F.onSnapshot(F.doc(db,'games',code),s=>{if(!s.exists())return;S.g=s.data();if(S.g.ref===user.uid)S.me=S.g.players[0];try{onState()}catch(e){console.warn(e);render()}maybeSendDeck();if(S.g.phase==='over')claimChest(S.g)},lost));
+ unsub.push(F.onSnapshot(F.doc(db,'games',code),s=>{if(!s.exists())return;S.g=s.data();if(S.g.ref===user.uid)S.me=S.g.players[0];try{onState()}catch(e){console.warn(e);render()}maybeSendDeck();if(S.g.phase==='over'){revealDeck(S.g);claimChest(S.g)}},lost));
  unsub.push(F.onSnapshot(F.doc(db,'games',code,'hands',user.uid),s=>{S.h=s.exists()?s.data():{deck:[],placed:{}};render()},lost));
 }
 // ben ik de scheids van dit potje? (alleen online)
@@ -923,10 +926,17 @@ function homeBadge(){const b=$('bCards');if(!b)return;const n=(PROF&&PROF.chests
 function maybeSendDeck(){const g=S.g;if(mode!=='online'||!g||g.phase!=='decks'||!user||REF()||!g.players.includes(user.uid)||(g.ready&&g.ready[user.uid]))return;
  if(!PROF||(PROF.deck||[]).length<DECK)return;const key=g.code+':'+g.created;if(S.deckSent===key)return;S.deckSent=key;
  act((g2,h,u)=>A_ownDeck(g2,h,u,PROF.deck)).then(ok=>{if(!ok)S.deckSent=null})}
+// na het potje: laat je deck zien, zodat het bij de uitslag van allebei de spelers komt te staan
+function revealDeck(g){if(mode!=='online'||!user||REF()||!g.players.includes(user.uid)||(g.decks&&g.decks[user.uid]))return;const key=g.code+':'+g.created;S.deckShown=S.deckShown||{};if(Date.now()-(S.deckShown[key]||0)<2500){clearTimeout(S.revT);S.revT=setTimeout(()=>{if(S.g&&S.g.phase==='over')revealDeck(S.g)},2600);return}S.deckShown[key]=Date.now();
+ act((g2,h,u)=>{if(g2.phase!=='over')return;g2.decks=g2.decks||{};g2.decks[u]=(h.deck||[]).slice(0,DECK)})}
 async function claimChest(g){if(!PROF||!user||REF()||!g.players.includes(user.uid))return;const key=g.code+':'+g.created;
- if(S.claiming===key||(PROF.claimed||[]).includes(key))return;S.claiming=key;
+ if(S.claiming===key||(PROF.claimed||[]).includes(key))return;
+ // even wachten tot allebei de decks bekend zijn (die laten de spelers na het potje zien), max 8 seconden
+ const both=g.decks&&g.players.every(x=>g.decks[x]);S.overAt=S.overAt||{};S.overAt[key]=S.overAt[key]||Date.now();
+ if(!both&&Date.now()-S.overAt[key]<8000){clearTimeout(S.claimT);S.claimT=setTimeout(()=>{if(S.g&&S.g.phase==='over')claimChest(S.g)},8300);return}
+ S.claiming=key;
  const P=JSON.parse(JSON.stringify(PROF)),won=g.winner===user.uid;P.claimed=[...(P.claimed||[]),key].slice(-40);P.games=(P.games||0)+1;if(won)P.wins=(P.wins||0)+1;
- const o=other(g,user.uid);P.hist=[...(P.hist||[]),{d:Date.now(),vs:g.names[o]||'?',r:!g.winner?'d':won?'w':'l',m:g.deckMode||'draft',lv:[g.lives[user.uid]||0,g.lives[o]||0],t:!!g.timeup}].slice(-25);P.chests=P.chests||[];
+ const o=other(g,user.uid);const D=g.decks||{};P.hist=[...(P.hist||[]),{d:Date.now(),vs:g.names[o]||'?',r:!g.winner?'d':won?'w':'l',m:g.deckMode||'draft',lv:[g.lives[user.uid]||0,g.lives[o]||0],t:!!g.timeup,md:D[user.uid]||(S.h&&S.h.deck||[]).slice(0,DECK),od:D[o]||null}].slice(-25);P.chests=P.chests||[];
  let msg;if(P.chests.length<CHEST_SLOTS){const t=won?'gold':'wood';P.chests.push({id:rid(),type:t,from:g.code});msg=`Je kreeg een ${CHEST[t].n}! Open hem bij Mijn kaarten.`}else msg='Geen kist: je 4 kistenplekken zijn vol. Open eerst een kist.';
  try{await saveProf(P);setTimeout(()=>toast(msg),3200)}catch(e){console.warn(e);S.claiming=null}}
 function newOv(){const o=(g,v,l,d)=>`<button class="opt ${NEWC[g]===v?'on':''}" data-nc="${g}:${v}" aria-pressed="${NEWC[g]===v}"><b>${l}</b><span>${d}</span></button>`;
@@ -970,7 +980,9 @@ $('bCards').onclick=()=>{show('sCards');renderCards()};
 $('bCardsBack').onclick=()=>{if(S.viewProf){S.viewProf=null;openPlayers()}else goHome()};
 $('bCards').addEventListener('click',()=>{S.viewProf=null;renderCards()},true);
 function histHTML(P){const H=[...(P.hist||[])].reverse().slice(0,10);if(!H.length)return '<p class="small" style="margin:0 2px">Nog geen uitslagen.</p>';
- return H.map(h=>`<div class="hrow ${h.r}"><b>${h.r==='w'?'W':h.r==='l'?'V':'G'}</b><span>${h.r==='w'?'Gewonnen':h.r==='l'?'Verloren':'Gelijkspel'} tegen ${esc(h.vs)}<small>${new Date(h.d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} · ${h.m==='own'?'Eigen deck':'Keuzegevecht'}${h.t?' · tijd op':''}</small></span><em title="levens">${(h.lv||[]).join(' - ')}</em></div>`).join('')}
+ const mine=!S.viewProf,me=mine?'Jouw deck':'Deck van '+esc(P.name||'speler');
+ const dk=a=>a&&a.length?`<div class="tdeck">${a.filter(k=>CARDS[k]).map(k=>`<i style="${img(k)};--rc:${TCOL[tier(k)]}" title="${esc(CARDS[k].n)}" role="img" aria-label="${esc(CARDS[k].n)}"></i>`).join('')}</div>`:'<div class="small" style="font-size:11px">onbekend</div>';
+ return H.map(h=>`<div class="hrow ${h.r}"><b>${h.r==='w'?'W':h.r==='l'?'V':'G'}</b><span>${h.r==='w'?'Gewonnen':h.r==='l'?'Verloren':'Gelijkspel'} tegen ${esc(h.vs)}<small>${new Date(h.d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} · ${h.m==='own'?'Eigen deck':'Keuzegevecht'}${h.t?' · tijd op':''}</small></span><em title="levens">${(h.lv||[]).join(' - ')}</em>${h.md||h.od?`<div class="hdk"><div><small>${me}</small>${dk(h.md)}</div><div><small>Deck van ${esc(h.vs)}</small>${dk(h.od)}</div></div>`:''}</div>`).join('')}
 // alle spelers van het Zonderbord-spel
 async function openPlayers(){show('sPlayers');$('plBody').innerHTML='<p class="small" style="text-align:center;margin-top:40px">Spelers laden…</p>';
  try{const qs=await FB.F.getDocs(FB.F.collection(FB.db,'zbprofiles'));const L=[];qs.forEach(d=>L.push({uid:d.id,...d.data()}));
