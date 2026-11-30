@@ -261,6 +261,29 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
 .refbar{text-align:center;background:var(--bar);border:2px solid var(--gold);border-radius:14px;padding:10px 12px;font-weight:800;margin-top:8px}
 .refbar small{display:block;color:var(--soft);font-weight:600;font-size:13px}
 .rtag{display:inline-block;background:var(--gold);color:#2a1800;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900;margin-left:6px;vertical-align:2px}
+/* verzameling + kisten */
+.cscroll{flex:1;overflow-y:auto;padding:6px 2px 24px;-webkit-overflow-scrolling:touch}
+.csec{font:400 26px/1 "Patrick Hand",cursive;color:var(--gold);margin:18px 2px 8px}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cgrid>button{position:relative;display:block;width:100%}
+.cgrid .kc{width:100%}
+.lockd .kc{filter:grayscale(1) brightness(.38)}
+.lockd::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:26px;z-index:3}
+.indeck{position:absolute;top:-6px;right:-4px;background:var(--me);color:#06223f;font:900 10px Nunito,sans-serif;border-radius:999px;padding:2px 7px;z-index:3;box-shadow:0 0 0 2px var(--bg)}
+.chests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cslot{background:var(--bar);border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:800;line-height:1.2}
+.cslot.empty{border-style:dashed;color:var(--soft)}
+.cslot .open{background:var(--gold);color:#2a1800;border-radius:999px;padding:3px 10px;font-weight:900;font-size:12px}
+.cstats{display:flex;gap:8px;margin-top:6px}.cstats div{flex:1;background:var(--bar);border:2px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:12px;color:var(--soft)}.cstats b{display:block;font:900 22px Nunito,sans-serif;color:var(--gold)}
+.cbadge{background:var(--bad);color:#fff;border-radius:999px;padding:1px 8px;font-size:13px;font-weight:900}
+.chest{width:58px;height:48px;position:relative;margin:0 auto;border-radius:10px 10px 7px 7px;background:linear-gradient(180deg,#b9773a 0 42%,#3a2410 42% 48%,#8a5527 48%);border:3px solid #3a2410;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.chest::after{content:"";position:absolute;left:50%;top:30%;width:12px;height:14px;margin-left:-6px;border-radius:3px;background:#f5d76e;border:2px solid #3a2410}
+.chest.gold{background:linear-gradient(180deg,#ffe07a 0 42%,#6b4a05 42% 48%,#e0a51a 48%);border-color:#6b4a05;box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 16px rgba(245,179,36,.55)}
+.chest.big{width:150px;height:124px;border-width:5px;border-radius:22px 22px 14px 14px}.chest.big::after{width:28px;height:34px;margin-left:-14px}
+.shakec{animation:shakec .3s infinite}@keyframes shakec{25%{transform:rotate(-7deg) scale(1.04)}75%{transform:rotate(7deg) scale(1.04)}}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px}
+.opt b{display:block;font-weight:900}.opt span{font-size:13px;color:var(--soft);line-height:1.3;display:block}
+.opt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--bg))}.opt.on b{color:var(--gold)}
 .toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);background:rgba(10,20,6,.95);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;z-index:40;transition:transform .3s cubic-bezier(.2,1.3,.4,1);max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 @media(max-height:650px){.mc{max-width:68px}.board{width:min(100%,calc((100dvh - 250px) * .8))}}
@@ -291,11 +314,18 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
   <div class="hero"><div class="logo">Zonder<b>bord</b></div><div class="chk"></div></div>
   <div class="stack">
     <button class="btn gold" id="bNew">Nieuw potje</button>
+    <button class="btn" id="bCards">🃏 Mijn kaarten</button>
     <div style="display:flex;gap:8px"><input id="iCode" maxlength="4" placeholder="CODE" autocomplete="off" style="text-transform:uppercase;letter-spacing:6px;text-align:center"><button class="btn" id="bJoin" style="width:46%">Meedoen</button></div>
     <button class="btn" id="bJoinRef">Meedoen als scheids</button>
     <button class="btn" id="bResume" style="display:none"></button>
     <a class="link" href="./" style="text-align:center">← Terug naar Zonderplan</a>
   </div>
+</section>
+
+<!-- verzameling -->
+<section class="scr" id="sCards">
+  <div class="top"><button class="ib" id="bCardsBack" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="flex:1;font-size:34px;color:var(--ink)">Mijn kaarten</h1><div class="small" id="cCount"></div></div>
+  <div class="cscroll" id="cBody"></div>
 </section>
 
 <!-- waiting -->
@@ -374,7 +404,7 @@ const KEYS=Object.keys(CARDS),DECK=4,LIVES=3,WALL=2,DRINK_S=30,TURN_S=30;
 /* extra's: w = als de kaart een gevecht wint, f = als de kaart de finish haalt */
 const FX={dktje:{w:'give5'},lillenn:{w:'both',f:'x2'},melvin:{w:'move3'},bigadam:{w:'give3'},desther:{w:'free'},jacko:{w:'gift'},rick:{run2:true},woetroe:{w:'dmg1'},oetap:{f:'atje2'},oetapa:{f:'atje1'}};
 const fx=k=>FX[k]||{};
-const RULES=`<ol class="rl"><li>Kies om de beurt een dichte kaart. Max 4 in je deck. Je tegenstander ziet jouw kaarten nooit.</li><li>Iedereen heeft 3 levens. Wie alle levens kwijt is, verliest en neemt een atje.</li><li>Je deck is een rij van 4. Alleen de eerste 2 kun je inzetten. Zet je er een in, dan schuift je deck door. Gaat een kaart dood of haalt hij de finish, dan sluit hij achteraan aan.</li><li>In je beurt: sleep een kaart naar je startrij, óf sleep een kaart op het bord 1 vakje vooruit of opzij.</li><li>Neem eerst de slokken die op de kaart staan, binnen 30 seconden. Goedgekeurd: kaart op het bord. Afgekeurd: 1 leven eraf, de kaart blijft in je deck en de beurt wisselt.</li><li>Kaart naast of tegenover een kaart van de tegenstander: gevecht! Alleen dan zie je zijn kaart. Trek een echte kaart, de scheids beslist.</li><li>Sta je naast meerdere kaarten van de tegenstander, dan kies je zelf welke je aanvalt.</li><li>Staat jouw kaart in jouw beurt naast een kaart van de tegenstander, dan mag je aanvallen in plaats van bewegen: tik op je kaart en dan op de rode kaart met zwaarden.</li><li>Je hebt 30 seconden per beurt. Is de tijd op, dan gaat de beurt naar de ander.</li><li>Haal je de finish aan de overkant: tegenstander -1 leven.</li><li>Extra's: Sneaky melvin wint = niemand dood, 3 plekjes verder. Lil lenn wint = allebei dood, finish = -2 levens. Dk'tje en Big Adam winnen = slokken uitdelen. Desther. K wint = volgende kaart gratis. Oetap en Oetapa finish = atjes. Ho Ho Jacko wint = kies een kaart die 10 rondes lang 1 slok minder kost. Windkop Rick mag elke beurt 2 stappen vooruit. Tuinbaas Woetroe wint = jaagt ook de andere kaarten naast hem weg.</li></ol>`;
+const RULES=`<ol class="rl"><li>Kies om de beurt een dichte kaart. Max 4 in je deck. Je tegenstander ziet jouw kaarten nooit.</li><li>Keuzegevecht: je kiest om de beurt blind kaarten. Eigen deck: iedereen speelt met zijn eigen 4 kaarten uit Mijn kaarten.</li><li>Na elk online potje krijg je een kist met kans op een nieuwe kaart. Winnen = gouden kist.</li><li>Iedereen heeft 3 levens. Wie alle levens kwijt is, verliest en neemt een atje.</li><li>Je deck is een rij van 4. Alleen de eerste 2 kun je inzetten. Zet je er een in, dan schuift je deck door. Gaat een kaart dood of haalt hij de finish, dan sluit hij achteraan aan.</li><li>In je beurt: sleep een kaart naar je startrij, óf sleep een kaart op het bord 1 vakje vooruit of opzij.</li><li>Neem eerst de slokken die op de kaart staan, binnen 30 seconden. Goedgekeurd: kaart op het bord. Afgekeurd: 1 leven eraf, de kaart blijft in je deck en de beurt wisselt.</li><li>Kaart naast of tegenover een kaart van de tegenstander: gevecht! Alleen dan zie je zijn kaart. Trek een echte kaart, de scheids beslist.</li><li>Sta je naast meerdere kaarten van de tegenstander, dan kies je zelf welke je aanvalt.</li><li>Staat jouw kaart in jouw beurt naast een kaart van de tegenstander, dan mag je aanvallen in plaats van bewegen: tik op je kaart en dan op de rode kaart met zwaarden.</li><li>Je hebt 30 seconden per beurt. Is de tijd op, dan gaat de beurt naar de ander.</li><li>Haal je de finish aan de overkant: tegenstander -1 leven.</li><li>Extra's: Sneaky melvin wint = niemand dood, 3 plekjes verder. Lil lenn wint = allebei dood, finish = -2 levens. Dk'tje en Big Adam winnen = slokken uitdelen. Desther. K wint = volgende kaart gratis. Oetap en Oetapa finish = atjes. Ho Ho Jacko wint = kies een kaart die 10 rondes lang 1 slok minder kost. Windkop Rick mag elke beurt 2 stappen vooruit. Tuinbaas Woetroe wint = jaagt ook de andere kaarten naast hem weg.</li></ol>`;
 
 /* ====== 3. HULP ====== */
 const $=id=>document.getElementById(id);
@@ -403,12 +433,18 @@ const bricks=n=>Array.from({length:WALL},(_,i)=>`<i class="${i<n?'':'x'}"></i>`)
 const hearts=n=>Array.from({length:LIVES},(_,i)=>`<i class="${i<n?'':'x'}">&#9829;</i>`).join('');
 
 /* ====== 4. SPELREGELS (werken op game g en jouw hand h) ====== */
-function newGame(code,u,name,kind){return {code,kind:kind||'',players:[u],names:{[u]:name},phase:'wait',pool:enc(shuffle(KEYS)),taken:{},pickTurn:u,turn:u,lives:{[u]:LIVES},wall:{[u]:WALL},board:{},gone:[],drink:null,battle:null,ev:{n:0,type:'new'},winner:null,created:Date.now()}}
+function newGame(code,u,name,kind,deckMode){return {code,kind:kind||'',deckMode:deckMode||'draft',players:[u],names:{[u]:name},phase:'wait',pool:enc(shuffle(KEYS)),taken:{},pickTurn:u,turn:u,lives:{[u]:LIVES},wall:{[u]:WALL},board:{},gone:[],drink:null,battle:null,ev:{n:0,type:'new'},winner:null,created:Date.now()}}
 function joinRef(g,u,name){if(g.ref===u)return;if(g.kind==='vriend')throw 'Dit is een vriendschappelijk potje zonder scheids';if(g.players.includes(u))throw 'Je speelt zelf mee in dit potje';if(g.ref)throw 'Dit potje heeft al een scheids';g.ref=u;g.names[u]=name;
- if(g.phase==='wait'&&g.players.length===2){g.phase='draft';g.pickTurn=g.players[0];ev(g,'draft');return}ev(g,'refjoin',{by:u})}
+ if(g.phase==='wait'&&g.players.length===2){beginCards(g);return}ev(g,'refjoin',{by:u})}
 function joinGame(g,u,name){if(g.players.includes(u))return;if(g.ref===u)throw 'Je bent al de scheids van dit potje';if(g.players.length>=2)throw 'Dit potje is vol';g.players.push(u);g.names[u]=name;g.lives[u]=LIVES;g.wall=g.wall||{};g.wall[u]=WALL;
  if(g.kind==='ref'&&!g.ref){ev(g,'join',{by:u});return}
- g.phase='draft';g.pickTurn=g.players[0];ev(g,'draft')}
+ beginCards(g)}
+// na het meedoen: blind kiezen (keuzegevecht) of iedereen zijn eigen deck
+function beginCards(g){if(g.deckMode==='own'){g.phase='decks';g.ready={};ev(g,'decks');return}g.phase='draft';g.pickTurn=g.players[0];ev(g,'draft')}
+function A_ownDeck(g,h,u,deck){if(g.phase!=='decks')throw 'Het spel is al begonnen';if(!g.players.includes(u))throw 'Je speelt niet mee';
+ if(!Array.isArray(deck)||deck.length!==DECK||new Set(deck).size!==DECK||deck.some(k=>!CARDS[k]))throw 'Je deck moet 4 verschillende kaarten hebben';
+ h.deck=deck.slice();h.placed={};g.ready=g.ready||{};g.ready[u]=true;
+ if(g.players.length===2&&g.players.every(x=>g.ready[x])){g.phase='play';g.turn=g.players[1];g.turnAt=Date.now();ev(g,'start');return}ev(g,'ready',{by:u})}
 function ev(g,type,x={}){g.ev={n:(g.ev?.n||0)+1,type,...x}}
 function A_pick(g,h,u,slot){
  if(g.phase!=='draft'||g.pickTurn!==u)throw 'Niet jouw beurt';if(g.taken[slot])throw 'Al gepakt';if(h.deck.length>=DECK)throw 'Je deck is vol';
@@ -518,7 +554,7 @@ async function act(fn){
 function subscribe(code){
  unsub.forEach(f=>f());unsub=[];const {F,db}=FB;
  const lost=e=>{console.warn(e);toast(e&&e.code==='permission-denied'?'Geen toegang tot dit potje: check de Firestore-regels':'Verbinding weg, opnieuw verbinden…');clearTimeout(S.reTimer);S.reTimer=setTimeout(()=>{if(S.g&&S.g.code===code&&mode==='online')subscribe(code)},3000)};
- unsub.push(F.onSnapshot(F.doc(db,'games',code),s=>{if(!s.exists())return;S.g=s.data();if(S.g.ref===user.uid)S.me=S.g.players[0];try{onState()}catch(e){console.warn(e);render()}},lost));
+ unsub.push(F.onSnapshot(F.doc(db,'games',code),s=>{if(!s.exists())return;S.g=s.data();if(S.g.ref===user.uid)S.me=S.g.players[0];try{onState()}catch(e){console.warn(e);render()}maybeSendDeck();if(S.g.phase==='over')claimChest(S.g)},lost));
  unsub.push(F.onSnapshot(F.doc(db,'games',code,'hands',user.uid),s=>{S.h=s.exists()?s.data():{deck:[],placed:{}};render()},lost));
 }
 // ben ik de scheids van dit potje? (alleen online)
@@ -534,15 +570,17 @@ $('fan').innerHTML=[-24,-8,8,24].map((r,i)=>`<div class="back" style="transform:
 $('bLocal').onclick=startLocal;
 $('bGoogle').onclick=async()=>{if(!FB)return toast('Online werkt pas als de app op GitHub staat met je Firebase-code');const p=new FB.A.GoogleAuthProvider();try{await FB.A.signInWithPopup(FB.auth,p)}catch(e){try{await FB.A.signInWithRedirect(FB.auth,p)}catch(_){toast('Inloggen mislukt')}}};
 $('bOut').onclick=()=>FB&&FB.A.signOut(FB.auth);
-$('bNew').onclick=()=>openOv(`<div class="panel"><h2>Nieuw potje</h2><p class="small" style="text-align:center;margin:6px 0 12px">Wat voor potje wil je spelen?</p><div class="stack"><button class="btn gold" data-new="ref">Met scheids</button><p class="small" style="margin:-4px 2px 4px">De scheids doet mee met dezelfde code en keurt de slokken en gevechten.</p><button class="btn" data-new="vriend">Vriendschappelijk</button><p class="small" style="margin:-4px 2px 4px">Zonder scheids. Je klikt zelf aan of je gedronken hebt. Eerlijk zijn!</p><button class="link" data-a="close">Annuleren</button></div></div>`);
-async function newOnline(kind){
+$('bNew').onclick=()=>newOv();
+async function newOnline(kind,deckMode){
+ if(deckMode==='own'&&(!PROF||(PROF.deck||[]).length<DECK)){toast('Je kaarten worden nog geladen, probeer zo opnieuw');return}
  const {F,db}=FB;let code;for(let i=0;i<5;i++){code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');if(!(await F.getDoc(F.doc(db,'games',code))).exists())break}
- await F.setDoc(F.doc(db,'games',code),newGame(code,user.uid,myName(),kind));await F.setDoc(F.doc(db,'games',code,'hands',user.uid),{deck:[],placed:{}});
+ await F.setDoc(F.doc(db,'games',code),newGame(code,user.uid,myName(),kind,deckMode));await F.setDoc(F.doc(db,'games',code,'hands',user.uid),{deck:[],placed:{}});
  openGame(code);
 }
 async function joinAs(role){
  const code=$('iCode').value.trim().toUpperCase();if(code.length!==4)return toast('Vul een code van 4 letters in');
  const {F,db}=FB;const s=await F.getDoc(F.doc(db,'games',code));if(!s.exists())return toast('Potje niet gevonden');
+ if(role!=='ref'&&s.data().deckMode==='own'&&(!PROF||(PROF.deck||[]).length<DECK))return toast('Je kaarten worden nog geladen, probeer zo opnieuw');
  S.g=s.data();mode='online';let ok=true;
  await act((g,h,u)=>{try{role==='ref'?joinRef(g,u,myName()):joinGame(g,u,myName())}catch(e){ok=false;throw e}});
  if(ok){if(role==='ref')toast('Je bent de scheids van potje '+code);openGame(code)}
@@ -552,7 +590,7 @@ $('bJoinRef').onclick=()=>joinAs('ref');
 $('bResume').onclick=()=>openGame(localStorage.getItem('zb-last'));
 $('bCancel').onclick=$('bHome').onclick=()=>{unsub.forEach(f=>f());unsub=[];if(mode==='local'){show('sLogin');return}goHome()};
 $('bRules').onclick=()=>openOv(`<div class="panel"><h2>Regels</h2>${RULES}<p class="small" style="margin:4px 0 0">Kaarten: <b style="color:#d5dce2">Gewoon</b> (2), <b style="color:#ffb257">Zeldzaam</b> (3), <b style="color:#dcaaff">Episch</b> (4), <b style="color:#ffd45e">Legendarisch</b> (6)</p><div class="acts"><button class="btn gold" data-a="close">Begrepen</button></div></div>`);
-function goHome(){show('sHome');$('hName').textContent=myName();$('hAv').style.backgroundImage=user?.photoURL?`url("${user.photoURL}")`:'';const l=localStorage.getItem('zb-last');$('bResume').style.display=l?'flex':'none';$('bResume').textContent=l?'Verder met potje '+l:''}
+function goHome(){show('sHome');homeBadge();$('hName').textContent=myName();$('hAv').style.backgroundImage=user?.photoURL?`url("${user.photoURL}")`:'';const l=localStorage.getItem('zb-last');$('bResume').style.display=l?'flex':'none';$('bResume').textContent=l?'Verder met potje '+l:''}
 function openGame(code){S.fxReady=false;$('toks').innerHTML='';mode='online';S.me=user.uid;S.prevEv=-1;S.seenTurn=null;localStorage.setItem('zb-last',code);subscribe(code)}
 
 function startLocal(){S.fxReady=false;$('toks').innerHTML='';
@@ -578,10 +616,10 @@ const fromVis=v=>flipped()?55-v:v;
 
 function render(){
  const g=S.g;if(!g)return;
- if(g.phase==='wait'){show('sWait');$('wCode').textContent=g.code;
+ if(g.phase==='wait'||g.phase==='decks'){show('sWait');$('wCode').textContent=g.code;
   const miss=[];if(g.players.length<2)miss.push('een tegenstander');if(g.kind==='ref'&&!g.ref)miss.push('een scheids');
-  $('wMsg').textContent=(g.kind==='vriend'?'Vriendschappelijk potje. ':g.kind==='ref'?'Potje met scheids. ':'')+(miss.length?'Wachten op '+miss.join(' en ')+'…':'Bijna klaar…');
-  $('wWho').innerHTML=g.players.map(u=>`<div>${esc(g.names[u])}<span>speler</span></div>`).join('')+(g.ref?`<div>${esc(g.names[g.ref])}<span>scheids</span></div>`:'');return}
+  $('wMsg').textContent=(g.kind==='vriend'?'Vriendschappelijk potje':g.kind==='ref'?'Potje met scheids':'Potje')+(g.deckMode==='own'?' met eigen deck. ':' met keuzegevecht. ')+(g.phase==='decks'?'Iedereen zet zijn eigen deck klaar…':miss.length?'Wachten op '+miss.join(' en ')+'…':'Bijna klaar…');
+  $('wWho').innerHTML=g.players.map(u=>`<div>${esc(g.names[u])}<span>${g.phase==='decks'?(g.ready&&g.ready[u]?'deck klaar ✓':'deck klaarzetten…'):'speler'}</span></div>`).join('')+(g.ref?`<div>${esc(g.names[g.ref])}<span>scheids</span></div>`:'');return}
  show('sGame');
  const me=S.me,op=other(g,me),h=S.h;
  $('nMe').textContent=g.names[me]+(mode==='local'||REF()?'':' (jij)');$('nOp').textContent=g.names[op]||'…';
@@ -740,7 +778,9 @@ function passPhone(w){
 /* ====== 9. KLIKKEN ====== */
 function openOv(h,lock){$('ovIn').innerHTML=h;$('ov').classList.add('on');$('ov').dataset.lock=lock?'1':'';$('ov').dataset.battle=''}
 $('ov').addEventListener('click',e=>{const t=e.target;
- const nb=t.closest('[data-new]');if(nb){$('ov').classList.remove('on');newOnline(nb.dataset.new).catch(e=>{console.warn(e);toast(e&&e.code==='permission-denied'?'Geen toegang: zijn de nieuwe Firestore-regels gepubliceerd?':'Potje maken mislukt')});return}
+ const z=t.closest('[data-z]');if(z){deckAction(z.dataset.z,z.dataset.k,+z.dataset.i);return}
+ const nc=t.closest('[data-nc]');if(nc){const [a,b]=nc.dataset.nc.split(':');NEWC[a]=b;newOv();return}
+ const nb=t.closest('[data-new]');if(nb){$('ov').classList.remove('on');newOnline(NEWC.kind,NEWC.deck).catch(e=>{console.warn(e);toast(e&&e.code==='permission-denied'?'Geen toegang: zijn de nieuwe Firestore-regels gepubliceerd?':'Potje maken mislukt')});return}
  const gb=t.closest('[data-gift]');if(gb){const k=gb.dataset.gift;$('ov').classList.remove('on');S.giftOpen=false;act((g,h,u)=>A_gift(g,h,u,k));toast(`${CARDS[k].n} kost 10 rondes lang 1 slok minder!`);return}
  if(t.closest('[data-b]')){if(!JUDGE())return;const r=t.closest('[data-b]').dataset.b;$('ov').classList.remove('on');act(g=>A_battle(g,r));return}
  const a=t.closest('[data-a]');if(a){if(a.dataset.a==='close')$('ov').classList.remove('on');if(a.dataset.a==='place'){S.placing=a.dataset.k;S.sel=null;$('ov').classList.remove('on');render()}return}
@@ -790,6 +830,65 @@ function revealPick(key,fromEl){return new Promise(res=>{
 })}
 let pickBusy=false;
 
+/* ====== 9a. MIJN KAARTEN: unlocken met kisten, eigen deck ====== */
+const STARTER=['gamble','whoepie','dennie','quentin','oetap','ad'],CHEST_SLOTS=4;
+const CHEST={wood:{n:'Houten kist',odds:{c:.65,r:.27,e:.07,l:.01}},gold:{n:'Gouden kist',odds:{c:.15,r:.4,e:.3,l:.15}}};
+let PROF=null,profUnsub=null,NEWC={kind:'ref',deck:'draft'};
+const profRef=()=>FB.F.doc(FB.db,'zbprofiles',user.uid);
+function watchProfile(){if(profUnsub)profUnsub();profUnsub=null;if(!FB||!user)return;
+ profUnsub=FB.F.onSnapshot(profRef(),s=>{
+  if(!s.exists()){FB.F.setDoc(profRef(),{cards:STARTER,deck:['oetap','ad','gamble','quentin'],chests:[{id:rid(),type:'gold',from:'welkom'}],claimed:[],wins:0,games:0}).catch(e=>{console.warn(e);if(e&&e.code==='permission-denied')toast('Mijn kaarten: zijn de nieuwe Firestore-regels gepubliceerd?')});return}
+  PROF=s.data();homeBadge();if($('sCards').classList.contains('on'))renderCards();maybeSendDeck()},e=>console.warn(e))}
+async function saveProf(p){await FB.F.setDoc(profRef(),p);PROF=p}
+function homeBadge(){const b=$('bCards');if(!b)return;const n=(PROF&&PROF.chests||[]).length;b.innerHTML='🃏 Mijn kaarten'+(n?` <span class="cbadge">${n} ${n===1?'kist':'kisten'}</span>`:'')}
+function maybeSendDeck(){const g=S.g;if(mode!=='online'||!g||g.phase!=='decks'||!user||REF()||!g.players.includes(user.uid)||(g.ready&&g.ready[user.uid]))return;
+ if(!PROF||(PROF.deck||[]).length<DECK)return;const key=g.code+':'+g.created;if(S.deckSent===key)return;S.deckSent=key;
+ act((g2,h,u)=>A_ownDeck(g2,h,u,PROF.deck)).then(ok=>{if(!ok)S.deckSent=null})}
+async function claimChest(g){if(!PROF||!user||REF()||!g.players.includes(user.uid))return;const key=g.code+':'+g.created;
+ if(S.claiming===key||(PROF.claimed||[]).includes(key))return;S.claiming=key;
+ const P=JSON.parse(JSON.stringify(PROF)),won=g.winner===user.uid;P.claimed=[...(P.claimed||[]),key].slice(-40);P.games=(P.games||0)+1;if(won)P.wins=(P.wins||0)+1;P.chests=P.chests||[];
+ let msg;if(P.chests.length<CHEST_SLOTS){const t=won?'gold':'wood';P.chests.push({id:rid(),type:t,from:g.code});msg=`Je kreeg een ${CHEST[t].n}! Open hem bij Mijn kaarten.`}else msg='Geen kist: je 4 kistenplekken zijn vol. Open eerst een kist.';
+ try{await saveProf(P);setTimeout(()=>toast(msg),3200)}catch(e){console.warn(e);S.claiming=null}}
+function newOv(){const o=(g,v,l,d)=>`<button class="opt ${NEWC[g]===v?'on':''}" data-nc="${g}:${v}" aria-pressed="${NEWC[g]===v}"><b>${l}</b><span>${d}</span></button>`;
+ openOv(`<div class="panel" style="max-height:88dvh;overflow:auto"><h2>Nieuw potje</h2><div class="csec" style="font-size:21px;margin-top:10px">Scheids</div>${o('kind','ref','Met scheids','De scheids doet mee met dezelfde code en keurt de slokken en gevechten.')}${o('kind','vriend','Vriendschappelijk','Zonder scheids. Je klikt zelf aan of je gedronken hebt. Eerlijk zijn!')}<div class="csec" style="font-size:21px">Kaarten</div>${o('deck','draft','Keuzegevecht','Om de beurt blind kaarten kiezen uit alle kaarten.')}${o('deck','own','Eigen deck','Iedereen speelt met zijn eigen 4 kaarten uit Mijn kaarten.')}<div class="acts"><button class="btn" data-a="close">Annuleren</button><button class="btn gold" data-new="go">Maak potje</button></div></div>`)}
+function renderCards(){const P=PROF;if(!P){$('cBody').innerHTML='<p class="small" style="text-align:center;margin-top:40px">Kaarten laden…</p>';$('cCount').textContent='';return}
+ const own=new Set(P.cards),ord=['c','r','e','l'],all=[...KEYS].sort((a,b)=>ord.indexOf(tier(a))-ord.indexOf(tier(b))||CARDS[a].s-CARDS[b].s||CARDS[a].n.localeCompare(CARDS[b].n));
+ $('cCount').textContent=`${P.cards.length}/${KEYS.length}`;const ch=P.chests||[];
+ $('cBody').innerHTML=`<div class="cstats"><div><b>${P.wins||0}</b>gewonnen</div><div><b>${P.games||0}</b>potjes</div><div><b>${P.cards.length}/${KEYS.length}</b>kaarten</div></div>
+ <div class="csec">Kisten</div><div class="chests">${Array.from({length:CHEST_SLOTS},(_,i)=>{const c=ch[i];return c?`<button class="cslot" data-chest="${c.id}"><div class="chest ${c.type}"></div>${CHEST[c.type].n}<span class="open">Openen</span></button>`:`<div class="cslot empty">Lege plek<span style="font-weight:600">Speel een potje</span></div>`}).join('')}</div>
+ <p class="small" style="margin:8px 2px 0">Na elk online potje krijg je een kist. Winnen geeft een gouden kist, met meer kans op epische en legendarische kaarten.</p>
+ <div class="csec">Jouw deck</div><div class="cgrid">${P.deck.map(k=>`<button data-card="${k}" aria-label="${esc(CARDS[k].n)}">${cardHTML(k,'mini')}</button>`).join('')}</div>
+ <p class="small" style="margin:8px 2px 0">Met dit deck speel je een potje met "Eigen deck". Tik op een kaart uit je verzameling om te wisselen.</p>
+ <div class="csec">Verzameling</div><div class="cgrid">${all.map(k=>`<button data-card="${k}" class="${own.has(k)?'':'lockd'}" aria-label="${esc(CARDS[k].n)}${own.has(k)?'':' (nog niet unlocked)'}">${P.deck.includes(k)?'<span class="indeck">deck</span>':''}${cardHTML(k,'mini')}</button>`).join('')}</div>`}
+function cardDetail(k){const P=PROF,c=CARDS[k],has=P.cards.includes(k),inD=P.deck.includes(k);
+ const acts=!has?`<p class="ex">🔒 Nog niet unlocked. Open kisten om deze kaart te krijgen.</p><div class="acts"><button class="btn" data-a="close">Sluiten</button></div>`
+  :inD?`<p class="ex">Deze kaart zit in je deck.</p><div class="acts"><button class="btn" data-a="close">Sluiten</button></div>`
+  :`<div class="acts"><button class="btn" data-a="close">Sluiten</button><button class="btn gold" data-z="pick" data-k="${k}">In mijn deck</button></div>`;
+ openOv(`<div style="${has?'':'filter:grayscale(.9)'}">${cardHTML(k,'big',`<div class="ktx"><p class="do">${esc(c.d)}</p>${c.e?`<p class="ex"><b>Extra:</b> ${esc(c.e)}</p>`:''}<p class="ex">Kost ${c.s} slokken · ${TIER[tier(k)]}</p>${acts}</div>`)}</div>`)}
+async function deckAction(z,k,i){const P=JSON.parse(JSON.stringify(PROF));
+ if(z==='pick'){openOv(`<div class="panel"><h2>Wisselen</h2><p class="small" style="text-align:center;margin:6px 0 12px">Welke kaart gaat uit je deck voor ${esc(CARDS[k].n)}?</p><div class="cgrid">${P.deck.map((d,j)=>`<button data-z="swap" data-i="${j}" data-k="${k}">${cardHTML(d,'mini')}</button>`).join('')}</div><div class="acts"><button class="btn" data-a="close">Annuleren</button></div></div>`);return}
+ if(z==='swap'){if(!P.cards.includes(k)||P.deck.includes(k))return;const out=P.deck[i];P.deck[i]=k;$('ov').classList.remove('on');
+  try{await saveProf(P);renderCards();toast(`${CARDS[k].n} zit nu in je deck (${CARDS[out].n} eruit)`)}catch(e){toast('Opslaan mislukt')}}}
+async function openChest(id){if(!PROF||S.opening)return;const P=JSON.parse(JSON.stringify(PROF)),i=(P.chests||[]).findIndex(c=>c.id===id);if(i<0)return;const ch=P.chests[i];
+ const locked=KEYS.filter(k=>!P.cards.includes(k));let key=null;
+ if(locked.length){let r=Math.random(),t='c';for(const [tt,p] of Object.entries(CHEST[ch.type].odds)){if(r<p){t=tt;break}r-=p}
+  const ord=['l','e','r','c'],idx=ord.indexOf(t);let pool=locked.filter(k=>tier(k)===t);
+  if(!pool.length)for(const tt of [...ord.slice(idx+1),...ord.slice(0,idx).reverse()]){pool=locked.filter(k=>tier(k)===tt);if(pool.length)break}
+  key=pool[Math.floor(Math.random()*pool.length)];P.cards.push(key)}
+ P.chests.splice(i,1);S.opening=true;
+ try{await saveProf(P)}catch(e){S.opening=false;toast('Kist openen mislukt');return}
+ chestReveal(ch.type,key)}
+function chestReveal(type,key){const R=$('rev'),t=key?tier(key):'c',col=key?TCOL[t]:'#f5b324';R.style.setProperty('--rc',col);
+ R.innerHTML=`<div class="wrap"><div class="chest big ${type} shakec"></div><div class="tl" style="animation-delay:.1s;color:var(--gold)">${CHEST[type].n}</div></div>`;R.classList.add('on');
+ setTimeout(()=>{const c=R.querySelector('.chest');if(c){const [x,y]=center(c);burst(x,y,['#f5b324','#fff',col],34,180)}
+  R.innerHTML=key?`<div class="rays"></div><div class="glow"></div><div class="wrap"><div class="c3"><div><div class="back"></div></div><div class="fr">${cardHTML(key,'mid')}</div></div><div class="tl">Nieuwe kaart!</div><div class="nm2">${esc(CARDS[key].n)} · ${TIER[t]}</div><button class="btn gold" style="margin-top:16px;width:200px;animation:fade .3s 1.1s both" data-rev="ok">Top!</button></div>`
+   :`<div class="wrap"><div class="tl">Je hebt alle kaarten al!</div><button class="btn gold" style="margin-top:16px;width:200px" data-rev="ok">Oké</button></div>`;
+  if(key&&t!=='c')setTimeout(()=>{const c3=R.querySelector('.c3');if(c3){const [x,y]=center(c3);burst(x,y,[col,'#fff',col],t==='l'?44:30,200)}},700)},1400)}
+$('rev').addEventListener('click',e=>{if(e.target.closest('[data-rev]')){$('rev').classList.remove('on');$('rev').innerHTML='';S.opening=false;renderCards();homeBadge()}});
+$('bCards').onclick=()=>{show('sCards');renderCards()};
+$('bCardsBack').onclick=()=>goHome();
+$('cBody').addEventListener('click',e=>{const c=e.target.closest('[data-chest]');if(c)return openChest(c.dataset.chest);const k=e.target.closest('[data-card]');if(k&&PROF)cardDetail(k.dataset.card)});
+
 /* ====== 9b. SLEPEN ====== */
 let drag=null,noClick=false;
 const myFree=()=>!REF()&&S.g&&S.g.phase==='play'&&free(S.g)&&S.g.turn===S.me;
@@ -819,7 +918,7 @@ document.addEventListener('pointercancel',()=>{if(drag){drag=null;$('ghost').sty
 (async()=>{
  FB=await loadFirebase();
  if(!FB){$('loginNote').textContent='Online spelen (met code en scheids) kan op de Zonderplan-website. Hier kun je oefenen op 1 telefoon.';return}
- FB.A.onAuthStateChanged(FB.auth,u=>{user=u;if(mode==='local')return;if(u)goHome();else show('sLogin')});
+ FB.A.onAuthStateChanged(FB.auth,u=>{user=u;if(u)watchProfile();if(mode==='local')return;if(u)goHome();else show('sLogin')});
 })();
 </script>
 </body>
