@@ -357,6 +357,7 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
     <button class="btn" id="bJoinRef">Meedoen als scheids</button>
     <button class="btn" id="bResume" style="display:none"></button>
     <a class="link" href="./" style="text-align:center">← Terug naar Zonderplan</a>
+    <p class="small" style="text-align:center;margin:0;opacity:.6">Versie 30 nov 11:50</p>
   </div>
 </section>
 
@@ -364,6 +365,7 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
 <section class="scr" id="sCards">
   <div class="top"><button class="ib" id="bCardsBack" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="flex:1;font-size:34px;color:var(--ink)">Mijn kaarten</h1><div class="small" id="cCount"></div></div>
   <div class="cscroll" id="cBody"></div>
+  <p class="small" style="text-align:center;margin:4px 0 0;opacity:.6">Versie 30 nov 11:50</p>
 </section>
 
 <!-- waiting -->
@@ -436,14 +438,14 @@ const CARDS={
  dennie:{n:'Neusgat Dennie',c:'blue',s:2,d:'Pak een 2, 7 of boer'},
  rick:{n:'Windkop Rick',c:'blue',s:3,d:'Pak een zwarte kaart (schoppen of klaveren) van aas t/m 5',e:'Snelle wind: Rick mag elke beurt 2 stappen vooruit in plaats van 1'},
  woetroe:{n:'Tuinbaas Woetroe',c:'green',s:6,d:'Pak een 9, 10 of heer',e:'Van mijn gras af! Als Woetroe wint, jaagt hij ook alle andere kaarten van de tegenstander naast hem van het bord'},
- genieten:{n:'Jesse Hoere',c:'green',s:7,r:'m',d:'Pak een ruiten-kaart (♦) of een plaatje (boer, vrouw of heer)',e:'Lekker genieten! Elke keer dat hij een gevecht wint krijg je 1 leven terug (max 3). Haalt hij de finish, dan krijg je ook 1 leven terug'},
+ genieten:{n:'Jesse Hoere',c:'green',s:7,r:'m',d:'Pak een ruiten-kaart (♦) of een plaatje (boer, vrouw of heer)',e:'Lekker genieten! Wint hij een gevecht of haalt hij de finish, dan krijg je 1 extra leven. Ook als je er al 3 hebt (dan heb je er 4). Maar 1x per potje'},
  quentin:{n:'Vuurkop Quentin',c:'red',s:2,d:'Pak een harten-kaart van 6 of hoger'}
 };
 const KEYS=Object.keys(CARDS),DECK=4,LIVES=3,WALL=2,DRINK_S=30,TURN_S=30,GAME_MS=25*60*1000;
 /* extra's: w = als de kaart een gevecht wint, f = als de kaart de finish haalt */
 const FX={dktje:{w:'give5'},lillenn:{w:'both',f:'x2'},melvin:{w:'move3'},bigadam:{w:'give3'},desther:{w:'free'},jacko:{w:'gift'},rick:{run2:true},genieten:{w:'heal1',f:'heal'},woetroe:{w:'dmg1'},oetap:{f:'atje2'},oetapa:{f:'atje1'}};
 const fx=k=>FX[k]||{};
-const RULES=`<ol class="rl"><li>Kies om de beurt een dichte kaart. Max 4 in je deck. Je tegenstander ziet jouw kaarten nooit.</li><li>Keuzegevecht: je kiest om de beurt blind kaarten. Eigen deck: iedereen speelt met zijn eigen 4 kaarten uit Mijn kaarten.</li><li>Iedereen begint met de 4 gewone kaarten. Na elk online potje krijg je een kist met een nieuwe kaart. Winnen = gouden kist.</li><li>Iedereen heeft 3 levens. Wie alle levens kwijt is, verliest en neemt een atje.</li><li>Je deck is een rij van 4. Alleen de eerste 2 kun je inzetten. Zet je er een in, dan schuift je deck door. Gaat een kaart dood of haalt hij de finish, dan sluit hij achteraan aan.</li><li>In je beurt: sleep een kaart naar je startrij, óf sleep een kaart op het bord 1 vakje vooruit of opzij.</li><li>Neem eerst de slokken die op de kaart staan, binnen 30 seconden. Goedgekeurd: kaart op het bord. Afgekeurd: 1 leven eraf, de kaart blijft in je deck en de beurt wisselt.</li><li>Kaart naast of tegenover een kaart van de tegenstander: gevecht! Alleen dan zie je zijn kaart. Trek een echte kaart, de scheids beslist.</li><li>Sta je naast meerdere kaarten van de tegenstander, dan kies je zelf welke je aanvalt.</li><li>Staat jouw kaart in jouw beurt naast een kaart van de tegenstander, dan mag je aanvallen in plaats van bewegen: tik op je kaart en dan op de rode kaart met zwaarden.</li><li>Een potje duurt maximaal 25 minuten. Is de tijd op, dan wint wie de meeste levens heeft. Evenveel levens: de meeste stenen in de muur, anders gelijkspel.</li><li>Je hebt 30 seconden per beurt. Is de tijd op, dan gaat de beurt naar de ander.</li><li>Haal je de finish aan de overkant: tegenstander -1 leven.</li><li>Extra's: Sneaky melvin wint = niemand dood, 3 plekjes verder. Lil lenn wint = allebei dood, finish = -2 levens. Dk'tje en Big Adam winnen = slokken uitdelen. Desther. K wint = volgende kaart gratis. Oetap en Oetapa finish = atjes. Ho Ho Jacko wint = kies een kaart die 10 rondes lang 1 slok minder kost. Windkop Rick mag elke beurt 2 stappen vooruit. Tuinbaas Woetroe wint = jaagt ook de andere kaarten naast hem weg. Jesse Hoere (Mythisch) wint of haalt de finish = 1 leven terug.</li></ol>`;
+const RULES=`<ol class="rl"><li>Kies om de beurt een dichte kaart. Max 4 in je deck. Je tegenstander ziet jouw kaarten nooit.</li><li>Keuzegevecht: je kiest om de beurt blind kaarten. Eigen deck: iedereen speelt met zijn eigen 4 kaarten uit Mijn kaarten.</li><li>Iedereen begint met de 4 gewone kaarten. Na elk online potje krijg je een kist met een nieuwe kaart. Winnen = gouden kist.</li><li>Iedereen heeft 3 levens. Wie alle levens kwijt is, verliest en neemt een atje.</li><li>Je deck is een rij van 4. Alleen de eerste 2 kun je inzetten. Zet je er een in, dan schuift je deck door. Gaat een kaart dood of haalt hij de finish, dan sluit hij achteraan aan.</li><li>In je beurt: sleep een kaart naar je startrij, óf sleep een kaart op het bord 1 vakje vooruit of opzij.</li><li>Neem eerst de slokken die op de kaart staan, binnen 30 seconden. Goedgekeurd: kaart op het bord. Afgekeurd: 1 leven eraf, de kaart blijft in je deck en de beurt wisselt.</li><li>Kaart naast of tegenover een kaart van de tegenstander: gevecht! Alleen dan zie je zijn kaart. Trek een echte kaart, de scheids beslist.</li><li>Sta je naast meerdere kaarten van de tegenstander, dan kies je zelf welke je aanvalt.</li><li>Staat jouw kaart in jouw beurt naast een kaart van de tegenstander, dan mag je aanvallen in plaats van bewegen: tik op je kaart en dan op de rode kaart met zwaarden.</li><li>Een potje duurt maximaal 25 minuten. Is de tijd op, dan wint wie de meeste levens heeft. Evenveel levens: de meeste stenen in de muur, anders gelijkspel.</li><li>Je hebt 30 seconden per beurt. Is de tijd op, dan gaat de beurt naar de ander.</li><li>Haal je de finish aan de overkant: tegenstander -1 leven.</li><li>Extra's: Sneaky melvin wint = niemand dood, 3 plekjes verder. Lil lenn wint = allebei dood, finish = -2 levens. Dk'tje en Big Adam winnen = slokken uitdelen. Desther. K wint = volgende kaart gratis. Oetap en Oetapa finish = atjes. Ho Ho Jacko wint = kies een kaart die 10 rondes lang 1 slok minder kost. Windkop Rick mag elke beurt 2 stappen vooruit. Tuinbaas Woetroe wint = jaagt ook de andere kaarten naast hem weg. Jesse Hoere (Mythisch) wint of haalt de finish = 1 extra leven, ook boven de 3 (1x per potje).</li></ol>`;
 
 /* ====== 3. HULP ====== */
 const $=id=>document.getElementById(id);
@@ -469,7 +471,7 @@ const TIER={c:'Gewoon',r:'Zeldzaam',e:'Episch',l:'Legendarisch',m:'Mythisch'};
 const cardHTML=(k,size='mid',body='',cost)=>{const c=CARDS[k],t=tier(k),cs=cost??c.s;const W=t==='m'?[`<div class="mythwrap s-${size}"><i class="mspark" aria-hidden="true"></i>`,'</div>']:['',''];return W[0]+`<div class="kc ${size} r-${t}"><div class="kin"><div class="kpw"><i class="kph" style="${img(k)}"></i><b class="kco"${cs<c.s?' style="color:#7dffa0"':''}>${cs}</b><div class="kft"><span class="knm">${esc(c.n)}</span><span class="krr">${TIER[t]}</span></div></div>${body}</div></div>`+W[1]};
 const faceHTML=k=>cardHTML(k,'mid');
 const bricks=n=>Array.from({length:WALL},(_,i)=>`<i class="${i<n?'':'x'}"></i>`).join('');
-const hearts=n=>Array.from({length:LIVES},(_,i)=>`<i class="${i<n?'':'x'}">&#9829;</i>`).join('');
+const hearts=n=>Array.from({length:Math.max(LIVES,n||0)},(_,i)=>`<i class="${i<n?'':'x'}">&#9829;</i>`).join('');
 
 /* ====== 4. SPELREGELS (werken op game g en jouw hand h) ====== */
 function newGame(code,u,name,kind,deckMode){return {code,kind:kind||'',deckMode:deckMode||'draft',players:[u],names:{[u]:name},phase:'wait',pool:enc(shuffle(KEYS).slice(0,16)),taken:{},pickTurn:u,turn:u,lives:{[u]:LIVES},wall:{[u]:WALL},board:{},gone:[],drink:null,battle:null,ev:{n:0,type:'new'},winner:null,created:Date.now()}}
@@ -538,7 +540,7 @@ function loseLife(g,u,n){g.lives[u]=Math.max(0,g.lives[u]-n);if(!g.lives[u]){g.p
 function doFinish(g,cell,tk,key){delete g.board[cell];g.gone=g.gone||[];g.gone.push(tk.t);const o=other(g,tk.o),f=fx(key).f,N=g.names,dmg=f==='x2'?2:1;loseLife(g,o,dmg);
  const txt=`${N[o]} -${dmg} ${dmg>1?'levens':'leven'}!`+(dmg>1?' (Lil lenn: x2)':'');
  let extra=f==='atje2'?`${N[o]} neemt 2 atjes!`:f==='atje1'?`${N[o]} neemt 1 atje!`:'';
- if(f==='heal'&&g.phase!=='over'){const was=g.lives[tk.o]||0;if(was<LIVES){g.lives[tk.o]=was+1;extra=`Jesse Hoere: ${N[tk.o]} krijgt 1 leven terug!`}}
+ if(f==='heal'&&g.phase!=='over'){g.healed=g.healed||{};if(!g.healed[tk.o]){g.healed[tk.o]=true;g.lives[tk.o]=(g.lives[tk.o]||0)+1;extra=`Jesse Hoere: ${N[tk.o]} krijgt 1 extra leven! (nu ${g.lives[tk.o]})`}}
  return {dmg,lost:dmg,txt,extra}}
 function A_move(g,h,u,from,to){
  if(!free(g)||g.turn!==u)throw 'Niet jouw beurt';const tk=g.board[from];if(!tk||tk.o!==u)throw 'Niet jouw kaart';if(!moves(g,u,from,h.placed[tk.t]).includes(to))throw 'Daar mag je niet heen';
@@ -567,7 +569,7 @@ function A_battle(g,res){
   else{K(L);out.lines.push(`De kaart van ${N(L.o)} is uitgeschakeld en sluit achteraan aan.`)}
   if(w==='gift'){g.gift=g.gift||{};g.gift[W.o]=(g.gift[W.o]||0)+1;out.lines.push(`Ho Ho Jacko: cadeautje! ${N(W.o)} kiest een kaart die 10 rondes lang 1 slok minder kost.`)}
   if(w==='dmg1'){let n=0;for(const nb of neighbours(W.cell)){const t=g.board[nb];if(t&&t.o===L.o){delete g.board[nb];g.gone.push(t.t);n++}}out.lines.push(n?`Tuinbaas Woetroe: van mijn gras af! Hij jaagt nog ${n} ${n===1?'kaart':'kaarten'} van ${N(L.o)} weg.`:'Tuinbaas Woetroe: van mijn gras af! Er stond verder niemand naast hem.')}
-  if(w==='heal1'){const was=g.lives[W.o]||0;if(was<LIVES){g.lives[W.o]=was+1;out.lines.push(`Jesse Hoere: ${N(W.o)} krijgt 1 leven terug!`)}else out.lines.push(`Jesse Hoere: ${N(W.o)} heeft al alle levens. Gewoon lekker genieten!`)}
+  if(w==='heal1'){g.healed=g.healed||{};if(g.healed[W.o])out.lines.push(`Jesse Hoere: ${N(W.o)} heeft zijn extra leven dit potje al gehad.`);else{g.healed[W.o]=true;g.lives[W.o]=(g.lives[W.o]||0)+1;out.lines.push(`Jesse Hoere: ${N(W.o)} krijgt 1 extra leven! (nu ${g.lives[W.o]})`)}}
   if(w==='give5')out.lines.push(`Dk'tje: ${N(W.o)} mag 5 slokken uitdelen!`);
   if(w==='give3')out.lines.push(`Big Adam: ${N(W.o)} mag 3 slokken uitdelen!`);
   if(w==='free'){g.free=g.free||{};g.free[W.o]=true;out.lines.push(`Desther. K: ${N(W.o)} mag de volgende kaart gratis neerzetten.`)}
