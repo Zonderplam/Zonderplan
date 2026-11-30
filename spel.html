@@ -151,7 +151,7 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
 .r-m .kft{padding-bottom:9%}
 .mythwrap{display:block;position:relative;animation:mythfloat 3.2s ease-in-out infinite,mythglow 2.4s ease-in-out infinite}
 .mythwrap>.kc{margin-left:auto;margin-right:auto}
-.mythwrap.s-big{width:fit-content;margin:0 auto}
+.mythwrap.s-big{width:fit-content;margin:0 auto;animation:mythglow 2.4s ease-in-out infinite}
 @keyframes mythfloat{50%{transform:translateY(-5px) rotate(-.6deg)}}
 @keyframes mythglow{0%,100%{filter:drop-shadow(0 0 5px rgba(255,107,214,.85)) drop-shadow(0 0 12px rgba(122,245,255,.4))}50%{filter:drop-shadow(0 0 9px rgba(255,242,122,.9)) drop-shadow(0 0 20px rgba(255,107,214,.6))}}
 .mythwrap::before{content:"👑";position:absolute;left:50%;top:0;transform:translate(-50%,-62%) rotate(-8deg);font-size:22px;z-index:4;animation:crown 2.4s ease-in-out infinite;pointer-events:none}
@@ -322,6 +322,14 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
 .opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px}
 .opt b{display:block;font-weight:900}.opt span{font-size:13px;color:var(--soft);line-height:1.3;display:block}
 .opt.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--bg))}.opt.on b{color:var(--gold)}
+.prow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;background:var(--bar);border:2px solid var(--line);border-radius:14px;margin-bottom:8px}
+.prow.me{border-color:var(--me)}.prow .rn{width:22px;text-align:center;font-weight:900;color:var(--soft)}
+.prow .nm{flex:1;min-width:0}.prow .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow .nm span{font-size:12px;color:var(--soft)}
+.prow .wr{font:900 18px Nunito,sans-serif;color:var(--gold);text-align:right}.prow .wr small{display:block;font-size:10px;color:var(--soft);font-weight:700}
+.hrow{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--bar);border:2px solid var(--line);border-radius:12px;margin-bottom:6px}
+.hrow b{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;background:var(--soft)}
+.hrow.w b{background:var(--good)}.hrow.l b{background:var(--bad)}
+.hrow span{flex:1;min-width:0;font-weight:800}.hrow small{display:block;font-weight:600;color:var(--soft);font-size:12px}.hrow em{font-style:normal;font-weight:900;color:var(--soft)}
 .toast{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);background:rgba(10,20,6,.95);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;z-index:40;transition:transform .3s cubic-bezier(.2,1.3,.4,1);max-width:92vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 @media(max-height:650px){.mc{max-width:68px}.board{width:min(100%,calc((100dvh - 250px) * .8))}}
@@ -353,19 +361,26 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
   <div class="stack">
     <button class="btn gold" id="bNew">Nieuw potje</button>
     <button class="btn" id="bCards">🃏 Mijn kaarten</button>
+    <button class="btn" id="bPlayers">👥 Spelers</button>
     <div style="display:flex;gap:8px"><input id="iCode" maxlength="4" placeholder="CODE" autocomplete="off" style="text-transform:uppercase;letter-spacing:6px;text-align:center"><button class="btn" id="bJoin" style="width:46%">Meedoen</button></div>
     <button class="btn" id="bJoinRef">Meedoen als scheids</button>
     <button class="btn" id="bResume" style="display:none"></button>
     <a class="link" href="./" style="text-align:center">← Terug naar Zonderplan</a>
-    <p class="small" style="text-align:center;margin:0;opacity:.6">Versie 30 nov 11:50</p>
+    <p class="small" style="text-align:center;margin:0;opacity:.6">Versie 30 nov 12:40</p>
   </div>
 </section>
 
 <!-- verzameling -->
 <section class="scr" id="sCards">
-  <div class="top"><button class="ib" id="bCardsBack" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="flex:1;font-size:34px;color:var(--ink)">Mijn kaarten</h1><div class="small" id="cCount"></div></div>
+  <div class="top"><button class="ib" id="bCardsBack" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="cTitle" style="flex:1;font-size:34px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Mijn kaarten</h1><div class="small" id="cCount"></div></div>
   <div class="cscroll" id="cBody"></div>
-  <p class="small" style="text-align:center;margin:4px 0 0;opacity:.6">Versie 30 nov 11:50</p>
+  <p class="small" style="text-align:center;margin:4px 0 0;opacity:.6">Versie 30 nov 12:40</p>
+</section>
+
+<!-- spelers -->
+<section class="scr" id="sPlayers">
+  <div class="top"><button class="ib" id="bPlBack" aria-label="Terug"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1 style="flex:1;font-size:34px;color:var(--ink)">Spelers</h1></div>
+  <div class="cscroll" id="plBody"></div>
 </section>
 
 <!-- waiting -->
@@ -901,7 +916,8 @@ function watchProfile(){if(profUnsub)profUnsub();profUnsub=null;if(!FB||!user)re
   if(!d.v){const P={...d,v:3,chests:[...(d.chests||[]),...startChests()],cards:[...new Set([...STARTER,...(d.cards||[]).filter(k=>k!=='oetap'&&k!=='ad')])],deck:STARTER.slice()};FB.F.setDoc(profRef(),P).catch(e=>console.warn(e));return}
   // iedereen krijgt (1 keer) 4 houten kisten om mee te beginnen
   if(d.v<3){FB.F.setDoc(profRef(),{...d,v:3,chests:[...(d.chests||[]),...startChests()]}).catch(e=>console.warn(e));return}
-  PROF=d;homeBadge();if($('sCards').classList.contains('on'))renderCards();maybeSendDeck()},e=>console.warn(e))}
+  const nm=myName(),ph=user.photoURL||'';if(d.name!==nm||(d.photo||'')!==ph){FB.F.setDoc(profRef(),{...d,name:nm,photo:ph}).catch(e=>console.warn(e));return}
+  PROF=d;homeBadge();if($('sCards').classList.contains('on')&&!S.viewProf)renderCards();maybeSendDeck()},e=>console.warn(e))}
 async function saveProf(p){await FB.F.setDoc(profRef(),p);PROF=p}
 function homeBadge(){const b=$('bCards');if(!b)return;const n=(PROF&&PROF.chests||[]).length;b.innerHTML='🃏 Mijn kaarten'+(n?` <span class="cbadge">${n} ${n===1?'kist':'kisten'}</span>`:'')}
 function maybeSendDeck(){const g=S.g;if(mode!=='online'||!g||g.phase!=='decks'||!user||REF()||!g.players.includes(user.uid)||(g.ready&&g.ready[user.uid]))return;
@@ -909,22 +925,24 @@ function maybeSendDeck(){const g=S.g;if(mode!=='online'||!g||g.phase!=='decks'||
  act((g2,h,u)=>A_ownDeck(g2,h,u,PROF.deck)).then(ok=>{if(!ok)S.deckSent=null})}
 async function claimChest(g){if(!PROF||!user||REF()||!g.players.includes(user.uid))return;const key=g.code+':'+g.created;
  if(S.claiming===key||(PROF.claimed||[]).includes(key))return;S.claiming=key;
- const P=JSON.parse(JSON.stringify(PROF)),won=g.winner===user.uid;P.claimed=[...(P.claimed||[]),key].slice(-40);P.games=(P.games||0)+1;if(won)P.wins=(P.wins||0)+1;P.chests=P.chests||[];
+ const P=JSON.parse(JSON.stringify(PROF)),won=g.winner===user.uid;P.claimed=[...(P.claimed||[]),key].slice(-40);P.games=(P.games||0)+1;if(won)P.wins=(P.wins||0)+1;
+ const o=other(g,user.uid);P.hist=[...(P.hist||[]),{d:Date.now(),vs:g.names[o]||'?',r:!g.winner?'d':won?'w':'l',m:g.deckMode||'draft',lv:[g.lives[user.uid]||0,g.lives[o]||0],t:!!g.timeup}].slice(-25);P.chests=P.chests||[];
  let msg;if(P.chests.length<CHEST_SLOTS){const t=won?'gold':'wood';P.chests.push({id:rid(),type:t,from:g.code});msg=`Je kreeg een ${CHEST[t].n}! Open hem bij Mijn kaarten.`}else msg='Geen kist: je 4 kistenplekken zijn vol. Open eerst een kist.';
  try{await saveProf(P);setTimeout(()=>toast(msg),3200)}catch(e){console.warn(e);S.claiming=null}}
 function newOv(){const o=(g,v,l,d)=>`<button class="opt ${NEWC[g]===v?'on':''}" data-nc="${g}:${v}" aria-pressed="${NEWC[g]===v}"><b>${l}</b><span>${d}</span></button>`;
  openOv(`<div class="panel" style="max-height:88dvh;overflow:auto"><h2>Nieuw potje</h2><div class="csec" style="font-size:21px;margin-top:10px">Scheids</div>${o('kind','ref','Met scheids','De scheids doet mee met dezelfde code en keurt de slokken en gevechten.')}${o('kind','vriend','Vriendschappelijk','Zonder scheids. Je klikt zelf aan of je gedronken hebt. Eerlijk zijn!')}<div class="csec" style="font-size:21px">Kaarten</div>${o('deck','draft','Keuzegevecht','Om de beurt blind kaarten kiezen uit alle kaarten.')}${o('deck','own','Eigen deck','Iedereen speelt met zijn eigen 4 kaarten uit Mijn kaarten.')}<div class="acts"><button class="btn" data-a="close">Annuleren</button><button class="btn gold" data-new="go">Maak potje</button></div></div>`)}
-function renderCards(){const P=PROF;if(!P){$('cBody').innerHTML='<p class="small" style="text-align:center;margin-top:40px">Kaarten laden…</p>';$('cCount').textContent='';return}
+function renderCards(){const mine=!S.viewProf,P=mine?PROF:S.viewProf;$('cTitle').textContent=mine?'Mijn kaarten':(P&&P.name||'Speler');if(!P){$('cBody').innerHTML='<p class="small" style="text-align:center;margin-top:40px">Kaarten laden…</p>';$('cCount').textContent='';return}
  const own=new Set(P.cards),ord=['c','r','e','l','m'],all=[...KEYS].sort((a,b)=>ord.indexOf(tier(a))-ord.indexOf(tier(b))||CARDS[a].s-CARDS[b].s||CARDS[a].n.localeCompare(CARDS[b].n));
  $('cCount').textContent=`${P.cards.length}/${KEYS.length}`;const ch=P.chests||[];
  $('cBody').innerHTML=`<div class="cstats"><div><b>${P.wins||0}</b>gewonnen</div><div><b>${P.games||0}</b>potjes</div><div><b>${P.cards.length}/${KEYS.length}</b>kaarten</div></div>
- <div class="csec">Kisten</div><div class="chests">${Array.from({length:Math.max(CHEST_SLOTS,ch.length)},(_,i)=>{const c=ch[i];return c?`<button class="cslot" data-chest="${c.id}"><div class="chest ${c.type}"></div>${CHEST[c.type].n}<span class="open">Openen</span></button>`:`<div class="cslot empty">Lege plek<span style="font-weight:600">Speel een potje</span></div>`}).join('')}</div>
- <p class="small" style="margin:8px 2px 0">Na elk online potje krijg je een kist. Winnen geeft een gouden kist, met meer kans op epische en legendarische kaarten.</p>
- <div class="csec">Jouw deck</div><div class="cgrid">${P.deck.map(k=>`<button data-card="${k}" aria-label="${esc(CARDS[k].n)}">${cardHTML(k,'mini')}</button>`).join('')}</div>
- <p class="small" style="margin:8px 2px 0">Met dit deck speel je een potje met "Eigen deck". Tik op een kaart uit je verzameling om te wisselen.</p>
+ ${mine?`<div class="csec">Kisten</div><div class="chests">${Array.from({length:Math.max(CHEST_SLOTS,ch.length)},(_,i)=>{const c=ch[i];return c?`<button class="cslot" data-chest="${c.id}"><div class="chest ${c.type}"></div>${CHEST[c.type].n}<span class="open">Openen</span></button>`:`<div class="cslot empty">Lege plek<span style="font-weight:600">Speel een potje</span></div>`}).join('')}</div>
+ <p class="small" style="margin:8px 2px 0">Na elk online potje krijg je een kist. Winnen geeft een gouden kist, met meer kans op epische en legendarische kaarten.</p>`:''}
+ <div class="csec">${mine?'Jouw deck':'Deck'}</div><div class="cgrid">${P.deck.map(k=>`<button data-card="${k}" aria-label="${esc(CARDS[k].n)}">${cardHTML(k,'mini')}</button>`).join('')}</div>
+ ${mine?`<p class="small" style="margin:8px 2px 0">Met dit deck speel je een potje met "Eigen deck". Tik op een kaart uit je verzameling om te wisselen.</p>`:''}
+ <div class="csec">Uitslagen</div>${histHTML(P)}
  <div class="csec">Verzameling</div><div class="cgrid">${all.map(k=>`<button data-card="${k}" class="${own.has(k)?'':'lockd'}" aria-label="${esc(CARDS[k].n)}${own.has(k)?'':' (nog niet unlocked)'}">${P.deck.includes(k)?'<span class="indeck">deck</span>':''}${cardHTML(k,'mini')}</button>`).join('')}</div>`}
-function cardDetail(k){const P=PROF,c=CARDS[k],has=P.cards.includes(k),inD=P.deck.includes(k);
- const acts=!has?`<p class="ex">🔒 Nog niet unlocked. Open kisten om deze kaart te krijgen.</p><div class="acts"><button class="btn" data-a="close">Sluiten</button></div>`
+function cardDetail(k){const ro=!!S.viewProf,P=ro?S.viewProf:PROF,c=CARDS[k],has=P.cards.includes(k),inD=P.deck.includes(k),who=esc(P.name||'Deze speler');
+ const acts=ro?`<p class="ex">${!has?`🔒 ${who} heeft deze kaart nog niet.`:inD?`Deze kaart zit in het deck van ${who}.`:`${who} heeft deze kaart.`}</p><div class="acts"><button class="btn" data-a="close">Sluiten</button></div>`:!has?`<p class="ex">🔒 Nog niet unlocked. Open kisten om deze kaart te krijgen.</p><div class="acts"><button class="btn" data-a="close">Sluiten</button></div>`
   :inD?`<p class="ex">Deze kaart zit in je deck.</p><div class="acts"><button class="btn" data-a="close">Sluiten</button></div>`
   :`<div class="acts"><button class="btn" data-a="close">Sluiten</button><button class="btn gold" data-z="pick" data-k="${k}">In mijn deck</button></div>`;
  openOv(`<div style="${has?'':'filter:grayscale(.9)'}">${cardHTML(k,'big',`<div class="ktx"><p class="do">${esc(c.d)}</p>${c.e?`<p class="ex"><b>Extra:</b> ${esc(c.e)}</p>`:''}<p class="ex">Kost ${c.s} slokken · ${TIER[tier(k)]}</p>${acts}</div>`)}</div>`)}
@@ -949,7 +967,20 @@ function chestReveal(type,key){const R=$('rev'),t=key?tier(key):'c',col=key?TCOL
   if(key&&t!=='c')setTimeout(()=>{const c3=R.querySelector('.c3');if(c3){const [x,y]=center(c3);burst(x,y,t==='m'?['#ff6bd6','#7af5ff','#fff27a','#fff']:[col,'#fff',col],t==='m'?64:t==='l'?44:30,t==='m'?240:200)}},700)},1400)}
 $('rev').addEventListener('click',e=>{if(e.target.closest('[data-rev]')){$('rev').classList.remove('on');$('rev').innerHTML='';S.opening=false;renderCards();homeBadge()}});
 $('bCards').onclick=()=>{show('sCards');renderCards()};
-$('bCardsBack').onclick=()=>goHome();
+$('bCardsBack').onclick=()=>{if(S.viewProf){S.viewProf=null;openPlayers()}else goHome()};
+$('bCards').addEventListener('click',()=>{S.viewProf=null;renderCards()},true);
+function histHTML(P){const H=[...(P.hist||[])].reverse().slice(0,10);if(!H.length)return '<p class="small" style="margin:0 2px">Nog geen uitslagen.</p>';
+ return H.map(h=>`<div class="hrow ${h.r}"><b>${h.r==='w'?'W':h.r==='l'?'V':'G'}</b><span>${h.r==='w'?'Gewonnen':h.r==='l'?'Verloren':'Gelijkspel'} tegen ${esc(h.vs)}<small>${new Date(h.d).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})} · ${h.m==='own'?'Eigen deck':'Keuzegevecht'}${h.t?' · tijd op':''}</small></span><em title="levens">${(h.lv||[]).join(' - ')}</em></div>`).join('')}
+// alle spelers van het Zonderbord-spel
+async function openPlayers(){show('sPlayers');$('plBody').innerHTML='<p class="small" style="text-align:center;margin-top:40px">Spelers laden…</p>';
+ try{const qs=await FB.F.getDocs(FB.F.collection(FB.db,'zbprofiles'));const L=[];qs.forEach(d=>L.push({uid:d.id,...d.data()}));
+  L.sort((a,b)=>(b.wins||0)-(a.wins||0)||(b.games||0)-(a.games||0)||(b.cards||[]).length-(a.cards||[]).length);S.players=L;
+  $('plBody').innerHTML=L.length?`<p class="small" style="margin:0 2px 10px">Tik op een speler om zijn uitslagen, deck en kaarten te zien.</p>`+L.map((p,i)=>`<button class="prow ${p.uid===user.uid?'me':''}" data-pl="${p.uid}"><span class="rn">${i+1}</span><span class="av" style="${p.photo?`background-image:url('${esc(p.photo)}')`:''}">${p.photo?'':esc((p.name||'?')[0])}</span><span class="nm"><b>${esc(p.name||'Speler')}${p.uid===user.uid?' (jij)':''}</b><span>${p.games||0} potjes · ${(p.cards||[]).length}/${KEYS.length} kaarten</span></span><span class="wr">${p.wins||0}<small>gewonnen</small></span></button>`).join(''):'<p class="small">Nog geen spelers.</p>'}
+ catch(e){console.warn(e);$('plBody').innerHTML=`<p class="small" style="text-align:center;margin-top:40px">Spelers laden mislukt${e&&e.code==='permission-denied'?': check de Firestore-regels':''}.</p>`}}
+$('bPlayers').onclick=()=>openPlayers();
+$('bPlBack').onclick=()=>goHome();
+$('plBody').addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(!b)return;const p=(S.players||[]).find(x=>x.uid===b.dataset.pl);if(!p)return;
+ if(p.uid===user.uid){S.viewProf=null}else S.viewProf=p;show('sCards');renderCards();$('cBody').scrollTop=0});
 $('cBody').addEventListener('click',e=>{const c=e.target.closest('[data-chest]');if(c)return openChest(c.dataset.chest);const k=e.target.closest('[data-card]');if(k&&PROF)cardDetail(k.dataset.card)});
 
 /* ====== 9b. SLEPEN ====== */
