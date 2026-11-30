@@ -888,14 +888,17 @@ let pickBusy=false;
 // iedereen begint met de 4 gewone (goedkoopste) kaarten
 const STARTER=['gamble','whoepie','dennie','quentin'],CHEST_SLOTS=4;
 const CHEST={wood:{n:'Houten kist',odds:{c:.65,r:.27,e:.07,l:.01}},gold:{n:'Gouden kist',odds:{c:.15,r:.4,e:.28,l:.14,m:.03}}};
+const startChests=()=>Array.from({length:4},()=>({id:rid(),type:'wood',from:'start'}));
 let PROF=null,profUnsub=null,NEWC={kind:'ref',deck:'draft'};
 const profRef=()=>FB.F.doc(FB.db,'zbprofiles',user.uid);
 function watchProfile(){if(profUnsub)profUnsub();profUnsub=null;if(!FB||!user)return;
  profUnsub=FB.F.onSnapshot(profRef(),s=>{
-  if(!s.exists()){FB.F.setDoc(profRef(),{v:2,cards:STARTER,deck:STARTER,chests:[{id:rid(),type:'gold',from:'welkom'}],claimed:[],wins:0,games:0}).catch(e=>{console.warn(e);if(e&&e.code==='permission-denied')toast('Mijn kaarten: zijn de nieuwe Firestore-regels gepubliceerd?')});return}
+  if(!s.exists()){FB.F.setDoc(profRef(),{v:3,cards:STARTER,deck:STARTER,chests:startChests(),claimed:[],wins:0,games:0}).catch(e=>{console.warn(e);if(e&&e.code==='permission-denied')toast('Mijn kaarten: zijn de nieuwe Firestore-regels gepubliceerd?')});return}
   const d=s.data();
   // oude profielen (begonnen met 6 kaarten): terug naar de 4 gewone kaarten, gewonnen kaarten uit kisten blijven
-  if(!d.v){const P={...d,v:2,cards:[...new Set([...STARTER,...(d.cards||[]).filter(k=>k!=='oetap'&&k!=='ad')])],deck:STARTER.slice()};FB.F.setDoc(profRef(),P).catch(e=>console.warn(e));return}
+  if(!d.v){const P={...d,v:3,chests:[...(d.chests||[]),...startChests()],cards:[...new Set([...STARTER,...(d.cards||[]).filter(k=>k!=='oetap'&&k!=='ad')])],deck:STARTER.slice()};FB.F.setDoc(profRef(),P).catch(e=>console.warn(e));return}
+  // iedereen krijgt (1 keer) 4 houten kisten om mee te beginnen
+  if(d.v<3){FB.F.setDoc(profRef(),{...d,v:3,chests:[...(d.chests||[]),...startChests()]}).catch(e=>console.warn(e));return}
   PROF=d;homeBadge();if($('sCards').classList.contains('on'))renderCards();maybeSendDeck()},e=>console.warn(e))}
 async function saveProf(p){await FB.F.setDoc(profRef(),p);PROF=p}
 function homeBadge(){const b=$('bCards');if(!b)return;const n=(PROF&&PROF.chests||[]).length;b.innerHTML='🃏 Mijn kaarten'+(n?` <span class="cbadge">${n} ${n===1?'kist':'kisten'}</span>`:'')}
@@ -913,7 +916,7 @@ function renderCards(){const P=PROF;if(!P){$('cBody').innerHTML='<p class="small
  const own=new Set(P.cards),ord=['c','r','e','l','m'],all=[...KEYS].sort((a,b)=>ord.indexOf(tier(a))-ord.indexOf(tier(b))||CARDS[a].s-CARDS[b].s||CARDS[a].n.localeCompare(CARDS[b].n));
  $('cCount').textContent=`${P.cards.length}/${KEYS.length}`;const ch=P.chests||[];
  $('cBody').innerHTML=`<div class="cstats"><div><b>${P.wins||0}</b>gewonnen</div><div><b>${P.games||0}</b>potjes</div><div><b>${P.cards.length}/${KEYS.length}</b>kaarten</div></div>
- <div class="csec">Kisten</div><div class="chests">${Array.from({length:CHEST_SLOTS},(_,i)=>{const c=ch[i];return c?`<button class="cslot" data-chest="${c.id}"><div class="chest ${c.type}"></div>${CHEST[c.type].n}<span class="open">Openen</span></button>`:`<div class="cslot empty">Lege plek<span style="font-weight:600">Speel een potje</span></div>`}).join('')}</div>
+ <div class="csec">Kisten</div><div class="chests">${Array.from({length:Math.max(CHEST_SLOTS,ch.length)},(_,i)=>{const c=ch[i];return c?`<button class="cslot" data-chest="${c.id}"><div class="chest ${c.type}"></div>${CHEST[c.type].n}<span class="open">Openen</span></button>`:`<div class="cslot empty">Lege plek<span style="font-weight:600">Speel een potje</span></div>`}).join('')}</div>
  <p class="small" style="margin:8px 2px 0">Na elk online potje krijg je een kist. Winnen geeft een gouden kist, met meer kans op epische en legendarische kaarten.</p>
  <div class="csec">Jouw deck</div><div class="cgrid">${P.deck.map(k=>`<button data-card="${k}" aria-label="${esc(CARDS[k].n)}">${cardHTML(k,'mini')}</button>`).join('')}</div>
  <p class="small" style="margin:8px 2px 0">Met dit deck speel je een potje met "Eigen deck". Tik op een kaart uit je verzameling om te wisselen.</p>
