@@ -71,6 +71,8 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
 .ib svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .status{text-align:center;font-weight:800;font-size:14px;color:var(--soft);height:22px;margin:6px 0 2px;transition:color .2s}
 .status.mine{color:var(--gold)}
+.gclock{font:900 13px/1 Nunito,sans-serif;background:var(--bar);border:2px solid var(--line);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.gclock.low{color:#fff;background:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
 .tbar{height:6px;border-radius:99px;background:var(--bar2);overflow:hidden;margin:2px 8px 4px;visibility:hidden}
 .tbar.on{visibility:visible}.tbar i{display:block;height:100%;width:100%;background:var(--gold);border-radius:99px;transition:width .25s linear}
 .tbar.low i{background:var(--bad)}
@@ -380,7 +382,7 @@ h1,h2,.hand-f{font-family:"Patrick Hand",cursive;font-weight:400;margin:0;line-h
 <section class="scr" id="sGame">
   <div class="hd">
     <div class="pl me" id="pMe"><div class="nm" id="nMe"></div><div class="st"><span class="hearts" id="hMe"></span></div></div>
-    <div style="display:flex;gap:4px"><button class="ib" id="bRules" aria-label="Regels"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button><button class="ib" id="bHome" aria-label="Naar home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="display:flex;gap:4px"><button class="ib" id="bRules" aria-label="Regels"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button><button class="ib" id="bHome" aria-label="Naar home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button></div><div class="gclock" id="gclock" hidden aria-label="Speeltijd over"></div></div>
     <div class="pl op" id="pOp"><div class="nm" id="nOp"></div><div class="st"><span class="hearts" id="hOp"></span></div></div>
   </div>
   <div class="status" id="status"></div>
@@ -437,11 +439,11 @@ const CARDS={
  genieten:{n:'Jesse Hoere',c:'green',s:7,r:'m',d:'Pak een ruiten-kaart (♦) of een plaatje (boer, vrouw of heer)',e:'Lekker genieten! Elke keer dat hij een gevecht wint krijg je 1 leven terug (max 3). Haalt hij de finish, dan krijg je ook 1 leven terug'},
  quentin:{n:'Vuurkop Quentin',c:'red',s:2,d:'Pak een harten-kaart van 6 of hoger'}
 };
-const KEYS=Object.keys(CARDS),DECK=4,LIVES=3,WALL=2,DRINK_S=30,TURN_S=30;
+const KEYS=Object.keys(CARDS),DECK=4,LIVES=3,WALL=2,DRINK_S=30,TURN_S=30,GAME_MS=25*60*1000;
 /* extra's: w = als de kaart een gevecht wint, f = als de kaart de finish haalt */
 const FX={dktje:{w:'give5'},lillenn:{w:'both',f:'x2'},melvin:{w:'move3'},bigadam:{w:'give3'},desther:{w:'free'},jacko:{w:'gift'},rick:{run2:true},genieten:{w:'heal1',f:'heal'},woetroe:{w:'dmg1'},oetap:{f:'atje2'},oetapa:{f:'atje1'}};
 const fx=k=>FX[k]||{};
-const RULES=`<ol class="rl"><li>Kies om de beurt een dichte kaart. Max 4 in je deck. Je tegenstander ziet jouw kaarten nooit.</li><li>Keuzegevecht: je kiest om de beurt blind kaarten. Eigen deck: iedereen speelt met zijn eigen 4 kaarten uit Mijn kaarten.</li><li>Iedereen begint met de 4 gewone kaarten. Na elk online potje krijg je een kist met een nieuwe kaart. Winnen = gouden kist.</li><li>Iedereen heeft 3 levens. Wie alle levens kwijt is, verliest en neemt een atje.</li><li>Je deck is een rij van 4. Alleen de eerste 2 kun je inzetten. Zet je er een in, dan schuift je deck door. Gaat een kaart dood of haalt hij de finish, dan sluit hij achteraan aan.</li><li>In je beurt: sleep een kaart naar je startrij, óf sleep een kaart op het bord 1 vakje vooruit of opzij.</li><li>Neem eerst de slokken die op de kaart staan, binnen 30 seconden. Goedgekeurd: kaart op het bord. Afgekeurd: 1 leven eraf, de kaart blijft in je deck en de beurt wisselt.</li><li>Kaart naast of tegenover een kaart van de tegenstander: gevecht! Alleen dan zie je zijn kaart. Trek een echte kaart, de scheids beslist.</li><li>Sta je naast meerdere kaarten van de tegenstander, dan kies je zelf welke je aanvalt.</li><li>Staat jouw kaart in jouw beurt naast een kaart van de tegenstander, dan mag je aanvallen in plaats van bewegen: tik op je kaart en dan op de rode kaart met zwaarden.</li><li>Je hebt 30 seconden per beurt. Is de tijd op, dan gaat de beurt naar de ander.</li><li>Haal je de finish aan de overkant: tegenstander -1 leven.</li><li>Extra's: Sneaky melvin wint = niemand dood, 3 plekjes verder. Lil lenn wint = allebei dood, finish = -2 levens. Dk'tje en Big Adam winnen = slokken uitdelen. Desther. K wint = volgende kaart gratis. Oetap en Oetapa finish = atjes. Ho Ho Jacko wint = kies een kaart die 10 rondes lang 1 slok minder kost. Windkop Rick mag elke beurt 2 stappen vooruit. Tuinbaas Woetroe wint = jaagt ook de andere kaarten naast hem weg. Jesse Hoere (Mythisch) wint of haalt de finish = 1 leven terug.</li></ol>`;
+const RULES=`<ol class="rl"><li>Kies om de beurt een dichte kaart. Max 4 in je deck. Je tegenstander ziet jouw kaarten nooit.</li><li>Keuzegevecht: je kiest om de beurt blind kaarten. Eigen deck: iedereen speelt met zijn eigen 4 kaarten uit Mijn kaarten.</li><li>Iedereen begint met de 4 gewone kaarten. Na elk online potje krijg je een kist met een nieuwe kaart. Winnen = gouden kist.</li><li>Iedereen heeft 3 levens. Wie alle levens kwijt is, verliest en neemt een atje.</li><li>Je deck is een rij van 4. Alleen de eerste 2 kun je inzetten. Zet je er een in, dan schuift je deck door. Gaat een kaart dood of haalt hij de finish, dan sluit hij achteraan aan.</li><li>In je beurt: sleep een kaart naar je startrij, óf sleep een kaart op het bord 1 vakje vooruit of opzij.</li><li>Neem eerst de slokken die op de kaart staan, binnen 30 seconden. Goedgekeurd: kaart op het bord. Afgekeurd: 1 leven eraf, de kaart blijft in je deck en de beurt wisselt.</li><li>Kaart naast of tegenover een kaart van de tegenstander: gevecht! Alleen dan zie je zijn kaart. Trek een echte kaart, de scheids beslist.</li><li>Sta je naast meerdere kaarten van de tegenstander, dan kies je zelf welke je aanvalt.</li><li>Staat jouw kaart in jouw beurt naast een kaart van de tegenstander, dan mag je aanvallen in plaats van bewegen: tik op je kaart en dan op de rode kaart met zwaarden.</li><li>Een potje duurt maximaal 25 minuten. Is de tijd op, dan wint wie de meeste levens heeft. Evenveel levens: de meeste stenen in de muur, anders gelijkspel.</li><li>Je hebt 30 seconden per beurt. Is de tijd op, dan gaat de beurt naar de ander.</li><li>Haal je de finish aan de overkant: tegenstander -1 leven.</li><li>Extra's: Sneaky melvin wint = niemand dood, 3 plekjes verder. Lil lenn wint = allebei dood, finish = -2 levens. Dk'tje en Big Adam winnen = slokken uitdelen. Desther. K wint = volgende kaart gratis. Oetap en Oetapa finish = atjes. Ho Ho Jacko wint = kies een kaart die 10 rondes lang 1 slok minder kost. Windkop Rick mag elke beurt 2 stappen vooruit. Tuinbaas Woetroe wint = jaagt ook de andere kaarten naast hem weg. Jesse Hoere (Mythisch) wint of haalt de finish = 1 leven terug.</li></ol>`;
 
 /* ====== 3. HULP ====== */
 const $=id=>document.getElementById(id);
@@ -481,17 +483,21 @@ function beginCards(g){if(g.deckMode==='own'){g.phase='decks';g.ready={};ev(g,'d
 function A_ownDeck(g,h,u,deck){if(g.phase!=='decks')throw 'Het spel is al begonnen';if(!g.players.includes(u))throw 'Je speelt niet mee';
  if(!Array.isArray(deck)||deck.length!==DECK||new Set(deck).size!==DECK||deck.some(k=>!CARDS[k]))throw 'Je deck moet 4 verschillende kaarten hebben';
  h.deck=deck.slice();h.placed={};g.ready=g.ready||{};g.ready[u]=true;
- if(g.players.length===2&&g.players.every(x=>g.ready[x])){g.phase='play';g.turn=g.players[1];g.turnAt=Date.now();ev(g,'start');return}ev(g,'ready',{by:u})}
+ if(g.players.length===2&&g.players.every(x=>g.ready[x])){g.phase='play';g.turn=g.players[1];g.turnAt=Date.now();g.startAt=Date.now();ev(g,'start');return}ev(g,'ready',{by:u})}
 function ev(g,type,x={}){g.ev={n:(g.ev?.n||0)+1,type,...x}}
 function A_pick(g,h,u,slot){
  if(g.phase!=='draft'||g.pickTurn!==u)throw 'Niet jouw beurt';if(g.taken[slot])throw 'Al gepakt';if(h.deck.length>=DECK)throw 'Je deck is vol';
  h.deck.push(dec(g.pool)[slot]);g.taken[slot]=u;
  const cnt=x=>Object.values(g.taken).filter(v=>v===x).length,o=other(g,u);
- if(cnt(u)>=DECK&&cnt(o)>=DECK){g.phase='play';g.turn=g.players[1];g.turnAt=Date.now();ev(g,'start');return}
+ if(cnt(u)>=DECK&&cnt(o)>=DECK){g.phase='play';g.turn=g.players[1];g.turnAt=Date.now();g.startAt=Date.now();ev(g,'start');return}
  g.pickTurn=cnt(o)<DECK?o:u;ev(g,'pick',{by:u});
 }
 function endTurn(g){g.turn=other(g,g.turn);g.turnN=(g.turnN||0)+1;g.turnAt=Date.now()}
 // 30 seconden per beurt: is de tijd op, dan gaat de beurt naar de ander
+// 25 minuten per potje: daarna wint wie de meeste levens heeft (gelijk: de meeste stenen in de muur, anders gelijkspel)
+function A_timeup(g){if(g.phase!=='play'||!g.startAt||Date.now()-g.startAt<GAME_MS-5000)return;const [a,b]=g.players;let W=null;
+ if(g.lives[a]!==g.lives[b])W=g.lives[a]>g.lives[b]?a:b;else{const wa=(g.wall||{})[a]||0,wb=(g.wall||{})[b]||0;if(wa!==wb)W=wa>wb?a:b}
+ g.battle=null;g.drink=null;g.choose=null;g.phase='over';g.winner=W;g.timeup=true;ev(g,'timeup')}
 function A_timeout(g,n){if(g.phase!=='play'||!free(g)||!g.turnAt||(g.turnN||0)!==n)return;ev(g,'timeout',{by:g.turn});endTurn(g)}
 function queueOf(g,h){const onB=new Set(Object.values(g.board).map(b=>b.t)),gi={};(g.gone||[]).forEach((t,i)=>gi[t]=i);const fresh=[],ret=[],board=[];
  for(const k of h.deck){const ts=Object.keys(h.placed).filter(t=>h.placed[t]===k);if(ts.some(t=>onB.has(t))){board.push(k);continue}const d=ts.filter(t=>t in gi).map(t=>gi[t]);if(d.length)ret.push([Math.max(...d),k]);else fresh.push(k)}
@@ -672,8 +678,8 @@ function render(){
  if(draft)st=g.pickTurn===me?'Kies een dichte kaart':`${g.names[op]} kiest een kaart…`;
  else if(g.phase==='play'&&g.choose&&!g.battle)st=g.choose.u===me&&!REF()?'Je staat naast meerdere kaarten: tik op de kaart die je wilt aanvallen':`${g.names[g.choose.u]} kiest wie hij aanvalt…`;
  else if(g.phase==='play'){if(g.battle)st='Gevecht!';else if(g.drink)st=`${g.names[g.drink.u]} drinkt…`;else if(g.turn===me)st=S.placing?'Tik op een gouden vakje':S.sel!=null?(enemiesNear(g,S.sel).length?'Zet een stap, of tik op een rode kaart om aan te vallen':'Kies waar je kaart heen gaat'):(g.free&&g.free[me]?'Jouw beurt: je volgende kaart is gratis!':'Jouw beurt: sleep een kaart of zet een stap');else st=`Beurt van ${g.names[op]}`}
- else if(g.phase==='over')st=g.winner===me?'Gewonnen!':'Verloren';
- if(REF()){if(draft)st=`${g.names[g.pickTurn]} kiest een kaart…`;else if(g.phase==='play')st=g.choose&&!g.battle?`${g.names[g.choose.u]} kiest wie hij aanvalt…`:g.battle?'Gevecht! Jij beslist wie wint':g.drink?`${g.names[g.drink.u]} drinkt, jij keurt het`:`Beurt van ${g.names[g.turn]}`;else if(g.phase==='over')st=`${g.names[g.winner]} wint!`}
+ else if(g.phase==='over')st=!g.winner?'Gelijkspel':g.winner===me?'Gewonnen!':'Verloren';
+ if(REF()){if(draft)st=`${g.names[g.pickTurn]} kiest een kaart…`;else if(g.phase==='play')st=g.choose&&!g.battle?`${g.names[g.choose.u]} kiest wie hij aanvalt…`:g.battle?'Gevecht! Jij beslist wie wint':g.drink?`${g.names[g.drink.u]} drinkt, jij keurt het`:`Beurt van ${g.names[g.turn]}`;else if(g.phase==='over')st=g.winner?`${g.names[g.winner]} wint!`:'Gelijkspel'}
  $('status').textContent=st;$('status').dataset.base=st;$('status').classList.toggle('mine',active===me&&g.phase!=='over');
  if(draft)renderPool();else renderBoard();
  renderTray();renderSheet();
@@ -732,7 +738,14 @@ function renderSheet(){
 }
 
 /* ====== 7b. BEURT-TIMER ====== */
-let toFired=null;
+let toFired=null,tuFired=null;
+setInterval(()=>{const g=S.g,ck=$('gclock');if(!ck)return;const on=!!g&&g.phase==='play'&&!!g.startAt&&$('sGame').classList.contains('on');ck.hidden=!on;if(!on)return;
+ const left=GAME_MS-(Date.now()-g.startAt),sec=Math.max(0,Math.ceil(left/1000));ck.textContent='⏱ '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');ck.classList.toggle('low',left<=120000);
+ const key=g.code+':'+g.startAt;S.warned=S.warned||{};
+ for(const [ms,txt] of [[300000,'Nog 5 minuten speeltijd!'],[60000,'Nog 1 minuut speeltijd!']])if(left<=ms&&left>ms-3000&&!S.warned[key+ms]){S.warned[key+ms]=1;toast(txt)}
+ if(left>0||tuFired===key)return;
+ const mine=mode==='local'||(g.turn===S.me&&!REF())||left<=-5000;if(mine){tuFired=key;act(g2=>A_timeup(g2))}
+},500);
 setInterval(()=>{const g=S.g,bar=$('tbar');if(!bar)return;
  const on=!!g&&g.phase==='play'&&free(g)&&!!g.turnAt&&$('sGame').classList.contains('on');
  bar.classList.toggle('on',on);if(!on)return;
@@ -779,7 +792,8 @@ function onState(){
  if(e.type==='attack'&&e.by!==me)toast(`${g.names[e.by]} valt aan!`);
  if(e.type==='timeout'){S.sel=null;S.placing=null;toast(e.by===me&&!REF()&&mode!=='local'?'Tijd is op! De beurt gaat naar '+g.names[other(g,me)]:`Tijd is op voor ${g.names[e.by]}!`)}
  if(e.type==='freeplace')toast(`${g.names[e.by]} zet gratis een kaart neer!`);
- if(g.phase==='over'){$('sheet').classList.remove('on');const won=g.winner===me;const W=g.winner,Lo=other(g,W),wl=g.lives[W];cutQ.then(()=>{hold(`${confetti()}<svg class="trophy" viewBox="0 0 64 64"><path d="M18 8h28v12c0 9-6 16-14 16S18 29 18 20z" fill="#f5b324"/><path d="M18 12H8c0 9 4 14 11 15M46 12h10c0 9-4 14-11 15" fill="none" stroke="#f5b324" stroke-width="4"/><path d="M27 36h10l2 10H25z" fill="#d99611"/><rect x="18" y="46" width="28" height="8" rx="2" fill="#7a4d06"/><path d="M24 12h6v14c-4-2-6-6-6-14z" fill="#fff" opacity=".35"/></svg><div class="ttl" style="margin-top:10px;${mode==='local'||REF()||won?'':'color:var(--op)'}">${mode==='local'||REF()?esc(g.names[W])+' wint!':won?'Gewonnen!':'Verloren'}</div><div class="sub">${nm(W)} wint met nog ${wl} ${wl===1?'leven':'levens'} over. ${nm(Lo)} heeft geen levens meer en neemt een atje!</div><div style="font-size:30px;color:var(--bad);margin-top:8px;animation:fade .4s .6s both">${hearts(wl)}</div><button class="btn gold" style="margin-top:20px;width:220px" id="bAgain">${mode==='local'?'Nog een potje':'Naar home'}</button>`);$('bAgain').onclick=()=>{unhold();mode==='local'?startLocal():goHome()}});return}
+ if(g.phase==='over'&&!g.winner){$('sheet').classList.remove('on');cutQ.then(()=>{hold(`<div style="font-size:64px">⏱</div><div class="ttl" style="margin-top:10px">Gelijkspel!</div><div class="sub">De 25 minuten zijn op. ${nm(g.players[0])} en ${nm(g.players[1])} hebben evenveel levens. Niemand wint.</div><button class="btn gold" style="margin-top:20px;width:220px" id="bAgain">${mode==='local'?'Nog een potje':'Naar home'}</button>`);$('bAgain').onclick=()=>{unhold();mode==='local'?startLocal():goHome()}});return}
+ if(g.phase==='over'){$('sheet').classList.remove('on');const won=g.winner===me;const W=g.winner,Lo=other(g,W),wl=g.lives[W];cutQ.then(()=>{hold(`${confetti()}<svg class="trophy" viewBox="0 0 64 64"><path d="M18 8h28v12c0 9-6 16-14 16S18 29 18 20z" fill="#f5b324"/><path d="M18 12H8c0 9 4 14 11 15M46 12h10c0 9-4 14-11 15" fill="none" stroke="#f5b324" stroke-width="4"/><path d="M27 36h10l2 10H25z" fill="#d99611"/><rect x="18" y="46" width="28" height="8" rx="2" fill="#7a4d06"/><path d="M24 12h6v14c-4-2-6-6-6-14z" fill="#fff" opacity=".35"/></svg><div class="ttl" style="margin-top:10px;${mode==='local'||REF()||won?'':'color:var(--op)'}">${mode==='local'||REF()?esc(g.names[W])+' wint!':won?'Gewonnen!':'Verloren'}</div><div class="sub">${g.timeup?`⏱ De 25 minuten zijn op! ${nm(W)} heeft de meeste levens (${wl} tegen ${g.lives[Lo]}). ${nm(Lo)} neemt een atje!`:`${nm(W)} wint met nog ${wl} ${wl===1?'leven':'levens'} over. ${nm(Lo)} heeft geen levens meer en neemt een atje!`}</div><div style="font-size:30px;color:var(--bad);margin-top:8px;animation:fade .4s .6s both">${hearts(wl)}</div><button class="btn gold" style="margin-top:20px;width:220px" id="bAgain">${mode==='local'?'Nog een potje':'Naar home'}</button>`);$('bAgain').onclick=()=>{unhold();mode==='local'?startLocal():goHome()}});return}
  maybeTurnBanner(false);
 }
 function maybeGift(){const g=S.g;if(REF())return;if(!g||g.phase!=='play'||g.battle||!g.gift||!g.gift[S.me]||S.giftOpen)return;S.giftOpen=true;cutQ.then(()=>{if(!S.g.gift||!S.g.gift[S.me]){S.giftOpen=false;return}openOv(`<div class="panel"><h2>Cadeautje van Jacko!</h2><p class="small" style="text-align:center;margin:6px 0 12px">Kies een kaart uit je deck. Die kost 10 rondes lang 1 slok minder.</p><div class="tray" style="padding:0">${S.h.deck.map(k=>`<button class="mc" data-gift="${k}" aria-label="${esc(CARDS[k].n)}">${cardHTML(k,'mini','',costOf(S.h,k,S.g))}</button>`).join('')}</div></div>`,true)})}
