@@ -358,7 +358,7 @@ th{color:var(--mu)}
 .shead button{background:none;border:0;color:#d7e3ef;font:600 15px var(--fb);cursor:pointer;display:flex;align-items:center;gap:4px}
 .gmodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .gm{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:20px;border:2px solid var(--gc);background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--gc) 45%,#0b1a28),#07111b 75%);box-shadow:0 0 22px color-mix(in srgb,var(--gc) 45%,transparent),inset 0 0 30px color-mix(in srgb,var(--gc) 25%,transparent);overflow:hidden;cursor:pointer;color:#fff;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font:inherit;transition:transform .15s}
-.gm:hover{transform:translateY(-3px)}
+@media (hover:hover){.gm:hover{transform:translateY(-3px)}}
 .gm .art{position:absolute;inset:0 0 34% 0;display:grid;place-items:center}
 .gm .art svg{width:86%;height:auto;max-height:100%}
 .gm .gi{width:52px;height:52px;border-radius:14px;border:2px solid var(--gc);background:rgba(4,12,20,.75);display:grid;place-items:center;color:var(--gc);box-shadow:0 0 14px color-mix(in srgb,var(--gc) 60%,transparent);position:relative}
@@ -1060,7 +1060,7 @@ function openPerson(n){if(!n)return;pushNav();curName=n;view="person";closeDrawe
 function openCompIn(g,id){pushNav();if(g!==game){game=g;try{localStorage.setItem("zb-game",g)}catch(e){}applyGame()}view="comps";open=id;compTab="stand";closeDrawer();render();scrollTop()}
 function openTeam(i){const n=names()[i];if(!n)return;if(TM[n]&&!PN[pkey(n)]){openClub(n);return}openPerson(n)}
 function tIdx(n){return names().indexOf(n)}
-function setGame(g){NAV=[];game=g;draft=null;pdraft=null;try{localStorage.setItem("zb-game",g)}catch(e){}view="home";open=null;openT=null;teamName=null;editM=null;editC=null;applyGame();closeDrawer();render();scrollTop()}
+function setGame(g){const stay=view==="home";NAV=[];game=g;draft=null;pdraft=null;try{localStorage.setItem("zb-game",g)}catch(e){}view="home";open=null;openT=null;teamName=null;editM=null;editC=null;applyGame();closeDrawer();render();if(!stay)scrollTop()}
 function openDrawer(){$("#drawer").classList.add("on");$("#scrim").classList.add("on");setTimeout(()=>{const b=$("#drawer button");b&&b.focus()},50)}
 function closeDrawer(){$("#drawer").classList.remove("on");$("#scrim").classList.remove("on")}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
