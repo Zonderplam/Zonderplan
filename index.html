@@ -35,6 +35,7 @@
 :root[data-game="voetvolley"]{--top:#3ddc3a}
 :root[data-game="fifa"]{--top:#1fa2ff}
 :root[data-game="clash"]{--top:#c13cff}
+:root[data-game="coach"]{--top:#f2b51d}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -364,6 +365,13 @@ th{color:var(--mu)}
 .gm b{position:relative;font:italic 800 clamp(20px,5.4vw,27px)/1.1 var(--fd);margin:8px 6px 14px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .gm .now{position:absolute;top:10px;right:10px;background:var(--gc);color:#061018;font:800 12px var(--fb);padding:3px 9px;border-radius:99px}
 .gm.on{outline:3px solid #fff;outline-offset:-6px}
+.gm:nth-child(5):last-child{grid-column:1/-1;aspect-ratio:auto;min-height:150px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:0 18px}
+.gm:nth-child(5):last-child .art{inset:14px 14px 14px auto;width:48%}
+.gm:nth-child(5):last-child .gi,.gm:nth-child(5):last-child b{z-index:1}
+.gm:nth-child(5):last-child b{margin:0}
+.playz.cc{background:radial-gradient(circle at 15% 50%,#2d7a3a,#155a2a 45%,#0b2614);border-color:#3f8f4a}
+.fanc{width:64px;height:56px;flex:none;display:grid;place-items:center}
+.fanc svg{width:62px;height:auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
 .duo{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
 .nx{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));box-shadow:var(--shadow);text-align:left;padding:0;cursor:pointer;color:var(--ink);font:inherit;width:100%}
 .nx .nh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font:italic 800 22px var(--fd)}
@@ -393,7 +401,9 @@ th{color:var(--mu)}
 .ndots{display:flex;justify-content:flex-end;gap:7px;padding:0 20px 14px}
 .ndots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
 .ndots i.on{background:var(--brand);box-shadow:0 0 8px var(--brand)}
-@media (min-width:640px){.gmodes{grid-template-columns:repeat(4,minmax(0,1fr))}.gm b{font-size:24px}.duo{grid-template-columns:1fr 1fr}}
+@media (min-width:640px){.gmodes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:820px){.gmodes{grid-template-columns:repeat(5,minmax(0,1fr))}.gm:nth-child(5):last-child{grid-column:auto;aspect-ratio:4/5;min-height:0;flex-direction:column;justify-content:flex-end;padding:0;gap:0}.gm:nth-child(5):last-child .art{inset:0 0 34% 0;width:auto}.gm b{font-size:clamp(17px,1.95vw,24px)!important}.gm:nth-child(5):last-child b{font-size:clamp(15px,1.6vw,22px)!important}.gm:nth-child(5):last-child b{margin:8px 6px 14px}}
+@media (min-width:640px){.gm b{font-size:24px}.duo{grid-template-columns:1fr 1fr}}
 
 /* desktop: vaste zijbalk links */
 @media (min-width:1000px){
@@ -537,12 +547,14 @@ const MAIL={service:"",template:"",key:""};
 // Video's uploaden via Cloudinary (gratis): vul je Cloud name en de naam van je "unsigned" upload preset in
 const CLOUD={name:"ifs25l9d",preset:"xd7vh2bm"};
 const ADMIN_EMAIL="beheer@zonderbord.nl";
+const COACH_URL="coach.html";
 
 const GM={
  voetvolley:{n:"Voetvolley",e:"🏐",u:"spelers",c:"#3ddc3a"},
  zonderbord:{n:"Zonderbord",e:"🏆",u:"spelers",c:"#ff8a1f"},
  fifa:{n:"FIFA",e:"🎮",u:"spelers",c:"#1fa2ff"},
- clash:{n:"Clash Royale",e:"⚔️",u:"spelers",c:"#c13cff"}
+ clash:{n:"Clash Royale",e:"⚔️",u:"spelers",c:"#c13cff"},
+ coach:{n:"Coachcarrière",e:"📋",u:"spelers",c:"#f2b51d"}
 };
 const IC={
  chev:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
@@ -586,12 +598,14 @@ const GART={
  zonderbord:'<svg viewBox="0 0 120 100"><path d="M6 86 28 26h64l22 60z" fill="#a8602a"/><path d="M14 80 32 32h56l18 48z" fill="#c98446"/><g stroke="#8a4d1f" stroke-width="1.2" opacity=".55"><path d="M40 32l-12 48M52 32l-6 48M64 32v48M76 32l6 48M88 32l12 48"/></g><g><ellipse cx="44" cy="62" rx="11" ry="5" fill="#111"/><ellipse cx="44" cy="59.5" rx="11" ry="5" fill="#2c2c2c"/><ellipse cx="80" cy="50" rx="10" ry="4.5" fill="#111"/><ellipse cx="80" cy="47.8" rx="10" ry="4.5" fill="#333"/><ellipse cx="64" cy="72" rx="12" ry="5.5" fill="#b58a52"/><ellipse cx="64" cy="69.3" rx="12" ry="5.5" fill="#f0d29e"/><ellipse cx="64" cy="69.3" rx="5" ry="2.2" fill="#d8b47a"/><ellipse cx="58" cy="42" rx="9" ry="4" fill="#b58a52"/><ellipse cx="58" cy="40" rx="9" ry="4" fill="#efd19b"/></g></svg>',
  fifa:'<svg viewBox="0 0 120 100"><g fill="#fff"><circle cx="16" cy="10" r="2.6"/><circle cx="24" cy="8" r="2.6"/><circle cx="32" cy="10" r="2.6"/><circle cx="88" cy="10" r="2.6"/><circle cx="96" cy="8" r="2.6"/><circle cx="104" cy="10" r="2.6"/></g><path d="M0 74c30-10 90-10 120 0v26H0z" fill="#1b8f3a"/><path d="M0 74c30-10 90-10 120 0" stroke="#bff3c9" stroke-width="1.5" fill="none" opacity=".7"/><path d="M36 30h48c12 0 19 11 21 25l1.4 10c1 8-8 12-13.5 6.5L84 63H36l-8.9 8.5C21.6 77 12.6 73 13.6 65L15 55c2-14 9-25 21-25z" fill="#0d2440" stroke="#7cc8ff" stroke-width="3"/><path d="M36 41v14M29 48h14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="44" r="4" fill="#ffd34d"/><circle cx="88" cy="52" r="4" fill="#5ee82a"/><circle cx="72" cy="52" r="4" fill="#ff6a6a"/><circle cx="80" cy="60" r="4" fill="#7cc8ff"/></svg>',
  clash:'<svg viewBox="0 0 120 100"><g stroke="#cfd6e6" stroke-width="5" stroke-linecap="round"><path d="M22 88 92 22"/><path d="M98 88 28 22"/></g><g stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"><path d="M22 88l10-10M98 88 88 78"/></g><path d="M30 64 36 28l14 16 10-22 10 22 14-16 6 36z" fill="#ffc83d" stroke="#a8740b" stroke-width="2.5" stroke-linejoin="round"/><rect x="30" y="62" width="60" height="12" rx="3" fill="#f0b01f" stroke="#a8740b" stroke-width="2.5"/><circle cx="60" cy="68" r="3.5" fill="#e0365a"/><circle cx="44" cy="68" r="2.6" fill="#3a8bff"/><circle cx="76" cy="68" r="2.6" fill="#3a8bff"/></svg>'
+ ,coach:'<svg viewBox="0 0 120 100"><rect x="8" y="14" width="104" height="72" rx="6" fill="#1e7a35"/><g fill="#23883c"><rect x="8" y="14" width="13" height="72"/><rect x="34" y="14" width="13" height="72"/><rect x="60" y="14" width="13" height="72"/><rect x="86" y="14" width="13" height="72"/></g><g fill="none" stroke="#e9f7ea" stroke-width="1.6" opacity=".9"><rect x="12" y="18" width="96" height="64" rx="2"/><path d="M60 18v64"/><circle cx="60" cy="50" r="10"/><rect x="12" y="36" width="14" height="28"/><rect x="94" y="36" width="14" height="28"/></g><g fill="#f2b51d" stroke="#5a3d00" stroke-width="1"><circle cx="32" cy="34" r="4"/><circle cx="32" cy="66" r="4"/><circle cx="46" cy="50" r="4"/></g><g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M76 30l6 6M82 30l-6 6M76 64l6 6M82 64l-6 6"/></g><path d="M50 46c6-8 14-10 22-8" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="3 3"/><path d="m72 38-5-3 1 5z" fill="#fff"/><circle cx="60" cy="50" r="3.2" fill="#fff" stroke="#222" stroke-width=".8"/></svg>'
 };
 const GICO={
  voetvolley:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="11" rx="1.5"/><path d="M3 10h18M3 13.5h18M7.5 6v11M12 6v11M16.5 6v11"/><path d="M5 17v3M19 17v3" stroke-linecap="round"/></svg>',
  zonderbord:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="10" cy="14" rx="7" ry="3.2"/><path d="M3 14v2.2c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2V14"/><ellipse cx="15" cy="8" rx="6" ry="2.7"/><path d="M9 8v1.8c0 1.5 2.7 2.7 6 2.7s6-1.2 6-2.7V8"/></svg>',
  fifa:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 6h10c3 0 5 3 5.5 7l.4 3c.3 2.4-2.4 3.7-4 2l-2.4-2.5H7.5L5.1 18c-1.6 1.7-4.3.4-4-2l.4-3C2 9 4 6 7 6z"/><path d="M7.5 10v4M5.5 12h4" stroke-linecap="round"/><circle cx="16" cy="11" r="1.1" fill="currentColor"/><circle cx="18" cy="13.4" r="1.1" fill="currentColor"/></svg>',
- clash:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 17 5 7l4.5 4.5L12 5l2.5 6.5L19 7l1 10z"/><path d="M4 20h16"/></svg>'
+ clash:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 17 5 7l4.5 4.5L12 5l2.5 6.5L19 7l1 10z"/><path d="M4 20h16"/></svg>',
+ coach:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><circle cx="9.5" cy="10" r="1.3"/><circle cx="9.5" cy="16" r="1.3"/><path d="m13.5 9 3 3m0-3-3 3M13 16h4" stroke-linecap="round"/></svg>'
 };
 const TROPHY='<svg viewBox="0 0 140 120" aria-hidden="true"><ellipse cx="70" cy="112" rx="40" ry="6" fill="#000" opacity=".45"/><rect x="44" y="94" width="52" height="14" rx="3" fill="#1b1410"/><rect x="50" y="86" width="40" height="10" rx="2" fill="#c8901d"/><path d="M62 70h16v18H62z" fill="#d9a02a"/><path d="M38 12h64v12c0 28-14 46-32 46S38 52 38 24z" fill="#f2bf3a"/><path d="M38 18H22c0 20 10 30 22 32M102 18h16c0 20-10 30-22 32" stroke="#e0a92a" stroke-width="6" fill="none"/><path d="M52 18c0 22 6 36 14 40" stroke="#fff3c2" stroke-width="5" stroke-linecap="round" opacity=".65" fill="none"/><path d="M38 12h64" stroke="#ffe08a" stroke-width="4"/></svg>';
 let tt;window.alert=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{t.style.display="none"},3200)};
@@ -667,7 +681,7 @@ function doneAt(c){return Math.max(c.created||0,...Object.values(c.meta||{}).map
 function rankOf(g,n){const C=RAWC.filter(c=>(c.game||"zonderbord")===g&&c.ranked&&(c.teams||[]).includes(n)&&isDone(c)).sort((a,b)=>doneAt(b)-doneAt(a));
  for(const c of C){const x=(finalPlaces(c)||[]).find(y=>y.name===n);if(x)return placeRank(x.place)}return null}
 function modeChip(c){return c.ranked?"⭐ Voor ranks":"Oefen"}
-function usesPoints(c){return ["fifa","clash"].includes(c.game||"zonderbord")&&c.type==="league"}
+function usesPoints(c){return ["fifa","clash","coach"].includes(c.game||"zonderbord")&&c.type==="league"}
 function duelMode(c){return (c.game||"zonderbord")==="fifa"}
 function duels(c){const P={};leagueFix(c).forEach(r=>r.games.forEach(g=>{const[x,y]=[g.a,g.b].sort(),k=x+"\u0000"+y,d=P[k]=P[k]||{x,y,gx:0,gy:0,n:0,done:0};d.n++;const sc=(c.scores||{})[g.key];if(sc){d.done++;if(g.a===x){d.gx+=sc[0];d.gy+=sc[1]}else{d.gx+=sc[1];d.gy+=sc[0]}}}));return Object.values(P)}
 function pointRows(c){
@@ -1069,12 +1083,13 @@ function chrome(){
  $("#drawer").innerHTML=`<div class="dh"><button class="logo" onclick="go('home')" style="background:none;border:0;padding:0;cursor:pointer" aria-label="Zonderplan, naar Home"><span class="lw">${LOGO}<b>Zonder<em>plan</em></b></span><svg class="sw" viewBox="0 0 150 10" aria-hidden="true"><path d="M2 8 Q75 -2 148 6" stroke="#5ee82a" stroke-width="3" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 4px #5ee82a)"/></svg></button><button class="ib" onclick="closeDrawer()" aria-label="Menu sluiten">${IC.x}</button></div>
  <div class="dl">Menu</div>${nav.map(([k,l,ic])=>`<button class="di ${view===k||(k==="teams"&&view==="team")||(k==="players"&&view==="person")?"on":""}" onclick="go('${k}')">${ic}${l}</button>`).join("")}
  <a class="di" href="spel.html" style="text-decoration:none">${IC.pad}Zonderbord spelen</a>
+ <a class="di" href="${COACH_URL}" style="text-decoration:none">${GICO.coach}Coachcarrière spelen</a>
  <div class="dl">Gamemodes</div>${Object.keys(GM).map(k=>`<button class="di g ${game===k?"on":""}" style="--gcol:${GM[k].c}" onclick="setGame('${k}')"><span class="gdot" style="background:${GM[k].c};color:${GM[k].c}"></span>${GM[k].n}${game===k?IC.check:""}</button>`).join("")}
  <div class="dl">Account</div><button class="di ${view==="me"?"on":""}" onclick="go('me')">${IC.user}Mijn profiel${inv?`<span class="cnt" aria-label="${inv} uitnodiging${inv===1?"":"en"}">${inv}</span>`:""}</button>
  ${admin&&canWrite?`<button class="di ${view==="add"?"on":""}" onclick="go('add')">${IC.plus}Beheer</button><button class="di" onclick="logout()">${IC.unlock}Uitloggen</button>`:`<button class="di ${view==="login"?"on":""}" onclick="go('login')">${IC.lock}Beheer</button>`}
  ${window.firebase&&!isStandalone()?`<button class="di ${view==="install"?"on":""}" onclick="installApp()">${IC.down}App installeren</button>`:""}
  ${live?"":`<p class="note">Nog niet verbonden met de database</p>`}
- <p class="note" style="opacity:.7">Versie 28 nov · met Zonderbord-spel</p>
+ <p class="note" style="opacity:.7">Versie 3 dec · met Coachcarrière</p>
  <svg class="dpad" viewBox="0 0 96 66" aria-hidden="true"><path d="M24 8h48c12 0 20 10 22 24l2 14c1 10-9 16-17 9l-10-9H27l-10 9c-8 7-18 1-17-9l2-14C4 18 12 8 24 8z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28 24v16M20 32h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="27" r="3.5" fill="currentColor"/><circle cx="74" cy="35" r="3.5" fill="currentColor"/></svg>`;
 }
 function render(){
@@ -1108,11 +1123,23 @@ function newsItems(){
   else L.push({t:c.created||0,gc:GM[g].c,title:"Nieuwe competitie!",text:`${c.name} is begonnen bij ${GM[g].n}${c.ranked?" en telt mee voor de ranks":""}.`,btn:"Bekijk",act:`openCompIn('${g}','${c.id}')`})});
  RAWT.filter(t=>t.name).forEach(t=>{const f=t.founder&&PM[t.founder];L.push({t:t.created||0,gc:"#5ee82a",title:"Nieuw team: "+t.name,text:f?`Opgericht door ${f.name}. Wil je erbij? Vraag de leider om een uitnodiging.`:"Bekijk de selectie en de leider.",btn:"Bekijk team",act:`openClub(${jsq(t.name)})`})});
  return L.sort((a,b)=>b.t-a.t).slice(0,5)}
+// Coachcarrière: de vaste online competitie met alle accounts
+function coachComp(){return [...RAWC].filter(c=>c.game==="coach"&&c.type==="league").sort((a,b)=>(b.created||0)-(a.created||0))[0]||null}
+function coachAccounts(){return RAWP.filter(p=>p.name&&(p.owner||EMBY[p.id])).map(p=>p.name).sort((a,b)=>a.localeCompare(b,"nl"))}
+function coachNext(){const S=12*3600e3,O=3600e3,now=Date.now(),t=(Math.floor((now+O)/S)+1)*S-O,d=new Date(t).toDateString(),day=d===new Date(now).toDateString()?"vandaag":d===new Date(now+864e5).toDateString()?"morgen":new Date(t).toLocaleDateString("nl-NL",{weekday:"long"});
+ return day+" om "+new Date(t).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})}
+function coachBanner(){const c=coachComp(),run=c&&!isDone(c),acc=admin&&canWrite?coachAccounts():[];
+ let h=`<a class="playz cc" href="${COACH_URL}"><span class="fanc" aria-hidden="true">${GART.coach}</span><span class="pzt"><b>Coachcarrière spelen</b><span>${run?`Volgende ronde: <b style="display:inline;font:inherit;color:#f5d36b">${coachNext()}</b>. Elke 12 uur een nieuwe ronde.`:`Stel je team op, koop spelers en speel elke 12 uur tegen de anderen.`}</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
+ if(admin&&canWrite&&!run)h+=`<div style="margin:-4px 0 16px;padding:14px 16px;border-radius:18px;background:#0f1d2b;border:1px solid #2a3f55;text-align:left"><b style="font:italic 800 20px var(--fd)">Online competitie Coachcarrière</b><p class="note" style="margin:6px 0 12px;text-align:left">${c?"De vorige competitie is klaar. ":""}Start een vaste competitie met alle ${acc.length} spelers die een account hebben: iedereen speelt 1x tegen iedereen, elke 12 uur een ronde.${acc.length?"<br>"+acc.map(esc).join(", "):""}</p><button class="go" onclick="startCoachComp()" ${acc.length<2?"disabled":""}>Competitie starten</button></div>`;
+ return h}
+async function startCoachComp(){const acc=coachAccounts();if(acc.length<2){alert("Er zijn minder dan 2 spelers met een account");return}
+ const id="c"+Date.now(),d={game:"coach",name:"Online competitie Coachcarrière",type:"league",x:1,ranked:true,teams:acc,scores:{},meta:{},created:Date.now()};
+ try{await put("comps",id,d);alert("Competitie gestart! De eerste ronde wordt gespeeld zodra iemand Coachcarrière opent.")}catch(e){alert("Starten mislukt")}}
 function homeHtml(){
  const up=upcoming(),res=allRes().sort((a,b)=>b.t-a.t),last=res[0],nx=up[0],fn=firstName(),N=newsItems();window._up=up;
  let h=`<section class="hero"><h2>Welkom${fn?`, <em>${esc(fn)}!</em>`:"!"}</h2><p>Kies een gamemode, bekijk je programma of beheer je team.</p><div class="bar2"></div></section>`;
  h+=`<div class="shead"><h3>${IC.pad}Gamemodes</h3></div><div class="gmodes">${Object.keys(GM).map(k=>`<button class="gm ${game===k?"on":""}" style="--gc:${GM[k].c}" onclick="setGame('${k}')" aria-pressed="${game===k}">${game===k?`<span class="now">Gekozen</span>`:""}<span class="art" aria-hidden="true">${GART[k]}</span><span class="gi" aria-hidden="true">${GICO[k]}</span><b>${GM[k].n}</b></button>`).join("")}</div>`;
- h+=`<a class="playz" href="spel.html"><span class="fanz" aria-hidden="true"><i></i><i></i><i></i></span><span class="pzt"><b>Zonderbord spelen</b><span>Kies blind je kaarten. Versla je vrienden. Online of op 1 telefoon.</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
+ h+=game==="coach"?coachBanner():`<a class="playz" href="spel.html"><span class="fanz" aria-hidden="true"><i></i><i></i><i></i></span><span class="pzt"><b>Zonderbord spelen</b><span>Kies blind je kaarten. Versla je vrienden. Online of op 1 telefoon.</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
  h+=`<div class="duo" style="--gc:${GM[game].c}">`;
  h+=`<button class="nx" onclick="${nx?`openComp('${nx.c.id}')`:`go('program')`}"><div class="nh">${IC.cal}Volgende wedstrijd<span class="ch2">${IC.chev}</span></div><div class="nb"><span class="ico">${GICO[game]}</span><div>${nx?`<b>${esc(GM[game].n)}</b><div class="who">${esc(nx.g.a)} – ${esc(nx.g.b)}</div><div class="meta">${IC.trophy.replace('width="22" height="22"','width="16" height="16"')}${esc(nx.c.name)} · ${esc(nx.g.label)}</div>`:`<b>Niets gepland</b><div class="who">Zodra er een competitie loopt, zie je hier de eerstvolgende wedstrijd.</div>`}</div></div><span class="ghost" aria-hidden="true">${GART[game]}</span><span class="bar3"></span></button>`;
  h+=`<button class="nx" onclick="go('results')"><div class="nh">${IC.trophy}Laatste uitslag<span class="ch2">${IC.chev}</span></div><div class="nb"><span class="ico">${GICO[game]}</span><div>${last?`<b>${esc(GM[game].n)}</b><div class="who">${last.sa>last.sb?`<strong>${esc(last.a)}</strong>`:esc(last.a)} ${last.sa} – ${last.sb} ${last.sb>last.sa?`<strong>${esc(last.b)}</strong>`:esc(last.b)}</div><div class="meta">${esc(last.kind==="c"?last.c.name+" · "+last.label:"Vriendschappelijk")}${ago(last.t)?" · "+esc(ago(last.t)):""}</div>`:`<b>Nog geen uitslagen</b><div class="who">De eerste uitslag verschijnt hier.</div>`}</div></div><span class="ghost" aria-hidden="true">${GART[game]}</span><span class="bar3"></span></button></div>`;
