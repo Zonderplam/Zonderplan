@@ -1125,16 +1125,20 @@ function newsItems(){
  return L.sort((a,b)=>b.t-a.t).slice(0,5)}
 // Coachcarrière: de vaste online competitie met alle accounts
 function coachComp(){return [...RAWC].filter(c=>c.game==="coach"&&c.type==="league").sort((a,b)=>(b.created||0)-(a.created||0))[0]||null}
-function coachAccounts(){return RAWP.filter(p=>p.name&&(p.owner||EMBY[p.id])).map(p=>p.name).sort((a,b)=>a.localeCompare(b,"nl"))}
+function coachAccounts(){const seen=new Set(),out=[];RAWP.forEach(p=>{const n=String(p.name||"").trim();if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());out.push(n)}});return out.sort((a,b)=>a.localeCompare(b,"nl"))}
 function coachNext(){const S=12*3600e3,O=3600e3,now=Date.now(),t=(Math.floor((now+O)/S)+1)*S-O,d=new Date(t).toDateString(),day=d===new Date(now).toDateString()?"vandaag":d===new Date(now+864e5).toDateString()?"morgen":new Date(t).toLocaleDateString("nl-NL",{weekday:"long"});
  return day+" om "+new Date(t).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})}
 function coachBanner(){const c=coachComp(),run=c&&!isDone(c),acc=admin&&canWrite?coachAccounts():[];
- let h=`<a class="playz cc" href="${COACH_URL}"><span class="fanc" aria-hidden="true">${GART.coach}</span><span class="pzt"><b>Coachcarrière spelen</b><span>${run?`Volgende ronde: <b style="display:inline;font:inherit;color:#f5d36b">${coachNext()}</b>. Elke 12 uur een nieuwe ronde.`:`Stel je team op, koop spelers en speel elke 12 uur tegen de anderen.`}</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
- if(admin&&canWrite&&!run)h+=`<div style="margin:-4px 0 16px;padding:14px 16px;border-radius:18px;background:#0f1d2b;border:1px solid #2a3f55;text-align:left"><b style="font:italic 800 20px var(--fd)">Online competitie Coachcarrière</b><p class="note" style="margin:6px 0 12px;text-align:left">${c?"De vorige competitie is klaar. ":""}Start een vaste competitie met alle ${acc.length} spelers die een account hebben: iedereen speelt 1x tegen iedereen, elke 12 uur een ronde.${acc.length?"<br>"+acc.map(esc).join(", "):""}</p><button class="go" onclick="startCoachComp()" ${acc.length<2?"disabled":""}>Competitie starten</button></div>`;
+ let h=`<a class="playz cc" href="${COACH_URL}"><span class="fanc" aria-hidden="true">${GART.coach}</span><span class="pzt"><b>Coachcarrière spelen</b><span>${run?`Volgende ronde: <b style="display:inline;font:inherit;color:#f5d36b">${coachNext()}</b>. Elke 12 uur een nieuwe ronde.`:`De online competitie met alle spelers start zo. Elke 12 uur een nieuwe ronde.`}</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
  return h}
-async function startCoachComp(){const acc=coachAccounts();if(acc.length<2){alert("Er zijn minder dan 2 spelers met een account");return}
- const id="c"+Date.now(),d={game:"coach",name:"Online competitie Coachcarrière",type:"league",x:1,ranked:true,teams:acc,scores:{},meta:{},created:Date.now()};
- try{await put("comps",id,d);alert("Competitie gestart! De eerste ronde wordt gespeeld zodra iemand Coachcarrière opent.")}catch(e){alert("Starten mislukt")}}
+// automatisch: loopt er geen Coachcarrière-competitie, dan start er meteen een met alle spelers
+let LOADED=new Set(),coachBusy=false,AUTHU=null;
+async function ensureCoachComp(){if(coachBusy||!LOADED.has("comps")||!LOADED.has("players"))return;const c=coachComp();if(c&&!isDone(c))return;
+ const teams=coachAccounts();if(teams.length<2)return;let n=1;while(RAWC.some(x=>x.id==="coach_s"+n))n++;const id="coach_s"+n;
+ const d={game:"coach",name:"Online competitie Coachcarrière"+(n>1?" · seizoen "+n:""),type:"league",x:1,ranked:true,teams,scores:{},meta:{},created:Date.now(),auto:true};
+ coachBusy=true;
+ try{if(window.firebase&&live){if(!AUTHU)return;const ref=db.collection("comps").doc(id);await db.runTransaction(async tx=>{const x=await tx.get(ref);if(!x.exists)tx.set(ref,d)})}
+  else if(admin&&canWrite)await put("comps",id,d)}catch(e){console.warn("coach comp",e)}finally{coachBusy=false}}
 function homeHtml(){
  const up=upcoming(),res=allRes().sort((a,b)=>b.t-a.t),last=res[0],nx=up[0],fn=firstName(),N=newsItems();window._up=up;
  let h=`<section class="hero"><h2>Welkom${fn?`, <em>${esc(fn)}!</em>`:"!"}</h2><p>Kies een gamemode, bekijk je programma of beheer je team.</p><div class="bar2"></div></section>`;
@@ -1660,9 +1664,9 @@ applyGame();render();
  if(!window.firebase){alert("Kon Firebase niet laden, check je internet");return}
  firebase.initializeApp(firebaseConfig);
  db=firebase.firestore();live=true;
- firebase.auth().onAuthStateChanged(u=>{admin=canWrite=!!u&&u.email===ADMIN_EMAIL;ME=null;watchEmails(admin);watchInvites(!!u);if(u&&!admin)linkMe(u);else render()});
+ firebase.auth().onAuthStateChanged(u=>{AUTHU=u;setTimeout(ensureCoachComp,500);admin=canWrite=!!u&&u.email===ADMIN_EMAIL;ME=null;watchEmails(admin);watchInvites(!!u);if(u&&!admin)linkMe(u);else render()});
  firebase.auth().getRedirectResult().catch(()=>{});
- const sub=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));applyGame();render()},e=>console.error(c,e));
+ const sub=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));LOADED.add(c);applyGame();render();ensureCoachComp()},e=>console.error(c,e));
  sub("matches",x=>RAWM=x);sub("teams",x=>RAWT=x);sub("tourns",x=>RAWTO=x);sub("comps",x=>RAWC=x);sub("players",x=>RAWP=x);sub("media",x=>RAWMED=x);sub("bets",x=>RAWBET=x);
  render();
 })();
