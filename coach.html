@@ -432,6 +432,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .pbox h3{margin:22px 0 10px;font-size:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--light)}
 .pxi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.pxi.sm{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pxi .fwrap{cursor:default}
+.plp{position:relative;margin:4px 0 6px}.plp .pc{cursor:default}.plp .pc:hover{transform:translate(-50%,-50%)}
+.pform2{display:flex;align-items:baseline;gap:8px;margin:0 0 8px}.pform2 b{font-size:22px;color:var(--chalk)}.pform2 span{color:var(--muted);font-size:13px}
 .plist{display:flex;flex-direction:column;gap:6px}
 .plist>div{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px}
 .plist>div span:not(.tiny){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plist b{font-variant-numeric:tabular-nums}
@@ -740,12 +742,12 @@ function pkey(n){return String(n||"").trim().toLowerCase()}
   try{const ps=await fdb.collection('players').get();const seen=new Set(),teams=[];
    ps.docs.forEach(d=>{const n=String((d.data()||{}).name||'').trim();if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());teams.push(n)}});
    teams.sort((a,b)=>a.localeCompare(b,'nl'));if(teams.length<2)return;
-   let n=1;while(all.some(c=>c.id==='coach_s'+n))n++;const ref=fdb.collection('comps').doc('coach_s'+n);
+   let n=1;while(all.some(c=>c.id==='coach2_s'+n))n++;const ref=fdb.collection('comps').doc('coach2_s'+n);
    await fdb.runTransaction(async tx=>{const x=await tx.get(ref);if(x.exists)return;
     tx.set(ref,{game:'coach',name:'Online competitie Coachcarrière'+(n>1?' · seizoen '+n:''),type:'league',x:1,ranked:true,teams,scores:{},meta:{},created:Date.now(),auto:true})})}
   catch(e){console.warn('competitie',e)}finally{creating=false}}
  fdb.collection('comps').where('game','==','coach').onSnapshot(x=>{const all=x.docs.map(d=>({id:d.id,...d.data()}));
-  const L=all.filter(c=>c.type==='league'&&Array.isArray(c.teams)&&c.teams.length>1).sort((a,b)=>(b.created||0)-(a.created||0));
+  const L=all.filter(c=>String(c.id).startsWith('coach2_')&&c.type==='league'&&Array.isArray(c.teams)&&c.teams.length>1).sort((a,b)=>(b.created||0)-(a.created||0));
   ZP.comp=L.find(c=>!isDone(c))||null;ZP.last=L[0]||null;ZP.ready=true;window.dispatchEvent(new Event('zpcomp'));
   if(!ZP.comp)authReady.then(()=>newSeason(all))},e=>console.warn(e));
  authReady.then(async u=>{
@@ -1857,7 +1859,7 @@ function cleanSide(raw,name){let o;try{o=typeof raw==='string'?JSON.parse(raw):r
   xi.push({id:Number.isInteger(p.id)?p.id:null,name:String(p.name||'Speler').slice(0,28),short:String(p.short||p.name||'').slice(0,18),no:Math.max(0,Math.min(99,Math.round(+p.no)||0)),fp:p.fp,st:p.st.map(v=>Math.max(20,Math.min(99,Math.round(+v)||20))),r:Math.max(30,Math.min(99,Math.round(+p.r)||50))})}
  return {name:String(name||o.name||'Club').slice(0,24),form:o.form,sty:[-1,0,1].includes(o.sty)?o.sty:0,xi}}
 const olLogo=v=>Number.isInteger(v)&&v>=0&&v<CL.length;
-function olOk(md){return md&&md.id&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
+function olOk(md){return md&&md.id&&!(md.cid&&window.ZP&&!String(md.cid).startsWith('coach2_'))&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
 function olSides(md){if(!olOk(md))return null;const a=cleanSide(md.sh,md.hn),b=cleanSide(md.sa,md.an);if(!a||!b)return null;
  const k0=kitFor(md.hl),k1=kitFor(md.al,k0);k0.gk=gkKit(k0.c1,k1.c1);k1.gk=gkKit(k0.c1,k1.c1,k0.gk);return [Object.assign(a,k0),Object.assign(b,k1)]}
 const olMe=md=>MK.uid&&md.h===MK.uid?0:MK.uid&&md.a===MK.uid?1:-1;
@@ -1909,13 +1911,13 @@ function olLockTick(){if(!MK.db||OL.locking||!OL.lr)return;const now=Date.now();
 function compProg(c){const R=ZP.rounds(c),sc=c.scores||{};const tot=R.reduce((n,r)=>n+r.games.filter(g=>g.a&&g.b).length,0),done=Object.keys(sc).length;
  const next=R.findIndex(rd=>rd.games.some(g=>g.a&&g.b&&!sc[g.key]));return {tot,done,rounds:R.length,next:next<0?R.length:next+1}}
 async function olEnsureComp(k,comp){if(!MK.db||OL.busy)return;const now=Date.now();if(now<OL.tryAt)return;OL.tryAt=now+20000;OL.busy=true;
- try{const ref=MK.db.doc('slots/'+k);let sn=await ref.get();if(sn.exists)return;
+ try{const ref=MK.db.doc('slots/'+comp.id+'_'+k);let sn=await ref.get();if(sn.exists)return;
   const a=await ref.acquire({holder:MK.uid,ttlMs:15000});if(!a.acquired)return;sn=await ref.get();if(sn.exists)return;
   const R=ZP.rounds(comp),sc=comp.scores||{},used=new Set([...OL.matches.values()].filter(m=>m.cid===comp.id).map(m=>m.ck));
   const r=R.findIndex(rd=>rd.games.some(g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key)));
   if(r<0){await ref.set({k,by:MK.uid,ts:now,n:0,cid:comp.id,done:true});return}
   let n=0;for(const g of R[r].games){if(!g.a||!g.b||sc[g.key]||used.has(g.key))continue;const h=compSide(g.a),w=compSide(g.b);
-   await MK.db.doc('matches/z'+k+'_'+n).set({k,T:slotT(k),h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key))>>>0,cid:comp.id,ck:g.key,zh:g.a,za:g.b,rd:r+1});n++}
+   await MK.db.doc('matches/z'+comp.id+'_'+k+'_'+n).set({k,T:slotT(k),h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key))>>>0,cid:comp.id,ck:g.key,zh:g.a,za:g.b,rd:r+1});n++}
   await ref.set({k,by:MK.uid,ts:now,n,cid:comp.id,round:r+1})}
  catch(e){console.warn(e)}finally{OL.busy=false}}
 // uitslagen die nog niet in de Zonderplan-competitie staan alsnog doorgeven
@@ -2017,7 +2019,9 @@ function openProf(ref){if(!ref)return;const f=profFind(ref),tm=profTeam(f),st=pr
   ${form?`<div class="pform"><span>Vorm</span>${form}</div>`:''}
   <h3>Team</h3>
   ${pro?`<p class="note" style="margin:0 0 10px">${esc(pro.form||'')}${pro.style?' · '+esc(pro.style):''} · teamkracht <b style="color:var(--chalk)">${pw}</b>${tm.ai?' · speelt nog met het standaardteam':''}</p>
-  <div class="pxi">${(pro.xi||[]).map(card).join('')}</div>
+  <div class="pform2"><b>${esc(pro.form||'')}</b><span>opstelling</span></div>
+  <div class="lp plp">${PSVG}${(()=>{const XY=FM[pro.form]?slotXY(pro.form):slotXY('4-4-2');return (pro.xi||[]).slice(0,11).map((p,i)=>{const q=Object.assign({nat:'',t:tierOf(p.r||50)},p),xy=XY[i]||[50,50];
+   return `<div class="pc ${q.t}" style="left:${xy[0].toFixed(1)}%;top:${xy[1].toFixed(1)}%"><span class="mc"><i class="mph" style="background-image:url('${imgOf(q)}')"></i><b class="mr">${+q.r||''}</b><span class="mpo">${esc(q.fp||'')}</span><span class="mfl">${flagSVG(natOf(q))}</span><span class="mn">${esc(q.key&&SN[q.key]?SN[q.key]:String(q.name||'').split(' ').slice(-1)[0])}</span></span></div>`}).join('')})()}</div>
   ${(pro.bench||[]).length?`<h3>Bank</h3><div class="pxi sm">${pro.bench.map(card).join('')}</div>`:''}`:'<p class="note">Nog geen team.</p>'}
   ${scorers.length?`<h3>Topscorers online</h3><div class="plist">${scorers.map(p=>`<div><span>${esc(p.name)}</span><b>${p.g} ${p.g===1?'goal':'goals'}</b></div>`).join('')}</div>`:''}
   <h3>Uitslagen</h3>

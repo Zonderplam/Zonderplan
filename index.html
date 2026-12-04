@@ -1133,9 +1133,10 @@ function coachBanner(){const c=coachComp(),run=c&&!isDone(c),acc=admin&&canWrite
  let h=`<a class="playz cc" href="${COACH_URL}"><span class="fanc" aria-hidden="true">${GART.coach}</span><span class="pzt"><b>Coachcarrière spelen</b><span>${run?`Volgende ronde: <b style="display:inline;font:inherit;color:#f5d36b">${coachNext()}</b>. Elke 12 uur een nieuwe ronde.`:`De online competitie met alle spelers start zo. Elke 12 uur een nieuwe ronde.`}</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
  return h}
 // automatisch: loopt er geen Coachcarrière-competitie, dan start er meteen een met alle spelers
-let LOADED=new Set(),coachBusy=false,AUTHU=null;
-async function ensureCoachComp(){if(coachBusy||!LOADED.has("comps")||!LOADED.has("players"))return;const c=coachComp();if(c&&!isDone(c))return;
- const teams=coachAccounts();if(teams.length<2)return;let n=1;while(RAWC.some(x=>x.id==="coach_s"+n))n++;const id="coach_s"+n;
+let LOADED=new Set(),coachBusy=false,AUTHU=null,OLDCOACH=[];
+async function ensureCoachComp(){if(coachBusy||!LOADED.has("comps")||!LOADED.has("players"))return;
+ if(admin&&canWrite&&OLDCOACH.length){const old=OLDCOACH.slice();OLDCOACH=[];for(const c of old){try{await db.collection("comps").doc(c.id).delete()}catch(e){}}}const c=coachComp();if(c&&!isDone(c))return;
+ const teams=coachAccounts();if(teams.length<2)return;let n=1;while(RAWC.some(x=>x.id==="coach2_s"+n))n++;const id="coach2_s"+n;
  const d={game:"coach",name:"Online competitie Coachcarrière"+(n>1?" · seizoen "+n:""),type:"league",x:1,ranked:true,teams,scores:{},meta:{},created:Date.now(),auto:true};
  coachBusy=true;
  try{if(window.firebase&&live){if(!AUTHU)return;const ref=db.collection("comps").doc(id);await db.runTransaction(async tx=>{const x=await tx.get(ref);if(!x.exists)tx.set(ref,d)})}
@@ -1682,7 +1683,7 @@ applyGame();render();
  firebase.auth().onAuthStateChanged(u=>{AUTHU=u;setTimeout(ensureCoachComp,500);admin=canWrite=!!u&&u.email===ADMIN_EMAIL;ME=null;watchEmails(admin);watchInvites(!!u);if(u&&!admin)linkMe(u);else render()});
  firebase.auth().getRedirectResult().catch(()=>{});
  const sub=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));LOADED.add(c);applyGame();render();ensureCoachComp()},e=>console.error(c,e));
- sub("matches",x=>RAWM=x);sub("teams",x=>RAWT=x);sub("tourns",x=>RAWTO=x);sub("comps",x=>RAWC=x);sub("players",x=>RAWP=x);sub("media",x=>RAWMED=x);sub("bets",x=>RAWBET=x);
+ sub("matches",x=>RAWM=x);sub("teams",x=>RAWT=x);sub("tourns",x=>RAWTO=x);sub("comps",x=>{OLDCOACH=x.filter(c=>c.game==="coach"&&!String(c.id).startsWith("coach2_"));RAWC=x.filter(c=>!OLDCOACH.includes(c))});sub("players",x=>RAWP=x);sub("media",x=>RAWMED=x);sub("bets",x=>RAWBET=x);
  render();
 })();
 </script>
