@@ -938,7 +938,7 @@ const FLG={
  EN:'<rect width="9" height="6" fill="#fff"/><rect x="3.7" width="1.6" height="6" fill="#cf142b"/><rect y="2.2" width="9" height="1.6" fill="#cf142b"/>',
  ES:'<rect width="9" height="6" fill="#c60b1e"/><rect y="1.5" width="9" height="3" fill="#ffc400"/>'};
 const flagSVG=(n,c)=>`<svg class="${c||'flg'}" viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true">${FLG[n]||FLG.NL}</svg>`;
-const NEAR={NL:['BE','DE'],BE:['NL','DE'],DE:['NL','BE'],EN:[],ES:[]};
+const NEAR={NL:['BE','DE','EN'],BE:['NL','DE','ES'],DE:['NL','BE'],EN:['NL','ES'],ES:['EN','BE']};
 function chemLinks(f){const XY=slotXY(f),rows=[];XY.forEach((xy,i)=>{let r=rows.find(r=>Math.abs(r.y-xy[1])<1);if(!r){r={y:xy[1],i:[]};rows.push(r)}r.i.push(i)});
  rows.sort((a,b)=>b.y-a.y);rows.forEach(r=>r.i.sort((a,b)=>XY[a][0]-XY[b][0]));const out=new Set(),add=(a,b)=>out.add(a<b?a+'-'+b:b+'-'+a);
  rows.forEach((r,ri)=>{for(let k=0;k<r.i.length-1;k++)add(r.i[k],r.i[k+1]);
@@ -947,7 +947,7 @@ function chemLinks(f){const XY=slotXY(f),rows=[];XY.forEach((xy,i)=>{let r=rows.
   const nearest=(i,arr)=>arr.reduce((b,j)=>Math.abs(XY[j][0]-XY[i][0])<Math.abs(XY[b][0]-XY[i][0])?j:b,arr[0]);
   r.i.forEach(i=>add(i,nearest(i,nx.i)));nx.i.forEach(j=>add(j,nearest(j,r.i)))});
  return [...out].map(k=>k.split('-').map(Number))}
-function linkScore(a,b,ta,tb){const na=natOf(a),nb=natOf(b);let s=na===nb?2:NEAR[na].includes(nb)?1:0;if(eff(a,ta)>=a.r)s+=.5;if(eff(b,tb)>=b.r)s+=.5;return s}
+function linkScore(a,b,ta,tb){const na=natOf(a),nb=natOf(b);let s=na===nb?2:(NEAR[na]||[]).includes(nb)?1:0;if(a.key&&b.key)s=Math.max(s,1.5);if(eff(a,ta)>=a.r)s+=.5;if(eff(b,tb)>=b.r)s+=.5;return s}
 const linkCol=s=>s>=2.5?'#3ddc5a':s>=1.5?'#ffa63a':'#ff4a4a';
 function chemData(){const T=slotTypes(SQ.form),L=chemLinks(SQ.form),ls=L.map(([a,b])=>({a,b,s:linkScore(P(SQ.xi[a]),P(SQ.xi[b]),T[a],T[b])}));
  const tot=ls.length?Math.round(ls.reduce((x,l)=>x+l.s,0)/ls.length/3*100):50;return {ls,tot}}
