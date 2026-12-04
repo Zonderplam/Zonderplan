@@ -464,6 +464,12 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .psn{display:flex;align-items:baseline;gap:8px}.psn b{font-size:28px;font-variant-numeric:tabular-nums;color:var(--light)}.psn span{color:var(--muted);font-size:14px;font-weight:600}
 .pschips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}.pschips span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}.pschips b{color:var(--chalk)}
 .zbp{font-size:12px;font-weight:700;color:var(--chalk)}
+/* top teamkracht */
+.pwr .pwn{width:22px;text-align:center;color:var(--muted)}
+.pwr .pwt{font-size:18px;color:var(--light);font-variant-numeric:tabular-nums}
+.pwr .pwc{width:28px;font-size:11px;color:var(--muted);text-align:left}
+.pwr.me{border-color:var(--light)}
+.plist .pwr:nth-child(1) .pwn{color:#f2c94c}.plist .pwr:nth-child(2) .pwn{color:#c9d1d9}.plist .pwr:nth-child(3) .pwn{color:#d08a4a}
 /* wedstrijd */
 .mhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
 .mt{display:flex;align-items:center;gap:8px;min-width:0}.mt.r{flex-direction:row-reverse;text-align:right}
@@ -637,6 +643,7 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
   <button class="btn y" data-fr style="width:100%;margin-bottom:14px">Oefenpotje tegen een vriend</button>
   <div class="card"><b>Wedstrijden</b><div id="olMatches"></div></div>
   <div class="card"><b>Online ranglijst</b><div id="olTable"></div></div>
+  <div class="card"><b>Top teamkracht</b><p class="note" style="margin:4px 0 8px">Teamkracht van elke coach, met chemie erbij. Tik op een club voor zijn team.</p><div id="olPower"></div></div>
  </section>
 
  <section class="view" id="v-club">
@@ -1785,8 +1792,12 @@ function kitFor(logo,other){const L=CL[logo];let c1=L[2],c2=L[3];if(other&&lumD(
 const GKS=['#22d3a5','#f97316','#ec4899','#a3e635','#38bdf8','#facc15'];
 const gkKit=(...cs)=>GKS.map(g=>[g,Math.min(...cs.map(c=>lumD(g,c)))]).sort((a,b)=>b[1]-a[1])[0][0];
 const STN={Aanvallend:1,Balans:0,Verdedigend:-1};
+function seasonKey(){return (window.ZP&&ZP.comp&&ZP.comp.id)||('car'+((typeof C!=='undefined'&&C&&C.season)||1))}
+function sForm(p){if(!p)return 0;const id=p.key?'zb:'+p.key:'p:'+p.name+':'+p.fp+':'+(p.b||p.r),hs=x=>{let h=2166136261;for(const c of String(x))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0},u=x=>(hs(x)%20001)/10000-1;
+ const trait=u('trait|'+id),luck=u('vorm|'+id+'|'+seasonKey()),sc=.55*trait+.75*luck+((p.r||0)>=70?.2:0);
+ return sc>.8?5:sc>.45?3:sc>.1?1:sc>-.45?0:sc>-.8?-2:-3}
 function mySide(boost){const T=slotTypes(SQ.form),cb=chemBonus();boost=[(boost?boost[0]:0)+cb,(boost?boost[1]:0)+cb];
- return {name:myName(),form:SQ.form,sty:STN[SQ.style],xi:SQ.xi.map((id,i)=>{const p=P(id),f=eff(p,T[i])/p.r,st=p.st.map(v=>Math.round(v*f));
+ return {name:myName(),form:SQ.form,sty:STN[SQ.style],xi:SQ.xi.map((id,i)=>{const p=P(id),f=eff(p,T[i])/p.r,F=sForm(p),st=p.st.map(v=>Math.round(v*f)+F);
   if(boost&&T[i]!=='K'){st[1]+=boost[0]*.6;st[3]+=boost[0]*.6;st[4]+=boost[1]*.6}
   return {id:p.id,name:p.name,short:sn(p),no:p.no,fp:p.fp,st,r:p.r}})}}
 function oppSide(i){const sq=i===99?PR.sq:oppSq(i);return {name:tname(i),form:sq.form,sty:STN[sq.sty],xi:sq.xi.map(p=>({name:p.name,short:p.short,no:p.no,fp:p.fp,st:p.st,r:p.r}))}}
@@ -2010,7 +2021,15 @@ function compStand(c){const t=new Map(),me=zkey(window.ZP&&ZP.me&&ZP.me.name);
  const sc=c.scores||{};ZP.rounds(c).forEach(rd=>rd.games.forEach(g=>{const s=sc[g.key];if(!s)return;const h=t.get(zkey(g.a)),a=t.get(zkey(g.b));if(!h||!a)return;const x=+s[0]||0,y=+s[1]||0;
   h.P++;a.P++;h.GF+=x;h.GA+=y;a.GF+=y;a.GA+=x;if(x>y){h.W++;a.L++;h.Pts+=3}else if(x<y){a.W++;h.L++;a.Pts+=3}else{h.D++;a.D++;h.Pts++;a.Pts++}}));
  return [...t.values()].sort((p,q)=>q.Pts-p.Pts||(q.GF-q.GA)-(p.GF-p.GA)||q.GF-p.GF||String(p.n).localeCompare(String(q.n)))}
-function renderOnline(){if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
+function powerOf(l){let pro=null;try{pro=l.pro?JSON.parse(l.pro):null}catch(e){}let xi=pro&&pro.xi;
+ if(!xi||!xi.length){try{xi=JSON.parse(l.side).xi}catch(e){xi=null}}if(!xi||!xi.length)return null;
+ const base=Math.round(xi.reduce((a,p)=>a+(+p.r||0),0)/xi.length),ch=pro&&+pro.chem||0;return {base,ch,tot:base+ch}}
+function renderPower(){const el=$('olPower');if(!el)return;const rows=[];const seen=new Set();
+ if(SQ&&hasTeam()&&SQ.xi&&SQ.xi.length>=11){const b=teamOvr(),ch=chemBonus();rows.push({u:MK.uid||'me',club:myName(),coach:coach(),logo:logoSel(),base:b,ch,tot:b+ch,me:true});seen.add(MK.uid)}
+ [...OL.lineups.values()].filter(l=>l&&l.uid&&!seen.has(l.uid)&&olLogo(l.logo)).forEach(l=>{const w=powerOf(l);if(w){seen.add(l.uid);rows.push({u:l.uid,club:l.club,coach:l.coach,logo:+l.logo||0,zp:l.zp,...w})}});
+ rows.sort((a,b)=>b.tot-a.tot||b.base-a.base||String(a.club).localeCompare(String(b.club),'nl'));
+ el.innerHTML=rows.length?`<div class="plist">${rows.slice(0,30).map((r,i)=>`<div class="pwr${r.me?' me':''}" data-prof="${esc(r.me?(window.ZP&&ZP.me&&ZP.me.name)||('u:'+r.u):(r.zp||('u:'+r.u)))}"><b class="pwn">${i+1}</b><span class="tiny">${crest(r.logo)}</span><span>${esc(r.club)}${r.coach?` <small style="color:var(--muted)">· ${esc(r.coach)}</small>`:''}</span><b class="pwt">${r.tot}</b>${r.ch?`<small class="pwc">${r.ch>0?'+':'−'}${Math.abs(r.ch)}</small>`:'<small class="pwc"></small>'}</div>`).join('')}</div>`:'<p class="note">Nog geen teams.</p>'}
+function renderOnline(){renderPower();if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
  const off=!MK.db,zc=window.ZP&&ZP.comp,zp=zc&&compProg(zc);
  if(zc){$('olInfo').innerHTML=`<b style="font-size:18px">${esc(zc.name||'Online competitie')}</b>
   <p>Vaste competitie met alle spelers van Zonderplan: iedereen speelt tegen iedereen. Elke 12 uur (rond ${fmtClock(slotT(k))} en ${fmtClock(nT)}) wordt de volgende ronde gespeeld. Zit je coach erbij, dan kun je live meedoen en in de rust wisselen.</p>
