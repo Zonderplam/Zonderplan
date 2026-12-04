@@ -437,6 +437,18 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .plist{display:flex;flex-direction:column;gap:6px}
 .plist>div{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:14px}
 .plist>div span:not(.tiny){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plist b{font-variant-numeric:tabular-nums}
+/* album Zonderbord-kaarten */
+.zbaf{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}
+.zba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px;margin-bottom:22px}@media (min-width:640px){.zba{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.zbi{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.zbi .fwrap{width:100%;pointer-events:none}
+.zbi.miss .fwrap{filter:grayscale(1) brightness(.45);opacity:.75}
+.zbi.ever .fwrap{filter:grayscale(.85) brightness(.7)}
+.zbl{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.zbi.has .zbl{background:var(--light);color:var(--lightink);border-color:transparent}
+.zbr{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.zbr.leg{color:#e7b6ff}.zbr.epi{color:#8fd3ff}.zbr.gold{color:#f2c94c}.zbr.silver{color:#c9d1d9}
+.zbi.miss::after{content:"?";position:absolute;top:26%;left:50%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;line-height:1;color:rgba(255,255,255,.9);text-shadow:0 2px 10px rgba(0,0,0,.6)}
 /* wedstrijd */
 .mhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
 .mt{display:flex;align-items:center;gap:8px;min-width:0}.mt.r{flex-direction:row-reverse;text-align:right}
@@ -643,6 +655,9 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
   <div class="head"><button class="back" data-go="home" aria-label="Terug"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Packs</h2></div>
   <div class="card coinbar"><i class="cn big-cn"></i><div><b style="font-size:20px" id="coinVal2">0</b> munten<p>Verdien munten met wedstrijden: winst 400, gelijk 200, verlies 100, plus 50 per doelpunt.</p></div></div>
   <div class="packs" id="packList"></div>
+  <div class="head" style="margin-top:8px"><h2 style="font-size:26px">Alle Zonderbord-kaarten</h2><span class="badge" id="zbaCount" style="margin-left:auto"></span></div>
+  <div class="zbaf" id="zbaFilter"><button class="opt on" data-zf="all">Alle</button><button class="opt" data-zf="got">Heb ik</button><button class="opt" data-zf="miss">Mis ik nog</button></div>
+  <div class="zba" id="zbAlbum"></div>
   <div class="head" style="margin-top:8px"><h2 style="font-size:26px">Jouw collectie</h2><span class="badge" id="colCount" style="margin-left:auto"></span></div>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><p class="tag" style="margin:0;flex:1 1 180px" id="colTip">Van beste naar slechtste. Tik op een kaart om hem groot te zien.</p><button class="btn" id="qsBtn">Snel verkopen</button></div>
   <div class="fcs" id="slots"></div>
@@ -916,6 +931,17 @@ function chemHTML(){const {ls,tot}=chemData(),XY=slotXY(SQ.form),cb=chemBonus();
  bar:`<div class="chb"><span>Chemie</span><div class="chm"><i style="width:${tot}%;background:${linkCol(tot>=70?3:tot>=40?2:0)}"></i></div><b>${tot}</b><em>${cb>0?'+'+cb:cb<0?cb:'±0'} kracht · teamkracht ${teamOvr()+cb}</em></div>`}}
 function genPlayer(fp,o,no,nat0){const used=usedNames(),nat=nat0||pickNat(),n=natName(nat,used);
  return {id:SQ.players.length,name:n,nat,fp,pos:LINE(fp),no:no||freeNo(),b:o,r:o,t:tierOf(o),st:PROF[fp].map(d=>Math.max(25,Math.min(99,Math.round(o+d+rnd(-3,3)))))}}
+let ZBF='all';
+const ZBR={leg:'Legendarisch',epi:'Episch',gold:'Goud',silver:'Zilver'},ZBO={leg:0,epi:1,gold:2,silver:3};
+function renderAlbum(){const el=$('zbAlbum');if(!el||!SQ)return;const own=owned();let got={};try{got=JSON.parse(store.get('cc-zbgot')||'{}')}catch(e){}
+ own.forEach(p=>{if(p.key)got[p.key]=1});try{store.set('cc-zbgot',JSON.stringify(got))}catch(e){}
+ const rows=ZB.slice().sort((a,b)=>ZBO[a[4]]-ZBO[b[4]]||b[3]-a[3]);let n=0;
+ const items=rows.map(z=>{const mine=own.filter(p=>p.key===z[0]),has=mine.length>0,ever=has||!!got[z[0]];if(has)n++;
+  const best=has?mine.slice().sort((a,b)=>b.r-a.r)[0]:{id:-1,key:z[0],nat:ZBN[z[0]]||'NL',name:z[1],fp:z[2],pos:LINE(z[2]),no:z[5],b:z[3],r:z[3],t:z[4],st:z[6]};
+  return {z,has,ever,cnt:mine.length,html:fcHTML(best)}});
+ $('zbaCount').textContent=n+'/'+ZB.length+' verzameld';
+ el.innerHTML=items.filter(x=>ZBF==='all'||(ZBF==='got'?x.has:!x.has)).map(x=>`<div class="zbi${x.has?' has':x.ever?' ever':' miss'}">${x.html}<div class="zbl">${x.has?`✓ Heb ik${x.cnt>1?' ×'+x.cnt:''}`:x.ever?'Gehad (verkocht)':'Nog niet'}</div><div class="zbr ${x.z[4]}">${ZBR[x.z[4]]}</div></div>`).join('')||'<p class="note">Geen kaarten in deze lijst.</p>'}
+$('zbaFilter').addEventListener('click',e=>{const b=e.target.closest('[data-zf]');if(!b)return;ZBF=b.dataset.zf;$('zbaFilter').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));renderAlbum()});
 function zbPlayer(row){const [key,name,fp,o,t,no,st]=row;return {id:SQ.players.length,key,nat:ZBN[key]||'NL',name,fp,pos:LINE(fp),no:freeNo(no),b:o,r:o,t,st}}
 function freeNo(want){const u=new Set(SQ.players.filter(p=>!p.sold).map(p=>p.no));if(want&&!u.has(want))return want;let n=2;while(u.has(n))n++;return n}
 function addPlayer(p){SQ.players.push(p);(SQ.bench.length<7?SQ.bench:SQ.res).push(p.id)}
@@ -1061,7 +1087,7 @@ function fcHTML(p,rank){const gk=p.pos==='K',L=gk?['DUI','HAN','TRA','REF','SNE'
  <div class="fn">${esc(p.name)}</div><div class="fln"></div>
  <div class="fst"><div class="c">${sp(0)}${sp(1)}${sp(2)}</div><div class="vl"></div><div class="c">${sp(3)}${sp(4)}${sp(5)}</div></div></div><i class="fsh"></i></div></div>`}
 let QS={on:false,sel:new Set(),sure:false};
-function renderCollection(){const o=owned().sort((a,b)=>b.r-a.r);$('colCount').textContent=o.length+' spelers';$('slots').innerHTML=o.map((p,i)=>{let h=fcHTML(p,i+1);if(QS.on)h=h.replace('class="fwrap"',`class="fwrap${SQ.xi.includes(p.id)?' qno':QS.sel.has(p.id)?' qsel':''}"`);return h}).join('');
+function renderCollection(){renderAlbum();const o=owned().sort((a,b)=>b.r-a.r);$('colCount').textContent=o.length+' spelers';$('slots').innerHTML=o.map((p,i)=>{let h=fcHTML(p,i+1);if(QS.on)h=h.replace('class="fwrap"',`class="fwrap${SQ.xi.includes(p.id)?' qno':QS.sel.has(p.id)?' qsel':''}"`);return h}).join('');
  $('qsBar').classList.toggle('hide',!QS.on);$('qsBtn').textContent=QS.on?'Stoppen':'Snel verkopen';$('colTip').textContent=QS.on?'Tik op kaarten om ze te kiezen. Je basiself kun je niet verkopen.':'Van beste naar slechtste. Tik op een kaart om hem groot te zien.';
  if(QS.on){const ps=[...QS.sel].map(P),tot=ps.reduce((a,p)=>a+sellVal(p),0),zb=ps.filter(p=>p.key).length;QS.sure=false;$('qsGo').textContent='Verkopen';$('qsGo').disabled=!ps.length;
   $('qsTxt').textContent=ps.length?`${ps.length} kaart${ps.length>1?'en':''} voor ${tot.toLocaleString('nl-NL')} munten${zb?` (waarvan ${zb} Zonderbord-speler${zb>1?'s':''})`:''}`:'Kies kaarten om te verkopen'}}
