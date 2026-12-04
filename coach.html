@@ -470,6 +470,16 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .pwr .pwc{width:28px;font-size:11px;color:var(--muted);text-align:left}
 .pwr.me{border-color:var(--light)}
 .plist .pwr:nth-child(1) .pwn{color:#f2c94c}.plist .pwr:nth-child(2) .pwn{color:#c9d1d9}.plist .pwr:nth-child(3) .pwn{color:#d08a4a}
+/* topscorers */
+.tsr .pwn{width:22px;text-align:center;color:var(--muted)}
+.tsph{width:38px;height:38px;flex:none;border-radius:50%;background:#1b3a25 center/cover no-repeat;border:2px solid var(--line)}
+.tsr .tsn{flex:1;min-width:0;display:flex;flex-direction:column;white-space:normal!important}
+.tsr .tsn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsr .tsn small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tsr .tsn small .tiny{width:16px;height:16px;flex:none}
+.tsg{font-size:20px;color:var(--light);text-align:right;line-height:1}.tsg small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.tsr.me{border-color:var(--light)}
+.plist .tsr:nth-child(1) .pwn{color:#f2c94c}.plist .tsr:nth-child(2) .pwn{color:#c9d1d9}.plist .tsr:nth-child(3) .pwn{color:#d08a4a}
 /* wedstrijd */
 .mhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
 .mt{display:flex;align-items:center;gap:8px;min-width:0}.mt.r{flex-direction:row-reverse;text-align:right}
@@ -546,6 +556,7 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
   </div>
   <div class="next hide" id="nextStep"></div>
   <div class="card frin hide" id="frIn"></div>
+  <div class="card hpow hide" id="homePower"></div>
   <div class="menu">
    <button class="big main" id="makeTeam" data-go="club"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 2-1 9q-1 5-7 7-6-2-7-7L4 5z"/><path d="M12 9v6M9 12h6"/></svg></span><span><b>Maak je team</b><small>Naam, coach en logo. Voor carrière en online</small></span><span class="badge">Stap 1</span></button>
    <button class="big main" id="carBtn" data-go="carriere"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 4 3M19 5h2v2a3 3 0 0 1-4 3M12 14v4M8 21h8"/></svg></span><span><b>Carrière spelen</b><small>Van amateurclub tot bondscoach</small></span><span class="badge">Offline</span></button>
@@ -643,6 +654,7 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
   <button class="btn y" data-fr style="width:100%;margin-bottom:14px">Oefenpotje tegen een vriend</button>
   <div class="card"><b>Wedstrijden</b><div id="olMatches"></div></div>
   <div class="card"><b>Online ranglijst</b><div id="olTable"></div></div>
+  <div class="card"><b>Topscorers</b><p class="note" style="margin:4px 0 8px">Doelpunten in online wedstrijden. Tik op een speler voor zijn club.</p><div id="olScorers"></div></div>
   <div class="card"><b>Top teamkracht</b><p class="note" style="margin:4px 0 8px">Teamkracht van elke coach, met chemie erbij. Tik op een club voor zijn team.</p><div id="olPower"></div></div>
  </section>
 
@@ -1323,7 +1335,7 @@ function renderNext(){const el=$('nextStep');if(!hasTeam()){el.classList.add('hi
  el.innerHTML=`<span class="nlbl">Volgende stap</span><p></p><button class="btn y" data-go="${go}">${btn}</button>`;el.querySelector('p').textContent=txt;el.classList.remove('hide')}
 function renderTop(){const n=coach(),t=hasTeam();if(SQ)mkInit();showCoins();renderNext();const fp=PACKS.filter(p=>p.price===0&&p.show()).length;$('packBadge').textContent=fp?fp+' gratis':'';$('packBadge').classList.toggle('hot',!!fp);$('makeTeam').classList.toggle('hide',t);$('carBtn').classList.toggle('main',t);$('coachName').textContent=n;$('avatar').textContent=n.charAt(0).toUpperCase()||'C';
  $('clubLine').textContent=myName()+(C?' · '+LV[C.level][0]+' · Seizoen '+C.season:'');
- $('topLevel').textContent=t&&SQ?'Teamkracht '+krTxt():'Nog geen team';$('homeCrest').innerHTML=crest(logoSel())}
+ $('topLevel').textContent=t&&SQ?'Teamkracht '+krTxt():'Nog geen team';try{renderPower()}catch(e){}$('homeCrest').innerHTML=crest(logoSel())}
 
 function pitchSvg(f){const L=f.split('-').map(Number),n=L.length;let d=`<circle cx="150" cy="350" r="11" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/>`;
  L.forEach((c,li)=>{const y=290-li*(200/(n-1));for(let j=0;j<c;j++)d+=`<circle cx="${(20+(j+1)*260/(c+1)).toFixed(0)}" cy="${y.toFixed(0)}" r="11" fill="#ffd23f" stroke="#3a2c00" stroke-width="2"/>`});
@@ -2031,12 +2043,22 @@ function compStand(c){const t=new Map(),me=zkey(window.ZP&&ZP.me&&ZP.me.name);
 function powerOf(l){let pro=null;try{pro=l.pro?JSON.parse(l.pro):null}catch(e){}let xi=pro&&pro.xi;
  if(!xi||!xi.length){try{xi=JSON.parse(l.side).xi}catch(e){xi=null}}if(!xi||!xi.length)return null;
  const base=Math.round(xi.reduce((a,p)=>a+(+p.r||0),0)/xi.length),ch=pro&&+pro.chem||0;return {base,ch,tot:base+ch}}
-function renderPower(){const el=$('olPower');if(!el)return;const rows=[];const seen=new Set();
- if(SQ&&hasTeam()&&SQ.xi&&SQ.xi.length>=11){const b=teamOvr(),ch=chemBonus();rows.push({u:MK.uid||'me',club:myName(),coach:coach(),logo:logoSel(),base:b,ch,tot:b+ch,me:true});seen.add(MK.uid)}
- [...OL.lineups.values()].filter(l=>l&&l.uid&&!seen.has(l.uid)&&olLogo(l.logo)).forEach(l=>{const w=powerOf(l);if(w){seen.add(l.uid);rows.push({u:l.uid,club:l.club,coach:l.coach,logo:+l.logo||0,zp:l.zp,...w})}});
+function renderPower(){const el=$('olPower');if(!el)return;const rows=[];const seen=new Set(),seenK=new Set(),pk=l=>l.zp?'z:'+zkey(l.zp):'c:'+zkey(l.club)+'|'+zkey(l.coach);
+ if(SQ&&hasTeam()&&SQ.xi&&SQ.xi.length>=11){const b=teamOvr(),ch=chemBonus();rows.push({u:MK.uid||'me',club:myName(),coach:coach(),logo:logoSel(),base:b,ch,tot:b+ch,me:true});seen.add(MK.uid);seenK.add(pk({zp:(window.ZP&&ZP.me&&ZP.me.name)||'',club:myName(),coach:coach()}));seenK.add(pk({club:myName(),coach:coach()}))}
+ [...OL.lineups.values()].filter(l=>l&&l.uid&&!seen.has(l.uid)&&olLogo(l.logo)).sort((a,b)=>(+b.ts||0)-(+a.ts||0)).forEach(l=>{const w=powerOf(l),k1=pk(l),k2=pk({club:l.club,coach:l.coach});if(w&&!seenK.has(k1)&&!seenK.has(k2)){seen.add(l.uid);seenK.add(k1);seenK.add(k2);rows.push({u:l.uid,club:l.club,coach:l.coach,logo:+l.logo||0,zp:l.zp,...w})}});
  rows.sort((a,b)=>b.tot-a.tot||b.base-a.base||String(a.club).localeCompare(String(b.club),'nl'));
+ const hp=$('homePower');if(hp){const mi=rows.findIndex(r=>r.me),top=rows.slice(0,5);hp.classList.toggle('hide',rows.length<1);
+  const li=(r,i)=>`<div class="pwr${r.me?' me':''}" data-prof="${esc(r.me?(window.ZP&&ZP.me&&ZP.me.name)||('u:'+r.u):(r.zp||('u:'+r.u)))}"><b class="pwn">${i+1}</b><span class="tiny">${crest(r.logo)}</span><span>${esc(r.club)}</span><b class="pwt">${r.tot}</b>${r.ch?`<small class="pwc">${r.ch>0?'+':'−'}${Math.abs(r.ch)}</small>`:'<small class="pwc"></small>'}</div>`;
+  hp.innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><b style="font-size:18px">🏆 Top teamkracht</b><button class="btn" data-go="online" style="margin-left:auto;min-height:36px;padding:0 12px">Alles</button></div><div class="plist">${top.map(li).join('')}${mi>=5?`<div class="note" style="text-align:center;margin:2px 0">…</div>`+li(rows[mi],mi):''}</div>`}
  el.innerHTML=rows.length?`<div class="plist">${rows.slice(0,30).map((r,i)=>`<div class="pwr${r.me?' me':''}" data-prof="${esc(r.me?(window.ZP&&ZP.me&&ZP.me.name)||('u:'+r.u):(r.zp||('u:'+r.u)))}"><b class="pwn">${i+1}</b><span class="tiny">${crest(r.logo)}</span><span>${esc(r.club)}${r.coach?` <small style="color:var(--muted)">· ${esc(r.coach)}</small>`:''}</span><b class="pwt">${r.tot}</b>${r.ch?`<small class="pwc">${r.ch>0?'+':'−'}${Math.abs(r.ch)}</small>`:'<small class="pwc"></small>'}</div>`).join('')}</div>`:'<p class="note">Nog geen teams.</p>'}
-function renderOnline(){renderPower();if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
+function renderScorers(){const el=$('olScorers');if(!el)return;const out=[],seenK=new Set(),seen=new Set(),pk=l=>l.zp?'z:'+zkey(l.zp):'c:'+zkey(l.club)+'|'+zkey(l.coach);
+ const addTeam=(pro,club,logo,ref,me)=>{if(!pro)return;[...(pro.xi||[]),...(pro.bench||[])].forEach(p=>{if(p&&+p.g>0)out.push({n:p.name,key:p.key||'',fp:p.fp,g:+p.g,m:+p.m||0,club,logo,ref,me})})};
+ if(SQ&&hasTeam()){addTeam(proOf(),myName(),logoSel(),(window.ZP&&ZP.me&&ZP.me.name)||('u:'+MK.uid),true);seen.add(MK.uid);seenK.add(pk({zp:(window.ZP&&ZP.me&&ZP.me.name)||'',club:myName(),coach:coach()}));seenK.add(pk({club:myName(),coach:coach()}))}
+ [...OL.lineups.values()].filter(l=>l&&l.uid&&!seen.has(l.uid)&&l.pro).sort((a,b)=>(+b.ts||0)-(+a.ts||0)).forEach(l=>{const k1=pk(l),k2=pk({club:l.club,coach:l.coach});if(seenK.has(k1)||seenK.has(k2))return;seenK.add(k1);seenK.add(k2);seen.add(l.uid);
+  let pro=null;try{pro=JSON.parse(l.pro)}catch(e){}addTeam(pro,l.club,+l.logo||0,l.zp||('u:'+l.uid),false)});
+ out.sort((a,b)=>b.g-a.g||a.m-b.m||String(a.n).localeCompare(String(b.n),'nl'));
+ el.innerHTML=out.length?`<div class="plist">${out.slice(0,20).map((r,i)=>`<div class="tsr${r.me?' me':''}" data-prof="${esc(r.ref)}"><b class="pwn">${i+1}</b><i class="tsph" style="background-image:url('${r.key&&window.CCIMG&&CCIMG[r.key]?CCIMG[r.key]:SIL}')"></i><span class="tsn"><b>${esc(r.n)}</b><small><span class="tiny">${crest(r.logo)}</span>${esc(r.club)} · ${esc(r.fp||'')}</small></span><b class="tsg">${r.g}<small>${r.g===1?'goal':'goals'}</small></b></div>`).join('')}</div>`:'<p class="note">Nog niemand heeft online gescoord.</p>'}
+function renderOnline(){renderPower();renderScorers();if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
  const off=!MK.db,zc=window.ZP&&ZP.comp,zp=zc&&compProg(zc);
  if(zc){$('olInfo').innerHTML=`<b style="font-size:18px">${esc(zc.name||'Online competitie')}</b>
   <p>Vaste competitie met alle spelers van Zonderplan: iedereen speelt tegen iedereen. Elke dag 2 rondes, verspreid tussen 10:00 en 22:00: elke wedstrijd heeft zijn eigen aftrap, soms spelen er 2 tegelijk. Nooit 's nachts. Zit je coach erbij, dan kun je live meedoen en in de rust wisselen.</p>
@@ -2066,7 +2088,8 @@ function frOv(html){let ov=$('frOv');if(!ov){ov=document.createElement('div');ov
 function frClose(){const ov=$('frOv');if(ov)ov.remove();if(FR&&FR.unsub){FR.unsub();}if(FR&&FR.host&&FR.st==='wait'&&MK.db){MK.db.doc('friendly/'+FR.code).delete().catch(()=>{})}FR=null}
 function frOpen(){if(!hasTeam()||!SQ){frOv(`<h2>Oefenpotje</h2><p class="note">Maak eerst je team, dan kun je tegen een vriend spelen.</p>`);return}
  if(!MK.db){frOv(`<h2>Oefenpotje</h2><p class="note">${window.firebase?'Log bovenaan in met Google om online tegen een vriend te spelen.':'Online is nu niet bereikbaar.'}</p>`);return}
- const coaches=[...OL.lineups.values()].filter(l=>l&&l.uid&&l.uid!==MK.uid&&olLogo(l.logo)&&cleanSide(l.side)).sort((a,b)=>String(a.club).localeCompare(String(b.club),'nl'));
+ const myK=new Set([zkey((window.ZP&&ZP.me&&ZP.me.name)||'#'),zkey(myName())+'|'+zkey(coach())]),dk=new Set();
+ const coaches=[...OL.lineups.values()].filter(l=>l&&l.uid&&l.uid!==MK.uid&&olLogo(l.logo)&&cleanSide(l.side)).sort((a,b)=>(+b.ts||0)-(+a.ts||0)).filter(l=>{const a=l.zp?zkey(l.zp):'',b=zkey(l.club)+'|'+zkey(l.coach);if((a&&myK.has(a))||myK.has(b)||(a&&dk.has(a))||dk.has(b))return false;if(a)dk.add(a);dk.add(b);return true}).sort((a,b)=>String(a.club).localeCompare(String(b.club),'nl'));
  frOv(`<h2>Oefenpotje tegen een vriend</h2><p class="note" style="margin:4px 0 16px">Speel live tegen een vriend met jullie eigen teams. Telt niet mee voor de competitie en je krijgt er geen munten voor.</p>
   <div class="frgrid"><button class="btn y" data-fa="make">Maak een code</button>
   <div class="frjoin"><input id="frCode" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code van je vriend"><button class="btn" data-fa="join">Meedoen</button></div></div>
@@ -2198,7 +2221,7 @@ function renderZpNext(){const el=$('zpNext');if(!el)return;const show=!!(window.
  el.classList.toggle('live',x.live);el.dataset.live=x.live?x.id:'';$('znIc').textContent=x.live?'●':'⏱';$('znL').textContent=x.live?'Nu live':'Online competitie';
  $('znW').textContent=x.w;$('znS').textContent=x.s;$('znC').innerHTML=x.live?'LIVE':x.c?x.c+'<small>tot aftrap</small>':''}
 $('zpNext').addEventListener('click',()=>{const id=$('zpNext').dataset.live;if(id)openLive(id);else go('online')});
-setInterval(renderZpNext,1000);setTimeout(renderZpNext,50);
+setInterval(renderZpNext,1000);setInterval(()=>{try{renderPower()}catch(e){}},6000);setTimeout(renderZpNext,50);
 /* live wedstrijd */
 function openLive(id){const md0=OL.matches.get(id)||(OL.fr&&OL.fr.get(id));if(md0&&md0.cid&&!md0.lk&&!OL.tried.has(id)){OL.tried.add(id);olLock(md0).finally(()=>openLive(id));return}
  const md=OL.matches.get(id)||(OL.fr&&OL.fr.get(id)),sd=olSides(md);if(!sd)return;const me=olMe(md);cancelAnimationFrame(loopId);
