@@ -737,6 +737,7 @@ function personDetail(n){
  h+=`<div class="sec">Per spel</div><div class="gtiles">${G.map(g=>{const x=S[g];return `<div class="gt" style="--gc:${GM[g].c}"><b>${GM[g].e} ${GM[g].n}</b>${rankBadge(rankOf(g,n))}<span class="st">${x.res.length} gespeeld · ${x.w} W · ${x.v} V${x.d?" · "+x.d+" G":""}</span></div>`}).join("")}</div>`;
  if(fin.length)h+=`<div class="sec">Afgelopen competities</div>`+fin.map(c=>{const g=cg(c),fp=(finalPlaces(c)||[]).find(x=>same(x.name,n));return `<button class="li" style="margin-bottom:8px" onclick="openCompIn('${g}','${c.id}')">${fp?`<span class="rank ${rk(fp.place-1)}">${fp.place}</span>`:""}<div><b>${esc(c.name)}</b><span>${GM[g].e} ${GM[g].n} · ${fp?fp.place+"e plek":"afgelopen"}</span>${c.ranked&&fp?`<span style="display:block;margin-top:4px">${rankBadge(placeRank(fp.place))}</span>`:""}</div>${IC.chev}</button>`}).join("");
  {const PMd=pr.id?RAWMED.filter(m=>(m.players||[]).includes(pr.id)).sort((a,b)=>(b.created||0)-(a.created||0)):[];if(PMd.length)h+=`<div class="sec">Media</div><div class="mstrip">${PMd.map(mTile).join("")}</div>`}
+ if(game==="coach")h+=coachProfHtml({name:n});
  h+=`<div class="sec">Laatste uitslagen</div>`+(all.length?all.slice(0,8).map(m=>{const me=same(m.a,n),a=me?m.sa:m.sb,b=me?m.sb:m.sa,r=a>b?"W":a<b?"V":"G",opp=me?m.b:m.a;return `<div class="lr"><span class="pill ${r}">${r}</span><span class="gdot" style="background:${GM[m.g].c}" title="${GM[m.g].n}"></span><span class="who">tegen <b>${esc(opp)}</b><small class="inf" style="margin:0">${GM[m.g].n} · ${m.kind==="c"?esc(m.c.name):"Vriendschappelijk"}</small></span><span class="scr">${a} – ${b}</span></div>`}).join(""):`<div class="card empty">Nog geen wedstrijden gespeeld.</div>`);
  if(isMe)h+=`<div class="acts"><button class="ic" onclick="go('me');mdraft={name:PM[myPid()].name,photo:PM[myPid()].photo||''};render()">✎ Bewerk mijn speler</button><button class="ic" onclick="go('me')">👑 Mijn team</button></div>`;
  else if(admin&&canWrite&&pr.id)h+=`<div class="acts"><button class="ic" onclick="editPlayerDraft('${pr.id}')">✎ Bewerk speler</button><button class="ic" onclick="delPlayer('${pr.id}')">🗑 Verwijder speler</button></div>`;
@@ -1399,6 +1400,20 @@ function teamLink(t){return `<button class="li" onclick="openClub(${JSON.stringi
 function openTeamIn(g,n){if(g!==game){game=g;try{localStorage.setItem("zb-game",g)}catch(e){}applyGame()}const i=names().indexOf(n);if(i<0){go("home");return}openTeam(i)}
 function openPlayer(pid){if(PM[pid])return openPerson(PM[pid].name);if(!PM[pid])return;prevTeam=view==="team"&&teamName?{g:game,n:teamName}:null;curP=pid;view="player";closeDrawer();render();scrollTop()}
 function playerBack(){if(prevTeam)openTeamIn(prevTeam.g,prevTeam.n);else go("home")}
+// Coachcarrière: stats in de online competitie en het team van deze speler
+let CCL=null,CCLt=0;
+function loadCCL(){if(!window.firebase||!live||!AUTHU||Date.now()-CCLt<60000)return;CCLt=Date.now();
+ db.collection("cc_lineups").get().then(x=>{CCL=x.docs.map(d=>d.data());if(view==="person"||view==="player")render()}).catch(()=>{})}
+function coachProfHtml(pl){const nm=String(pl.name||"").trim().toLowerCase();let h=`<div class="sec">Coachcarrière-team</div>`;
+ loadCCL();
+ const L=(CCL||[]).filter(l=>String(l.zp||"").trim().toLowerCase()===nm).sort((a,b)=>(+b.ts||0)-(+a.ts||0))[0];
+ if(L){let pro=null;try{pro=L.pro?JSON.parse(L.pro):null}catch(e){}if(!pro){try{const sd=JSON.parse(L.side);pro={form:sd.form,xi:sd.xi.map(p=>({name:p.name,fp:p.fp,r:p.r}))}}catch(e){}}
+  if(pro&&pro.xi){const pw=Math.round(pro.xi.reduce((t,p)=>t+(+p.r||0),0)/pro.xi.length);
+   h+=`<div class="card pad"><b style="font:800 20px var(--fd)">${esc(L.club||pl.name)}</b><p class="note" style="margin:4px 0 10px">${esc(pro.form||"")}${pro.style?" · "+esc(pro.style):""} · teamkracht ${pw}</p>
+   <div style="display:flex;flex-direction:column;gap:5px">${pro.xi.map(p=>`<div style="display:flex;align-items:center;gap:10px;font-size:14px"><b style="width:40px;color:var(--mu);font-size:12px">${esc(p.fp)}</b><b style="width:28px">${+p.r||""}</b><span style="flex:1">${esc(p.name)}</span>${p.g?`<span class="note">${p.g} ⚽</span>`:""}</div>`).join("")}</div></div>`}}
+ else if(CCL)h+=`<div class="card empty">Speelt nog met het standaardteam.</div>`;
+ h+=`<a class="playz cc" href="${COACH_URL}#prof=${encodeURIComponent(pl.name||"")}" style="margin-top:12px"><span class="pzt"><b>Profiel in Coachcarrière</b><span>Bekijk het hele team met kaarten en alle uitslagen.</span></span><span class="pzgo">Open ${IC.chev}</span></a>`;
+ return h}
 function playerDetail(pid){
  const pl=PM[pid];if(!pl)return pageTitle("Speler niet gevonden","go('home')");
  let h=`<button class="back" onclick="playerBack()">${IC.back} Terug</button><div class="card thero">${pav(pl,"xl")}<h2>${esc(pl.name)}</h2></div>`;
