@@ -1913,7 +1913,11 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.big,.btn,
 /* ---------- online competitie: elke 12 uur automatisch, live meekijken ---------- */
 const OLSLOT=12*3600e3,OLOFF=3600e3,BRK=60e3,GR=4e3,OLEND=6*60e3,POSL=['GK','LB','CB','RB','CDM','CM','CAM','LW','ST','RW'];
 const OL={lineups:new Map(),matches:new Map(),results:new Map(),tryAt:0,busy:false,scan:false,iv:0,ct:0,bad:new Set()};
-const slotOf=t=>Math.floor((t+OLOFF)/OLSLOT),slotT=k=>k*OLSLOT-OLOFF;
+const AMSF=(()=>{try{return new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Amsterdam',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})}catch(e){return null}})();
+const amsOff=t=>{if(!AMSF)return 3600e3;const o={};AMSF.formatToParts(new Date(t)).forEach(x=>o[x.type]=x.value);return Date.UTC(+o.year,+o.month-1,+o.day,(+o.hour)%24,+o.minute,+o.second)-Math.floor(t/1000)*1000};
+const SLOTH=[10,22];
+const slotT=k=>{const day=Math.floor(k/2),L=day*864e5+SLOTH[((k%2)+2)%2]*3600e3;return L-amsOff(L-amsOff(L))};
+const slotOf=t=>{const L=t+amsOff(t),day=Math.floor(L/864e5),h=(L-day*864e5)/3600e3;return h<SLOTH[0]?2*day-1:h<SLOTH[1]?2*day:2*day+1};
 const fmtClock=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
 const fmtDay=t=>new Date(t).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
 const prng=seed=>{let x=(seed>>>0)||1;return()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
@@ -1923,7 +1927,7 @@ function cleanSide(raw,name){let o;try{o=typeof raw==='string'?JSON.parse(raw):r
   xi.push({id:Number.isInteger(p.id)?p.id:null,name:String(p.name||'Speler').slice(0,28),short:String(p.short||p.name||'').slice(0,18),no:Math.max(0,Math.min(99,Math.round(+p.no)||0)),fp:p.fp,st:p.st.map(v=>Math.max(20,Math.min(99,Math.round(+v)||20))),r:Math.max(30,Math.min(99,Math.round(+p.r)||50))})}
  return {name:String(name||o.name||'Club').slice(0,24),form:o.form,sty:[-1,0,1].includes(o.sty)?o.sty:0,xi}}
 const olLogo=v=>Number.isInteger(v)&&v>=0&&v<CL.length;
-function olOk(md){return md&&md.id&&!(md.cid&&window.ZP&&!String(md.cid).startsWith('coach2_'))&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
+function olOk(md){return md&&md.id&&!(md.cid&&!md.sv&&!md.lk&&!OL.results.has(md.id)&&!(+md.T<Date.now()))&&!(md.cid&&window.ZP&&!String(md.cid).startsWith('coach2_'))&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
 function olSides(md){if(!olOk(md))return null;const a=cleanSide(md.sh,md.hn),b=cleanSide(md.sa,md.an);if(!a||!b)return null;
  const k0=kitFor(md.hl),k1=kitFor(md.al,k0);k0.gk=gkKit(k0.c1,k1.c1);k1.gk=gkKit(k0.c1,k1.c1,k0.gk);return [Object.assign(a,k0),Object.assign(b,k1)]}
 const olMe=md=>MK.uid&&md.h===MK.uid?0:MK.uid&&md.a===MK.uid?1:-1;
@@ -1975,13 +1979,13 @@ function olLockTick(){if(!MK.db||OL.locking||!OL.lr)return;const now=Date.now();
 function compProg(c){const R=ZP.rounds(c),sc=c.scores||{};const tot=R.reduce((n,r)=>n+r.games.filter(g=>g.a&&g.b).length,0),done=Object.keys(sc).length;
  const next=R.findIndex(rd=>rd.games.some(g=>g.a&&g.b&&!sc[g.key]));return {tot,done,rounds:R.length,next:next<0?R.length:next+1}}
 async function olEnsureComp(k,comp){if(!MK.db||OL.busy)return;const now=Date.now();if(now<OL.tryAt)return;OL.tryAt=now+20000;OL.busy=true;
- try{const ref=MK.db.doc('slots/'+comp.id+'_'+k);let sn=await ref.get();if(sn.exists)return;
+ try{const ref=MK.db.doc('slots/'+comp.id+'_v2_'+k);let sn=await ref.get();if(sn.exists)return;
   const a=await ref.acquire({holder:MK.uid,ttlMs:15000});if(!a.acquired)return;sn=await ref.get();if(sn.exists)return;
-  const R=ZP.rounds(comp),sc=comp.scores||{},used=new Set([...OL.matches.values()].filter(m=>m.cid===comp.id).map(m=>m.ck));
+  const R=ZP.rounds(comp),sc=comp.scores||{},used=new Set([...OL.matches.values()].filter(m=>m.cid===comp.id&&olOk(m)).map(m=>m.ck));
   const r=R.findIndex(rd=>rd.games.some(g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key)));
   if(r<0){await ref.set({k,by:MK.uid,ts:now,n:0,cid:comp.id,done:true});return}
   let n=0;for(const g of R[r].games){if(!g.a||!g.b||sc[g.key]||used.has(g.key))continue;const h=compSide(g.a),w=compSide(g.b);
-   await MK.db.doc('matches/z'+comp.id+'_'+k+'_'+n).set({k,T:slotT(k),h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key))>>>0,cid:comp.id,ck:g.key,zh:g.a,za:g.b,rd:r+1});n++}
+   await MK.db.doc('matches/z'+comp.id+'_v2_'+k+'_'+n).set({k,T:slotT(k),h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key))>>>0,cid:comp.id,ck:g.key,zh:g.a,za:g.b,rd:r+1,sv:2});n++}
   await ref.set({k,by:MK.uid,ts:now,n,cid:comp.id,round:r+1})}
  catch(e){console.warn(e)}finally{OL.busy=false}}
 // uitslagen die nog niet in de Zonderplan-competitie staan alsnog doorgeven
@@ -1990,7 +1994,7 @@ function compSync(){const c=window.ZP&&ZP.comp;if(!c)return;const sc=c.scores||{
 window.addEventListener('zpcomp',()=>{olTick();if(CUR==='online')renderOnline()});
 const onDone=()=>{try{return JSON.parse(store.get('cc-onDone')||'[]')}catch(e){return[]}};
 function olTick(){if(!MK.db||!SQ||!hasTeam())return;const k=slotOf(Date.now()),comp=window.ZP&&ZP.comp;
- olLockTick();olRedoTick();if(comp){if(OL.lr&&OL.mr&&OL.rr&&![...OL.matches.values()].some(m=>m.k===k+1&&m.cid===comp.id))olEnsureComp(k+1,comp);compSync()}
+ olLockTick();olRedoTick();if(comp){if(OL.lr&&OL.mr&&OL.rr&&![...OL.matches.values()].some(m=>m.k===k+1&&m.cid===comp.id&&m.sv))olEnsureComp(k+1,comp);compSync()}
  else if(window.ZP){}
  else if(![...OL.matches.values()].some(m=>m.k===k)&&OL.lineups.size>=2)olEnsure(k);olSettle()}
 function olAcc(sd,acc,played){sd.xi.forEach(p=>{if(p.id==null)return;const e=acc[p.id]||(acc[p.id]={s:0,g:0,o:0,v:0,y:0});e.s+=p.shotsM||0;e.g+=p.goalsM||0;e.o+=p.sotM||0;e.v+=p.savM||0;e.y+=p.yelM||0;p.shotsM=p.goalsM=p.sotM=p.savM=p.yelM=0;played.add(p.id)})}
@@ -2032,11 +2036,11 @@ function renderPower(){const el=$('olPower');if(!el)return;const rows=[];const s
 function renderOnline(){renderPower();if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
  const off=!MK.db,zc=window.ZP&&ZP.comp,zp=zc&&compProg(zc);
  if(zc){$('olInfo').innerHTML=`<b style="font-size:18px">${esc(zc.name||'Online competitie')}</b>
-  <p>Vaste competitie met alle spelers van Zonderplan: iedereen speelt tegen iedereen. Elke 12 uur (rond ${fmtClock(slotT(k))} en ${fmtClock(nT)}) wordt de volgende ronde gespeeld. Zit je coach erbij, dan kun je live meedoen en in de rust wisselen.</p>
+  <p>Vaste competitie met alle spelers van Zonderplan: iedereen speelt tegen iedereen. Elke dag om 10:00 en 22:00 wordt de volgende ronde gespeeld, nooit 's nachts. Zit je coach erbij, dan kun je live meedoen en in de rust wisselen.</p>
   <p class="note" style="margin:8px 0 0">${zp.done}/${zp.tot} wedstrijden gespeeld · ${zp.next<=zp.rounds?'volgende: ronde '+zp.next+' van '+zp.rounds:'alle rondes gespeeld'}. Stand en uitslagen staan ook op Zonderplan bij Coachcarrière.</p>
   <p class="note" style="margin:8px 0 0">${off?'Online is nu niet bereikbaar.':`Volgende ronde ${dayN(nT)} om ${fmtClock(nT)}, over ${fmtT(nT-now)}.`} Wie nog geen eigen opstelling heeft, speelt met een standaardteam.</p>${store.get('cc-olmsg')?`<p style="margin:10px 0 0;color:var(--chalk);font-weight:600">${esc(store.get('cc-olmsg'))}</p>`:''}`}
  else $('olInfo').innerHTML=`<b style="font-size:18px">Competitie met alle coaches</b>
-  <p>Elke 12 uur (rond ${fmtClock(slotT(k))} en ${fmtClock(nT)}) speelt je team automatisch. Zit je coach erbij, dan kun je live meedoen en in de rust wisselen en een peptalk geven. Je hebt dan 60 seconden, daarna gaat de wedstrijd gewoon door. Andere clubs kunnen live meekijken.</p>
+  <p>Elke dag om 10:00 en 22:00 speelt je team automatisch. Zit je coach erbij, dan kun je live meedoen en in de rust wisselen en een peptalk geven. Je hebt dan 60 seconden, daarna gaat de wedstrijd gewoon door. Andere clubs kunnen live meekijken.</p>
   <p class="note" style="margin:8px 0 0">${off?'Online is nu niet bereikbaar. Probeer het later opnieuw.':`Volgende ronde ${dayN(nT)} om ${fmtClock(nT)}, over ${fmtT(nT-now)}.`}</p>${store.get('cc-olmsg')?`<p style="margin:10px 0 0;color:var(--chalk);font-weight:600">${esc(store.get('cc-olmsg'))}</p>`:''}
   <p class="note" style="margin:8px 0 0">Tip: zet je opstelling klaar voor de ronde begint. Je opstelling wordt automatisch gedeeld.</p>`;
  if(off&&window.firebase&&!window.ZP?.me)$('olInfo').innerHTML+=`<p class="note" style="margin:8px 0 0">Log bovenaan in met Google om online mee te doen.</p>`;
@@ -2177,7 +2181,7 @@ function zpNextInfo(){const now=Date.now(),k=slotOf(now),nT=slotT(k+1),day=t=>{c
  const pm=plan.find(isMeM);
  if(pm)return {live:false,w:pm.hn+' – '+pm.an,s:'Ronde '+(pm.rd||'?')+' · '+dw(+pm.T),c:fmtT(+pm.T-now)};
  // nog niet ingepland: komt in de ronde daarna
- const lastT=Math.max(slotT(k),...cm.map(m=>+m.T)),T2=lastT>=nT?lastT+OLSLOT:nT;
+ const lastT=Math.max(slotT(k),...cm.map(m=>+m.T)),T2=lastT>=nT?slotT(slotOf(lastT)+1):nT;
  const sc=zc.scores||{},used=new Set(cm.map(m=>m.ck)),R=ZP.rounds(zc),open=g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key);
  const first=R.findIndex(r=>r.games.some(open));
  if(me){let rd=0,g=null;for(const r of R){rd++;g=r.games.find(x=>open(x)&&(zkey(x.a)===zkey(me)||zkey(x.b)===zkey(me)));if(g)break}

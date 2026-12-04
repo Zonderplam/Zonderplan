@@ -1127,10 +1127,13 @@ function newsItems(){
 // Coachcarrière: de vaste online competitie met alle accounts
 function coachComp(){return [...RAWC].filter(c=>c.game==="coach"&&c.type==="league").sort((a,b)=>(b.created||0)-(a.created||0))[0]||null}
 function coachAccounts(){const seen=new Set(),out=[];RAWP.forEach(p=>{const n=String(p.name||"").trim();if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());out.push(n)}});return out.sort((a,b)=>a.localeCompare(b,"nl"))}
-function coachNext(){const S=12*3600e3,O=3600e3,now=Date.now(),t=(Math.floor((now+O)/S)+1)*S-O,d=new Date(t).toDateString(),day=d===new Date(now).toDateString()?"vandaag":d===new Date(now+864e5).toDateString()?"morgen":new Date(t).toLocaleDateString("nl-NL",{weekday:"long"});
- return day+" om "+new Date(t).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})}
+function coachNext(){const now=Date.now();let F=null;try{F=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Amsterdam",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})}catch(e){}
+ const off=t=>{if(!F)return 3600e3;const o={};F.formatToParts(new Date(t)).forEach(x=>o[x.type]=x.value);return Date.UTC(+o.year,+o.month-1,+o.day,(+o.hour)%24,+o.minute,+o.second)-Math.floor(t/1000)*1000};
+ const L=now+off(now),dy=Math.floor(L/864e5),h=(L-dy*864e5)/3600e3,k=(h<10?2*dy-1:h<22?2*dy:2*dy+1)+1,LT=Math.floor(k/2)*864e5+(k%2?22:10)*3600e3,t=LT-off(LT-off(LT));
+ const d=new Date(t).toDateString(),day=d===new Date(now).toDateString()?"vandaag":d===new Date(now+864e5).toDateString()?"morgen":new Date(t).toLocaleDateString("nl-NL",{weekday:"long"});
+ return day+" om "+(k%2?"22:00":"10:00")}
 function coachBanner(){const c=coachComp(),run=c&&!isDone(c),acc=admin&&canWrite?coachAccounts():[];
- let h=`<a class="playz cc" href="${COACH_URL}"><span class="fanc" aria-hidden="true">${GART.coach}</span><span class="pzt"><b>Coachcarrière spelen</b><span>${run?`Volgende ronde: <b style="display:inline;font:inherit;color:#f5d36b">${coachNext()}</b>. Elke 12 uur een nieuwe ronde.`:`De online competitie met alle spelers start zo. Elke 12 uur een nieuwe ronde.`}</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
+ let h=`<a class="playz cc" href="${COACH_URL}"><span class="fanc" aria-hidden="true">${GART.coach}</span><span class="pzt"><b>Coachcarrière spelen</b><span>${run?`Volgende ronde: <b style="display:inline;font:inherit;color:#f5d36b">${coachNext()}</b>. Elke dag om 10:00 en 22:00 een ronde.`:`De online competitie met alle spelers start zo. Elke dag om 10:00 en 22:00 een ronde.`}</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
  return h}
 // automatisch: loopt er geen Coachcarrière-competitie, dan start er meteen een met alle spelers
 let LOADED=new Set(),coachBusy=false,AUTHU=null,OLDCOACH=[];
