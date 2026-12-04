@@ -1410,7 +1410,7 @@ function coachProfHtml(pl){const nm=String(pl.name||"").trim().toLowerCase();let
  const L=(CCL||[]).filter(l=>String(l.zp||"").trim().toLowerCase()===nm).sort((a,b)=>(+b.ts||0)-(+a.ts||0))[0];
  if(L){let pro=null;try{pro=L.pro?JSON.parse(L.pro):null}catch(e){}if(!pro){try{const sd=JSON.parse(L.side);pro={form:sd.form,xi:sd.xi.map(p=>({name:p.name,fp:p.fp,r:p.r}))}}catch(e){}}
   if(pro&&pro.xi){const pw=Math.round(pro.xi.reduce((t,p)=>t+(+p.r||0),0)/pro.xi.length);
-   h+=`<div class="card pad"><b style="font:800 20px var(--fd)">${esc(L.club||pl.name)}</b><p class="note" style="margin:4px 0 10px">${esc(pro.form||"")}${pro.style?" · "+esc(pro.style):""} · teamkracht ${pw}</p>
+   h+=`<div class="card pad"><b style="font:800 20px var(--fd)">${esc(L.club||pl.name)}</b><p class="note" style="margin:4px 0 10px">${esc(pro.form||"")}${pro.style?" · "+esc(pro.style):""} · teamkracht ${pw+(+pro.chem||0)}${pro.chem?` (${pw} ${pro.chem>0?"+":"−"} ${Math.abs(pro.chem)} chemie)`:""}</p>
    <div style="display:flex;flex-direction:column;gap:5px">${pro.xi.map(p=>`<div style="display:flex;align-items:center;gap:10px;font-size:14px"><b style="width:40px;color:var(--mu);font-size:12px">${esc(p.fp)}</b><b style="width:28px">${+p.r||""}</b><span style="flex:1">${esc(p.name)}</span>${p.g?`<span class="note">${p.g} ⚽</span>`:""}</div>`).join("")}</div></div>`}}
  else if(CCL)h+=`<div class="card empty">Speelt nog met het standaardteam.</div>`;
  h+=`<a class="playz cc" href="${COACH_URL}#prof=${encodeURIComponent(pl.name||"")}" style="margin-top:12px"><span class="pzt"><b>Profiel in Coachcarrière</b><span>Bekijk het hele team met kaarten en alle uitslagen.</span></span><span class="pzgo">Open ${IC.chev}</span></a>`;

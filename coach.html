@@ -913,7 +913,7 @@ function chemData(){const T=slotTypes(SQ.form),L=chemLinks(SQ.form),ls=L.map(([a
 const chemBonus=()=>{if(!SQ||!SQ.xi||SQ.xi.length<11)return 0;return Math.max(-6,Math.min(6,Math.round((chemData().tot-50)/50*6)))};
 function chemHTML(){const {ls,tot}=chemData(),XY=slotXY(SQ.form),cb=chemBonus();
  return {svg:`<svg class="chem" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ls.map(l=>{const c=linkCol(l.s),a=XY[l.a],b=XY[l.b];return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="7" stroke-opacity=".28" vector-effect="non-scaling-stroke" stroke-linecap="round"/><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"/>`}).join('')}</svg>`,
- bar:`<div class="chb"><span>Chemie</span><div class="chm"><i style="width:${tot}%;background:${linkCol(tot>=70?3:tot>=40?2:0)}"></i></div><b>${tot}</b><em>${cb>0?'+'+cb:cb<0?cb:'±0'} kracht</em></div>`}}
+ bar:`<div class="chb"><span>Chemie</span><div class="chm"><i style="width:${tot}%;background:${linkCol(tot>=70?3:tot>=40?2:0)}"></i></div><b>${tot}</b><em>${cb>0?'+'+cb:cb<0?cb:'±0'} kracht · teamkracht ${teamOvr()+cb}</em></div>`}}
 function genPlayer(fp,o,no,nat0){const used=usedNames(),nat=nat0||pickNat(),n=natName(nat,used);
  return {id:SQ.players.length,name:n,nat,fp,pos:LINE(fp),no:no||freeNo(),b:o,r:o,t:tierOf(o),st:PROF[fp].map(d=>Math.max(25,Math.min(99,Math.round(o+d+rnd(-3,3)))))}}
 function zbPlayer(row){const [key,name,fp,o,t,no,st]=row;return {id:SQ.players.length,key,nat:ZBN[key]||'NL',name,fp,pos:LINE(fp),no:freeNo(no),b:o,r:o,t,st}}
@@ -1043,7 +1043,7 @@ function openPack(pk){const cards=commitPack(pk,rollPack(pk)),rm=matchMedia('(pr
    setTimeout(()=>ov.querySelector('.pbtns').classList.remove('hide'),rm?0:700+fl.length*750+(walk?900:0));
   },rm?0:900)};
  packEl.addEventListener('click',reveal);ov.querySelector('.ptap').addEventListener('click',reveal);
- ov.addEventListener('click',e=>{const bb=e.target.closest('[data-best]');if(bb){const before=teamOvr();autoBest();saveSQ();bb.textContent='Gedaan! Teamkracht '+before+' → '+teamOvr();bb.disabled=true;return}if(e.target.closest('[data-done]')){ov.remove();renderPacks();renderTop()}else if(e.target.closest('[data-again]')){ov.remove();openPack(pk)}});
+ ov.addEventListener('click',e=>{const bb=e.target.closest('[data-best]');if(bb){const before=teamOvr()+chemBonus();autoBest();saveSQ();bb.textContent='Gedaan! Teamkracht '+before+' → '+krTxt();bb.disabled=true;return}if(e.target.closest('[data-done]')){ov.remove();renderPacks();renderTop()}else if(e.target.closest('[data-again]')){ov.remove();openPack(pk)}});
  if(rm)reveal()}
 
 function slotTypes(f){const L=f.split('-').map(Number),n=L.length;return ['K',...L.flatMap((c,li)=>Array(c).fill(li===0?'V':li===n-1?'S':'M'))]}
@@ -1152,6 +1152,7 @@ function openSellSheet(id){const p=P(id),d=document.createElement('div');d.class
 function lineAvg(t){const T=slotTypes(SQ.form),v=SQ.xi.map((id,i)=>T[i]===t?eff(P(id),t):null).filter(x=>x!==null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:50}
 function teamAD(bA,bD){const f=FM[SQ.form],s=ST[SQ.style],K=lineAvg('K'),V=lineAvg('V'),Mi=lineAvg('M'),S=lineAvg('S');
  const cb=chemBonus();return [Math.round(.6*S+.4*Mi+f[0]+s[0]+(bA||0)+cb),Math.round(.45*V+.3*K+.25*Mi+f[1]+s[1]+(bD||0)+cb)]}
+const krTxt=()=>{const o=teamOvr(),cb=chemBonus();return cb?`${o+cb} (${o} ${cb>0?'+':'−'} ${Math.abs(cb)} chemie)`:String(o)};
 const teamOvr=()=>{const T=slotTypes(SQ.form);return Math.round(SQ.xi.reduce((a,id,i)=>a+eff(P(id),T[i]),0)/11)};
 function str(i,bA,bD){if(i!==0){const r=C.teams[i].r;return [r,r]}return teamAD(bA,bD)}
 
@@ -1246,7 +1247,7 @@ let CUR='home',OPP=1,cdT=0;
 function go(v){if(v!=='match'&&LVE){cancelAnimationFrame(loopId);LVE=null;if(M&&M.live)M=null;PITCH.setFlip(false)}
  if(v==='opp'&&!C)v='carriere';if((v==='carriere'||v==='online'||v==='stand'||v==='opstelling'||v==='packs')&&!hasTeam()){v='club';$('savemsg').textContent='Maak eerst je team, dan kun je spelen.'}
  if(v==='club')renderTeamHead();
- if(v==='online')$('onlineTeam').innerHTML=`<span class="mini" style="margin:0;flex:none">${crest(logoSel())}</span><div><b style="font-size:18px">${esc(myName())}</b><p>${SQ.form} · teamkracht ${teamOvr()} · coach ${esc(coach())}. Dit is jouw selectie voor de online competitie.</p></div>`;if(typeof renderOnline==='function'){pubLineup();renderOnline()}
+ if(v==='online')$('onlineTeam').innerHTML=`<span class="mini" style="margin:0;flex:none">${crest(logoSel())}</span><div><b style="font-size:18px">${esc(myName())}</b><p>${SQ.form} · teamkracht ${krTxt()} · coach ${esc(coach())}. Dit is jouw selectie voor de online competitie.</p></div>`;if(typeof renderOnline==='function'){pubLineup();renderOnline()}
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===(v==='opp'||v==='match'?(M&&M.practice?'home':'carriere'):v==='oef'?'home':v==='markt'?'packs':v)));CUR=v;document.body.classList.toggle('inmatch',v==='match');
  if(v==='opp')renderOppView();if(v==='opstelling')renderOpstelling();if(v==='packs'){QS.on=false;QS.sel.clear();renderPacks()}if(v==='home')renderTop();if(v==='carriere')renderCareer();if(v==='oef')renderOef();if(v==='markt')renderMarkt();if(v==='stand')renderStand();$('scr').scrollTo({top:0})}
@@ -1263,7 +1264,7 @@ function renderNext(){const el=$('nextStep');if(!hasTeam()){el.classList.add('hi
  el.innerHTML=`<span class="nlbl">Volgende stap</span><p></p><button class="btn y" data-go="${go}">${btn}</button>`;el.querySelector('p').textContent=txt;el.classList.remove('hide')}
 function renderTop(){const n=coach(),t=hasTeam();if(SQ)mkInit();showCoins();renderNext();const fp=PACKS.filter(p=>p.price===0&&p.show()).length;$('packBadge').textContent=fp?fp+' gratis':'';$('packBadge').classList.toggle('hot',!!fp);$('makeTeam').classList.toggle('hide',t);$('carBtn').classList.toggle('main',t);$('coachName').textContent=n;$('avatar').textContent=n.charAt(0).toUpperCase()||'C';
  $('clubLine').textContent=myName()+(C?' · '+LV[C.level][0]+' · Seizoen '+C.season:'');
- $('topLevel').textContent=t&&SQ?'Teamkracht '+teamOvr():'Nog geen team';$('homeCrest').innerHTML=crest(logoSel())}
+ $('topLevel').textContent=t&&SQ?'Teamkracht '+krTxt():'Nog geen team';$('homeCrest').innerHTML=crest(logoSel())}
 
 function pitchSvg(f){const L=f.split('-').map(Number),n=L.length;let d=`<circle cx="150" cy="350" r="11" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/>`;
  L.forEach((c,li)=>{const y=290-li*(200/(n-1));for(let j=0;j<c;j++)d+=`<circle cx="${(20+(j+1)*260/(c+1)).toFixed(0)}" cy="${y.toFixed(0)}" r="11" fill="#ffd23f" stroke="#3a2c00" stroke-width="2"/>`});
@@ -1793,7 +1794,7 @@ $('toCar').onclick=()=>{cancelAnimationFrame(loopId);const pr=M&&M.practice,lv=M
 function newPR(){let L;do{L=Math.floor(Math.random()*CL.length)}while(L===logoSel());PR={logo:L,name:aiClubNames(1,[myName()])[0],base:null};genPR()}
 function genPR(){const r=Math.max(40,Math.min(95,teamOvr()+PRL[PRD][1]));PR.r=r;PR.sq=genOpp(r)}
 function renderOef(){if(!PR)newPR();const sq=PR.sq;
- $('oefOpp').innerHTML=`<div class="oh"><div class="crest">${crest(PR.logo)}</div><div><h2>${esc(PR.name)}</h2><p>Kracht ${PR.r} · jij ${teamOvr()}</p></div></div><div class="chips"><span class="chp">${sq.form}</span><span class="chp">${sq.sty}</span></div><button class="btn w" id="oefNew" style="margin-top:12px">Andere tegenstander</button>`;
+ $('oefOpp').innerHTML=`<div class="oh"><div class="crest">${crest(PR.logo)}</div><div><h2>${esc(PR.name)}</h2><p>Kracht ${PR.r} · jij ${krTxt()}</p></div></div><div class="chips"><span class="chp">${sq.form}</span><span class="chp">${sq.sty}</span></div><button class="btn w" id="oefNew" style="margin-top:12px">Andere tegenstander</button>`;
  $('oefLv').innerHTML=PRL.map((x,i)=>`<button class="opt${i===PRD?' on':''}" data-pl="${i}">${x[0]}</button>`).join('');
  $('oefNew').onclick=()=>{newPR();renderOef()}}
 $('oefLv').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b)return;PRD=+b.dataset.pl;genPR();renderOef()};
@@ -1979,7 +1980,7 @@ function noProf(){['mHomeName','mAwayName'].forEach(i=>{const e=$(i);if(e)delete
 
 /* ===== profiel van een coach: tik op een naam (stand, wedstrijden, live) ===== */
 function proOf(){const mk=id=>{const p=P(id);if(!p)return null;const on=(p.ss&&p.ss.on)||{};return {key:p.key||'',name:p.name,nat:p.nat||'',fp:p.fp,pos:p.pos,r:p.r,t:p.t,st:p.st,no:p.no,g:on.g||0,m:on.m||0}};
- return {form:SQ.form,style:SQ.style,xi:SQ.xi.map(mk).filter(Boolean),bench:(SQ.bench||[]).map(mk).filter(Boolean)}}
+ return {form:SQ.form,style:SQ.style,chem:chemBonus(),xi:SQ.xi.map(mk).filter(Boolean),bench:(SQ.bench||[]).map(mk).filter(Boolean)}}
 function profFind(ref){const s=String(ref||''),zc=window.ZP&&ZP.comp,me=window.ZP&&ZP.me&&ZP.me.name;
  let uid=s.startsWith('u:')?s.slice(2):'',name=s.startsWith('u:')?'':s;
  const all=[...OL.lineups.values()].filter(l=>l&&l.uid),byTs=(a,b)=>(+b.ts||0)-(+a.ts||0);
@@ -2018,7 +2019,7 @@ function openProf(ref){if(!ref)return;const f=profFind(ref),tm=profTeam(f),st=pr
   <div class="pst"><div><b>${st.pos?st.pos+'<small>/'+st.of+'</small>':'–'}</b><span>Positie</span></div><div><b>${st.Pts}</b><span>Punten</span></div><div><b>${st.W}-${st.D}-${st.L}</b><span>W-G-V</span></div><div><b>${st.GF}:${st.GA}</b><span>Doelpunten</span></div></div>
   ${form?`<div class="pform"><span>Vorm</span>${form}</div>`:''}
   <h3>Team</h3>
-  ${pro?`<p class="note" style="margin:0 0 10px">${esc(pro.form||'')}${pro.style?' · '+esc(pro.style):''} · teamkracht <b style="color:var(--chalk)">${pw}</b>${tm.ai?' · speelt nog met het standaardteam':''}</p>
+  ${pro?`<p class="note" style="margin:0 0 10px">${esc(pro.form||'')}${pro.style?' · '+esc(pro.style):''} · teamkracht <b style="color:var(--chalk)">${pw+(+pro.chem||0)}</b>${pro.chem?` (${pw} ${pro.chem>0?'+':'−'} ${Math.abs(pro.chem)} chemie)`:''}${tm.ai?' · speelt nog met het standaardteam':''}</p>
   <div class="pform2"><b>${esc(pro.form||'')}</b><span>opstelling</span></div>
   <div class="lp plp">${PSVG}${(()=>{const XY=FM[pro.form]?slotXY(pro.form):slotXY('4-4-2');return (pro.xi||[]).slice(0,11).map((p,i)=>{const q=Object.assign({nat:'',t:tierOf(p.r||50)},p),xy=XY[i]||[50,50];
    return `<div class="pc ${q.t}" style="left:${xy[0].toFixed(1)}%;top:${xy[1].toFixed(1)}%"><span class="mc"><i class="mph" style="background-image:url('${imgOf(q)}')"></i><b class="mr">${+q.r||''}</b><span class="mpo">${esc(q.fp||'')}</span><span class="mfl">${flagSVG(natOf(q))}</span><span class="mn">${esc(q.key&&SN[q.key]?SN[q.key]:String(q.name||'').split(' ').slice(-1)[0])}</span></span></div>`}).join('')})()}</div>
