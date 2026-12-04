@@ -459,6 +459,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .frinv{min-height:36px;padding:0 12px;flex:none}
 .frin{display:flex;align-items:center;gap:10px;border:2px solid var(--light)}
 .frin .btn{min-height:38px;padding:0 12px;flex:none}
+/* pack-teller */
+.pstat{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.psn{display:flex;align-items:baseline;gap:8px}.psn b{font-size:28px;font-variant-numeric:tabular-nums;color:var(--light)}.psn span{color:var(--muted);font-size:14px;font-weight:600}
+.pschips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}.pschips span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}.pschips b{color:var(--chalk)}
+.zbp{font-size:12px;font-weight:700;color:var(--chalk)}
 /* wedstrijd */
 .mhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
 .mt{display:flex;align-items:center;gap:8px;min-width:0}.mt.r{flex-direction:row-reverse;text-align:right}
@@ -667,6 +672,7 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
  <section class="view" id="v-packs">
   <div class="head"><button class="back" data-go="home" aria-label="Terug"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Packs</h2></div>
   <div class="card coinbar"><i class="cn big-cn"></i><div><b style="font-size:20px" id="coinVal2">0</b> munten<p>Verdien munten met wedstrijden: winst 400, gelijk 200, verlies 100, plus 50 per doelpunt.</p></div></div>
+  <div class="card pstat" id="packStat"></div>
   <div class="packs" id="packList"></div>
   <div class="head" style="margin-top:8px"><h2 style="font-size:26px">Alle Zonderbord-kaarten</h2><span class="badge" id="zbaCount" style="margin-left:auto"></span></div>
   <div class="zbaf" id="zbaFilter"><button class="opt on" data-zf="all">Alle</button><button class="opt" data-zf="got">Heb ik</button><button class="opt" data-zf="miss">Mis ik nog</button></div>
@@ -946,14 +952,14 @@ function genPlayer(fp,o,no,nat0){const used=usedNames(),nat=nat0||pickNat(),n=na
  return {id:SQ.players.length,name:n,nat,fp,pos:LINE(fp),no:no||freeNo(),b:o,r:o,t:tierOf(o),st:PROF[fp].map(d=>Math.max(25,Math.min(99,Math.round(o+d+rnd(-3,3)))))}}
 let ZBF='all';
 const ZBR={leg:'Legendarisch',epi:'Episch',gold:'Goud',silver:'Zilver'},ZBO={leg:0,epi:1,gold:2,silver:3};
-function renderAlbum(){const el=$('zbAlbum');if(!el||!SQ)return;const own=owned();let got={};try{got=JSON.parse(store.get('cc-zbgot')||'{}')}catch(e){}
+function renderAlbum(){const el=$('zbAlbum');if(!el||!SQ)return;const PST=pstat();const own=owned();let got={};try{got=JSON.parse(store.get('cc-zbgot')||'{}')}catch(e){}
  own.forEach(p=>{if(p.key)got[p.key]=1});try{store.set('cc-zbgot',JSON.stringify(got))}catch(e){}
  const rows=ZB.slice().sort((a,b)=>ZBO[a[4]]-ZBO[b[4]]||b[3]-a[3]);let n=0;
  const items=rows.map(z=>{const mine=own.filter(p=>p.key===z[0]),has=mine.length>0,ever=has||!!got[z[0]];if(has)n++;
   const best=has?mine.slice().sort((a,b)=>b.r-a.r)[0]:{id:-1,key:z[0],nat:ZBN[z[0]]||'NL',name:z[1],fp:z[2],pos:LINE(z[2]),no:z[5],b:z[3],r:z[3],t:z[4],st:z[6]};
-  return {z,has,ever,cnt:mine.length,html:fcHTML(best)}});
+  return {z,has,ever,cnt:mine.length,pk:+(PST.zb[z[0]]||0),html:fcHTML(best)}});
  $('zbaCount').textContent=n+'/'+ZB.length+' verzameld';
- el.innerHTML=items.filter(x=>ZBF==='all'||(ZBF==='got'?x.has:!x.has)).map(x=>`<div class="zbi${x.has?' has':x.ever?' ever':' miss'}">${x.html}<div class="zbl">${x.has?`✓ Heb ik${x.cnt>1?' ×'+x.cnt:''}`:x.ever?'Gehad (verkocht)':'Nog niet'}</div><div class="zbr ${x.z[4]}">${ZBR[x.z[4]]}</div></div>`).join('')||'<p class="note">Geen kaarten in deze lijst.</p>'}
+ el.innerHTML=items.filter(x=>ZBF==='all'||(ZBF==='got'?x.has:!x.has)).map(x=>`<div class="zbi${x.has?' has':x.ever?' ever':' miss'}">${x.html}<div class="zbl">${x.has?`✓ Heb ik${x.cnt>1?' ×'+x.cnt:''}`:x.ever?'Gehad (verkocht)':'Nog niet'}</div><div class="zbp">${x.pk?x.pk+'× gepackt':'nog nooit gepackt'}</div><div class="zbr ${x.z[4]}">${ZBR[x.z[4]]}</div></div>`).join('')||'<p class="note">Geen kaarten in deze lijst.</p>'}
 $('zbaFilter').addEventListener('click',e=>{const b=e.target.closest('[data-zf]');if(!b)return;ZBF=b.dataset.zf;$('zbaFilter').querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));renderAlbum()});
 function zbPlayer(row){const [key,name,fp,o,t,no,st]=row;return {id:SQ.players.length,key,nat:ZBN[key]||'NL',name,fp,pos:LINE(fp),no:freeNo(no),b:o,r:o,t,st}}
 function freeNo(want){const u=new Set(SQ.players.filter(p=>!p.sold).map(p=>p.no));if(want&&!u.has(want))return want;let n=2;while(u.has(n))n++;return n}
@@ -987,7 +993,14 @@ const GFP=['GK','LB','CB','CB','RB','CDM','CM','CM','CAM','LW','RW','ST','ST'];
 function rollPack(pk){const out=[];for(let i=0;i<pk.n;i++){const zb=Math.random()<pk.zb||(pk.guar&&i===pk.n-1&&!out.some(c=>c.zb));
   out.push(zb?{zb:drawZB(pk.only)}:{gen:[GFP[Math.floor(Math.random()*GFP.length)],Math.round(rnd(pk.gen[0],pk.gen[1]))]})}
  return out}
-function commitPack(pk,cards){let bonus=0;const res=cards.map(c=>{
+function pstat(){let o=null;try{o=JSON.parse(store.get('cc-pstat')||'null')}catch(e){}
+ if(!o||typeof o!=='object'){o={tot:0,per:{},zb:{}};if(SQ)owned().forEach(p=>{if(p.key)o.zb[p.key]=Math.max(1,o.zb[p.key]||0)});try{store.set('cc-pstat',JSON.stringify(o))}catch(e){}}
+ o.per=o.per||{};o.zb=o.zb||{};o.tot=+o.tot||0;return o}
+function pstatAdd(pk,cards){const o=pstat();o.tot++;o.per[pk.id]=(o.per[pk.id]||0)+1;cards.forEach(c=>{if(c.zb)o.zb[c.zb[0]]=(o.zb[c.zb[0]]||0)+1});try{store.set('cc-pstat',JSON.stringify(o))}catch(e){}}
+function renderPstat(){const el=$('packStat');if(!el)return;const o=pstat(),zbt=Object.values(o.zb).reduce((a,b)=>a+b,0);
+ el.innerHTML=`<div class="psn"><b>${o.tot.toLocaleString('nl-NL')}</b><span>${o.tot===1?'pack':'packs'} geopend</span></div><div class="psn"><b>${zbt}</b><span>Zonderbord-kaarten gepackt</span></div>
+  ${o.tot?`<div class="pschips">${PACKS.filter(pk=>o.per[pk.id]).map(pk=>`<span>${esc(pk.name)} <b>${o.per[pk.id]}×</b></span>`).join('')}</div>`:''}`}
+function commitPack(pk,cards){pstatAdd(pk,cards);let bonus=0;const res=cards.map(c=>{
   if(c.zb){const have=owned().find(p=>p.key===c.zb[0]);if(have){bonus+=DUP[c.zb[4]];return {p:have,dup:DUP[c.zb[4]]}}const p=zbPlayer(c.zb);addPlayer(p);return {p,isNew:true}}
   const p=genPlayer(c.gen[0],c.gen[1]);addPlayer(p);return {p,isNew:true}});
  if(pk.id==='welkom')store.set('cc-welkom','1');if(pk.id==='dag')store.set('cc-daily',today());
@@ -1100,7 +1113,7 @@ function fcHTML(p,rank){const gk=p.pos==='K',L=gk?['DUI','HAN','TRA','REF','SNE'
  <div class="fn">${esc(p.name)}</div><div class="fln"></div>
  <div class="fst"><div class="c">${sp(0)}${sp(1)}${sp(2)}</div><div class="vl"></div><div class="c">${sp(3)}${sp(4)}${sp(5)}</div></div></div><i class="fsh"></i></div></div>`}
 let QS={on:false,sel:new Set(),sure:false};
-function renderCollection(){renderAlbum();const o=owned().sort((a,b)=>b.r-a.r);$('colCount').textContent=o.length+' spelers';$('slots').innerHTML=o.map((p,i)=>{let h=fcHTML(p,i+1);if(QS.on)h=h.replace('class="fwrap"',`class="fwrap${SQ.xi.includes(p.id)?' qno':QS.sel.has(p.id)?' qsel':''}"`);return h}).join('');
+function renderCollection(){renderAlbum();renderPstat();const o=owned().sort((a,b)=>b.r-a.r);$('colCount').textContent=o.length+' spelers';$('slots').innerHTML=o.map((p,i)=>{let h=fcHTML(p,i+1);if(QS.on)h=h.replace('class="fwrap"',`class="fwrap${SQ.xi.includes(p.id)?' qno':QS.sel.has(p.id)?' qsel':''}"`);return h}).join('');
  $('qsBar').classList.toggle('hide',!QS.on);$('qsBtn').textContent=QS.on?'Stoppen':'Snel verkopen';$('colTip').textContent=QS.on?'Tik op kaarten om ze te kiezen. Je basiself kun je niet verkopen.':'Van beste naar slechtste. Tik op een kaart om hem groot te zien.';
  if(QS.on){const ps=[...QS.sel].map(P),tot=ps.reduce((a,p)=>a+sellVal(p),0),zb=ps.filter(p=>p.key).length;QS.sure=false;$('qsGo').textContent='Verkopen';$('qsGo').disabled=!ps.length;
   $('qsTxt').textContent=ps.length?`${ps.length} kaart${ps.length>1?'en':''} voor ${tot.toLocaleString('nl-NL')} munten${zb?` (waarvan ${zb} Zonderbord-speler${zb>1?'s':''})`:''}`:'Kies kaarten om te verkopen'}}
