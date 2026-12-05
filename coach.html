@@ -447,7 +447,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .zbl{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .zbi.has .zbl{background:var(--light);color:var(--lightink);border-color:transparent}
 .zbr{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.zbr.leg{color:#e7b6ff}.zbr.epi{color:#8fd3ff}.zbr.gold{color:#f2c94c}.zbr.silver{color:#c9d1d9}
+.zbr.icon{color:#fff1b8;text-shadow:0 0 8px rgba(255,220,120,.8)}.zbr.leg{color:#e7b6ff}.zbr.epi{color:#8fd3ff}.zbr.gold{color:#f2c94c}.zbr.silver{color:#c9d1d9}
 .zbi.miss::after{content:"?";position:absolute;top:26%;left:50%;transform:translate(-50%,-50%);font-size:44px;font-weight:900;line-height:1;color:rgba(255,255,255,.9);text-shadow:0 2px 10px rgba(0,0,0,.6)}
 /* oefenpotje tegen een vriend */
 .frbox h2{margin:0 0 4px;font-size:24px;padding-right:44px}
@@ -552,6 +552,7 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
 .olsec{display:flex;align-items:center;gap:8px}.olsec::after{content:"";flex:1;height:1px;background:var(--line)}
 .olday{color:var(--acc2)}
 .badge:empty{display:none}
+.duos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:12px;color:var(--muted)}.duos span{display:inline-flex;align-items:center;gap:3px}.duos .flg{width:16px;height:11px;border-radius:2px}
 .fc.icon{--b:#fff4c2;--ink:#3b2a00;--bg1:#ffffff;--bg2:#f6e7b0;--bg3:#d9b34a;--glow:rgba(255,230,140,.95)}
 .fc.icon::after{content:'ICOON';position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font:900 9px/1 Barlow,sans-serif;letter-spacing:.18em;color:#7a5a00;z-index:3}
 .zpnext{border-color:var(--light);box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 0 1px rgba(255,197,61,.15)}
@@ -932,7 +933,7 @@ function newCareer(){SQ.players.forEach(p=>p.r=p.b);saveSQ();C={level:0,season:1
 const PN={K:'Keeper',V:'Verdediging',M:'Middenveld',S:'Aanval'};
 const PEX={K:'GK',V:'LB CB RB',M:'CDM CM CAM',S:'LW ST RW'};
 const TN={leg:'Legendarisch',epi:'Episch',gold:'Zeldzaam',silver:'Gewoon'},GTN={gold:'Goud',silver:'Zilver',bronze:'Brons'};
-const tierName=p=>p.key?TN[p.t]:GTN[p.t];
+const tierName=p=>p.key?(p.t==='icon'?'Icoon':TN[p.t]):GTN[p.t];
 const FPO={GK:0,LB:1,CB:2,RB:3,CDM:4,CM:5,CAM:6,LW:7,ST:8,RW:9};
 const SN={woetroe:'Woetroe',melvin:'Melvin',dktje:"Dk'tje",desther:'Desther',lillenn:'Lil Lenn',bigadam:'Big Adam',jacko:'Jacko',rick:'Rick',oetap:'Oetap',oetapa:'Oetapa',ad:'Ad',benji:'Benji',gamble:'Gamble',quentin:'Quentin',whoepie:'Whoepie',dennie:'Dennie',maurits:'Maurits',gjalt:'Gjalt',romeo:'Romeo',janko:'Janko',rutger:'Rutger',sem:'Sem',luca:'Luca'};
 const SPC={woetroe:'Van mijn gras af! Jaagt na een gewonnen duel iedereen naast hem weg.',melvin:'Sneaky: glipt na een duel 3 plekjes verder.',dktje:'Deelt 5 slokken uit na elke winst.',desther:'Zet de volgende kaart gratis neer.',lillenn:'Finish telt dubbel.',bigadam:'Deelt 3 slokken uit na een winst.',jacko:'Cadeautje: maakt een kaart 10 rondes goedkoper.',rick:'Snelle wind: 2 stappen per beurt.',oetap:'Finish: tegenstander neemt 2 atjes.',oetapa:'Finish: tegenstander neemt 1 atje.'};
@@ -955,7 +956,7 @@ const ZB=[
 ['whoepie','Whoepoewhoepie','CM',62,'silver',16,[66,56,63,66,47,54]],
 ['dennie','Neusgat Dennie','GK',61,'silver',12,[63,59,58,64,43,60]],
 ['maurits','Maurits','CAM',68,'gold',18,[72,66,70,71,45,58]],
-['gjalt','Broeder Gjalt','CM',82,'leg',23,[76,79,86,84,72,78]],
+['gjalt','Broeder Gjalt','CM',86,'icon',23,[80,84,90,88,76,82]],
 ['romeo','Romeodinho','LW',75,'epi',20,[86,74,70,84,32,64]],
 ['janko','Janko 180','CDM',70,'gold',15,[62,58,72,64,71,73]],
 ['rutger','Rutger RB','RB',69,'gold',22,[76,48,64,66,70,70]],
@@ -969,7 +970,7 @@ const SIL="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.or
 const sn=p=>p.key?SN[p.key]:p.name.split(' ').slice(1).join(' ');
 const imgOf=p=>p.key?((window.CCIMG&&CCIMG[p.key])||`img/${p.key}.jpg`):SIL;
 const tierOf=o=>o>=75?'gold':o>=65?'silver':'bronze';
-const DUP={silver:300,gold:600,epi:1500,leg:4000};
+const DUP={silver:300,gold:600,epi:1500,leg:4000,icon:10000};
 const sellVal=p=>p.key?DUP[p.t]:Math.round(p.r*4);
 let pubTm=0;
 function saveSQ(){store.set('cc-squad3',JSON.stringify(SQ));clearTimeout(pubTm);pubTm=setTimeout(()=>{if(typeof pubLineup==='function')pubLineup()},2500)}
@@ -983,7 +984,7 @@ BE:[['Lars','Noah','Arthur','Jules','Maxim','Robbe','Seppe','Warre','Thibo','Yan
  DE:[['Lukas','Jonas','Felix','Moritz','Jan','Leon','Paul','Finn','Niklas','Tobias','Maximilian','Florian'],['Müller','Schmidt','Schneider','Fischer','Weber','Becker','Hoffmann','Koch','Richter','Wolf','Neumann','Krüger']],
  EN:[['Jack','Harry','Oliver','George','Charlie','Jacob','Tom','Alfie','Ollie','Callum','Ryan','Connor'],['Smith','Taylor','Brown','Wilson','Evans','Walker','Wright','Hughes','Green','Hall','Turner','Cooper']],
  ES:[['Pablo','Diego','Álvaro','Hugo','Mateo','Sergio','Iker','Adrián','Marcos','Javier','Rubén','Dani'],['García','Martínez','López','Sánchez','Romero','Navarro','Ortega','Molina','Herrera','Castro','Vega','Ramos']]};
-const pickNat=()=>{const r=Math.random();return r<.34?'NL':NATS[1+Math.floor(Math.random()*5)]};
+const pickNat=()=>{const r=Math.random();return r<.22?'NL':NATS[1+Math.floor(Math.random()*5)]};
 const natOf=p=>p.nat&&NATN[p.nat]?p.nat:(p.key&&ZBN[p.key])||'NL';
 function natName(nat,used){const pool=NN[nat];let n,t=0;do{n=nat==='NL'||!pool?FN[Math.floor(Math.random()*FN.length)]+' '+LNM[Math.floor(Math.random()*LNM.length)]:pool[0][Math.floor(Math.random()*12)]+' '+pool[1][Math.floor(Math.random()*12)]}while(used&&used.has(n)&&t++<50);return n}
 const FLG={
@@ -995,7 +996,8 @@ const FLG={
  BR:'<rect width="9" height="6" fill="#009c3b"/><path d="M4.5 .6 8.3 3 4.5 5.4 .7 3z" fill="#ffdf00"/><circle cx="4.5" cy="3" r="1.25" fill="#002776"/>',
  IC:'<rect width="9" height="6" fill="#1b1b2f"/><path d="M4.5.7l.62 1.6h1.7l-1.38 1 .52 1.6-1.46-1-1.46 1 .52-1.6-1.38-1h1.7z" fill="#ffd54a"/>'};
 const flagSVG=(n,c)=>`<svg class="${c||'flg'}" viewBox="0 0 9 6" preserveAspectRatio="none" aria-hidden="true">${FLG[n]||FLG.NL}</svg>`;
-const NEAR={NL:['BE','DE','EN'],BE:['NL','DE'],DE:['NL','BE'],EN:['NL','ES'],ES:['EN','BR'],BR:['ES'],IC:[]};
+const DUO={NL:'BE',BE:'NL',ES:'BR',BR:'ES',EN:'DE',DE:'EN'};
+const NEAR={NL:['DE'],BE:['ES'],ES:['BE'],BR:['EN'],EN:['BR'],DE:['NL'],IC:[]};
 function chemLinks(f){const XY=slotXY(f),rows=[];XY.forEach((xy,i)=>{let r=rows.find(r=>Math.abs(r.y-xy[1])<1);if(!r){r={y:xy[1],i:[]};rows.push(r)}r.i.push(i)});
  rows.sort((a,b)=>b.y-a.y);rows.forEach(r=>r.i.sort((a,b)=>XY[a][0]-XY[b][0]));const out=new Set(),add=(a,b)=>out.add(a<b?a+'-'+b:b+'-'+a);
  rows.forEach((r,ri)=>{for(let k=0;k<r.i.length-1;k++)add(r.i[k],r.i[k+1]);
@@ -1004,18 +1006,18 @@ function chemLinks(f){const XY=slotXY(f),rows=[];XY.forEach((xy,i)=>{let r=rows.
   const nearest=(i,arr)=>arr.reduce((b,j)=>Math.abs(XY[j][0]-XY[i][0])<Math.abs(XY[b][0]-XY[i][0])?j:b,arr[0]);
   r.i.forEach(i=>add(i,nearest(i,nx.i)));nx.i.forEach(j=>add(j,nearest(j,r.i)))});
  return [...out].map(k=>k.split('-').map(Number))}
-function linkScore(a,b,ta,tb){const na=natOf(a),nb=natOf(b);let s=na===nb||na==='IC'||nb==='IC'?2:(NEAR[na]||[]).includes(nb)?1:0;if(a.key&&b.key)s=Math.max(s,1);if(eff(a,ta)>=a.r)s+=.5;if(eff(b,tb)>=b.r)s+=.5;return s}
+function linkScore(a,b,ta,tb){const na=natOf(a),nb=natOf(b);let s=na===nb||na==='IC'||nb==='IC'?2:DUO[na]===nb?1.5:(NEAR[na]||[]).includes(nb)?1:0;if(a.key&&b.key)s=Math.max(s,1);if(eff(a,ta)>=a.r)s+=.5;if(eff(b,tb)>=b.r)s+=.5;return s}
 const linkCol=s=>s>=2.5?'#3ddc5a':s>=1.5?'#ffa63a':'#ff4a4a';
 function chemData(){const T=slotTypes(SQ.form),L=chemLinks(SQ.form),ls=L.map(([a,b])=>({a,b,s:linkScore(P(SQ.xi[a]),P(SQ.xi[b]),T[a],T[b])}));
  const tot=ls.length?Math.round(ls.reduce((x,l)=>x+l.s,0)/ls.length/3*100):50;return {ls,tot}}
 const chemBonus=()=>{if(!SQ||!SQ.xi||SQ.xi.length<11)return 0;return Math.max(-6,Math.min(6,Math.round((chemData().tot-58)/42*6)))};
 function chemHTML(){const {ls,tot}=chemData(),XY=slotXY(SQ.form),cb=chemBonus();
  return {svg:`<svg class="chem" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ls.map(l=>{const c=linkCol(l.s),a=XY[l.a],b=XY[l.b];return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="7" stroke-opacity=".28" vector-effect="non-scaling-stroke" stroke-linecap="round"/><line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round"/>`}).join('')}</svg>`,
- bar:`<div class="chb"><span>Chemie</span><div class="chm"><i style="width:${tot}%;background:${linkCol(tot>=70?3:tot>=40?2:0)}"></i></div><b>${tot}</b><em>${cb>0?'+'+cb:cb<0?cb:'±0'} kracht · teamkracht ${teamOvr()+cb}</em></div>`}}
+ bar:`<div class="chb"><span>Chemie</span><div class="chm"><i style="width:${tot}%;background:${linkCol(tot>=70?3:tot>=40?2:0)}"></i></div><b>${tot}</b><em>${cb>0?'+'+cb:cb<0?cb:'±0'} kracht · teamkracht ${teamOvr()+cb}</em></div><div class="duos"><span>Sterke duo's:</span><span>${flagSVG('NL')}+${flagSVG('BE')}</span><span>${flagSVG('ES')}+${flagSVG('BR')}</span><span>${flagSVG('EN')}+${flagSVG('DE')}</span><span>${flagSVG('IC')} past bij iedereen</span></div>`}}
 function genPlayer(fp,o,no,nat0){const used=usedNames(),nat=nat0||pickNat(),n=natName(nat,used);
  return {id:SQ.players.length,name:n,nat,fp,pos:LINE(fp),no:no||freeNo(),b:o,r:o,t:tierOf(o),st:PROF[fp].map(d=>Math.max(25,Math.min(99,Math.round(o+d+rnd(-3,3)))))}}
 let ZBF='all';
-const ZBR={leg:'Legendarisch',epi:'Episch',gold:'Goud',silver:'Zilver'},ZBO={leg:0,epi:1,gold:2,silver:3};
+const ZBR={icon:'Icoon',leg:'Legendarisch',epi:'Episch',gold:'Goud',silver:'Zilver'},ZBO={icon:-1,leg:0,epi:1,gold:2,silver:3};
 function renderAlbum(){const el=$('zbAlbum');if(!el||!SQ)return;const PST=pstat();const own=owned();let got={};try{got=JSON.parse(store.get('cc-zbgot')||'{}')}catch(e){}
  own.forEach(p=>{if(p.key)got[p.key]=1});try{store.set('cc-zbgot',JSON.stringify(got))}catch(e){}
  const rows=ZB.slice().sort((a,b)=>ZBO[a[4]]-ZBO[b[4]]||b[3]-a[3]);let n=0;
@@ -1050,8 +1052,8 @@ const PACKS=[
  {id:'dag',name:'Dagelijks pack',price:0,n:5,zb:.03,gen:[50,58],desc:'Elke dag gratis. 5 kaarten.',show:()=>store.get('cc-daily')!==today()},
  {id:'basis',name:'Basispack',price:750,n:5,zb:.06,gen:[52,60],desc:'5 kaarten. Kleine kans op een Zonderbord-speler.'},
  {id:'zb',name:'Zonderbordpack',price:3000,n:5,zb:.14,guar:1,gen:[54,60],desc:'5 kaarten, minstens 1 Zonderbord-speler.'},
- {id:'leg',name:'Legendepack',price:10000,n:5,zb:0,guar:1,gen:[56,60],only:['epi','leg'],desc:'5 kaarten, met 1 Zonderbord-speler: Episch of Legendarisch.'}];
-const TW={silver:52,gold:34,epi:11,leg:3};
+ {id:'leg',name:'Legendepack',price:10000,n:5,zb:0,guar:1,gen:[56,60],only:['epi','leg','icon'],desc:'5 kaarten, met 1 Zonderbord-speler: Episch of Legendarisch.'}];
+const TW={silver:52,gold:34,epi:11,leg:3,icon:1.5};
 function drawZB(only){const pool=ZB.filter(z=>!only||only.includes(z[4])),tot=pool.reduce((a,z)=>a+TW[z[4]],0);let r=Math.random()*tot;for(const z of pool){r-=TW[z[4]];if(r<=0)return z}return pool[0]}
 const GFP=['GK','LB','CB','CB','RB','CDM','CM','CM','CAM','LW','RW','ST','ST'];
 function rollPack(pk){const out=[];for(let i=0;i<pk.n;i++){const zb=Math.random()<pk.zb||(pk.guar&&i===pk.n-1&&!out.some(c=>c.zb));
@@ -1151,7 +1153,7 @@ function openPack(pk){const cards=commitPack(pk,rollPack(pk)),rm=matchMedia('(pr
  const reveal=()=>{if(opened)return;opened=true;packEl.classList.add('shake');
   setTimeout(async()=>{ov.insertAdjacentHTML('beforeend','<i class="flash"></i>');SCN_SKIP=false;
    for(const c of cards.filter(c=>c.p.key).sort((a,b)=>a.p.r-b.p.r))await playScene(c.p);
-   const best=cards[cards.length-1].p,walk=best.key&&(best.t==='leg'||best.t==='epi');
+   const best=cards[cards.length-1].p,walk=best.key&&(best.t==='leg'||best.t==='epi'||best.t==='icon');
    ov.querySelector('.pstage').innerHTML=`<p class="ptap" id="ptitle">${pk.name}</p><div class="prow${cards.length>3?' many':''}">${cards.map(c=>`<div class="flip"><div class="flip-in"><div class="face fbk"><div class="fc cbk"><div class="fin"><span class="pz">Z</span></div></div></div><div class="face ffr">${fcHTML(c.p)}</div></div><div class="plab ${c.dup?'dup':'new'}">${c.dup?'Dubbel: +'+c.dup+' munten':'Nieuw!'}</div></div>`).join('')}</div>
     <div class="pbtns hide"><button class="btn y" data-done>Naar je collectie</button><button class="btn" data-best>Zet je sterkste elf neer</button>${pk.price&&coins()>=pk.price?'<button class="btn" data-again>Nog een openen</button>':''}</div>`;
    const fl=[...ov.querySelectorAll('.flip')];
@@ -1199,7 +1201,7 @@ const r10=v=>Math.round(v/10)*10,fmtM=n=>n.toLocaleString('nl-NL');
 const MK={tab:'buy',db:null,uid:null,docs:[],state:'loading',msg:'',busy:false,init:false,del:new Set(),tm:0,clubs:new Map()};
 function mkClean(c){if(!c||typeof c!=='object')return null;const fp=String(c.fp||''),r=Math.round(+c.r);if(!GFP.includes(fp)&&!['CDM','CAM','LW','RW','ST','GK','CM','CB','LB','RB'].includes(fp)||!(r>=30&&r<=99))return null;
  const st=Array.isArray(c.st)&&c.st.length===6?c.st.map(v=>Math.max(20,Math.min(99,Math.round(+v)||20))):null;if(!st)return null;
- const o={name:String(c.name||'Speler').slice(0,28),fp,pos:LINE(fp),no:Math.max(0,Math.min(99,Math.round(+c.no)||0)),b:Math.max(30,Math.min(99,Math.round(+c.b)||r)),r,t:['bronze','silver','gold','epi','leg'].includes(c.t)?c.t:tierOf(r),st,nat:NATN[c.nat]?c.nat:(c.key&&ZBN[c.key])||'NL'};
+ const o={name:String(c.name||'Speler').slice(0,28),fp,pos:LINE(fp),no:Math.max(0,Math.min(99,Math.round(+c.no)||0)),b:Math.max(30,Math.min(99,Math.round(+c.b)||r)),r,t:['bronze','silver','gold','epi','leg','icon'].includes(c.t)?c.t:tierOf(r),st,nat:NATN[c.nat]?c.nat:(c.key&&ZBN[c.key])||'NL'};
  if(c.key){const z=ZB.find(x=>x[0]===c.key);if(!z)return null;o.key=z[0]}return o}
 function mkMsg(t){MK.msg=t;if(CUR==='markt')$('mkMsg').textContent=t}
 function mkMigrate(){const raw=store.get('cc-mkt');if(!raw||!SQ)return;try{const m=JSON.parse(raw);(m.mine||[]).forEach(l=>{const p=SQ.players[l.pid];if(p&&p.sold&&!p.mkt){delete p.sold;(SQ.bench.length<7?SQ.bench:SQ.res).push(p.id)}});saveSQ()}catch(e){}store.del('cc-mkt')}
@@ -1288,7 +1290,7 @@ const SLB=['Snelheid','Schieten','Passen','Dribbelen','Verdedigen','Fysiek'],SLG
 function statsHTML(p){const ss=p.ss||{},g=o=>Object.assign({m:0,g:0,s:0,v:0,y:0},o),c=g(ss.car),o=g(ss.on),gk=p.pos==='K',row=(l,f)=>`<div class="tr"><span>${l}</span><b>${f(c)}</b><b>${f(o)}</b><b>${f(c)+f(o)}</b></div>`;
  return `<div class="cst"><div class="tr th"><span></span><b>Carrière</b><b>Online</b><b>Totaal</b></div>${row('Wedstrijden',x=>x.m)}${row('Doelpunten',x=>x.g)}${gk?row('Reddingen',x=>x.v):row('Schoten',x=>x.s)}${row('Gele kaarten',x=>x.y)}</div>`}
 function cutScreen(p,slotT,onSwap){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,gk=p.pos==='K',L=gk?SLG:SLB,bc=v=>v>=85?'#ffd23f':v>=70?'#6fe08a':v>=55?'#6fb7ff':'#e08a6f';
- const e=slotT?eff(p,slotT):p.r,fit=slotT?(e<p.r?`Op deze plek speelt hij met ${e} (niet zijn eigen positie)`:`Op deze plek speelt hij met ${e}`):'',tn=tierName(p),big=p.t==='leg'||p.t==='epi';
+ const e=slotT?eff(p,slotT):p.r,fit=slotT?(e<p.r?`Op deze plek speelt hij met ${e} (niet zijn eigen positie)`:`Op deze plek speelt hij met ${e}`):'',tn=tierName(p),big=p.t==='leg'||p.t==='epi'||p.t==='icon';
  const d=document.createElement('div');d.className='cut '+p.t;d.setAttribute('role','dialog');d.setAttribute('aria-label',p.name+', stats');
  d.innerHTML=`<i class="crays"></i><i class="cburst"></i><i class="cglint"></i>
  <div class="ctitle"><b>${esc(big?tn+'!':p.key?tn:tn+' kaart')}</b><span>${PN[p.pos]} · ${p.fp} · nr. ${p.no} · ${flagSVG(natOf(p),'flg sm')} ${NATN[natOf(p)]}</span></div>
