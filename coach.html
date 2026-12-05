@@ -20,17 +20,17 @@ COLOUR and TYPE: diep grasgroen, krijtwit, flutlicht-geel; Anton voor titels, Ba
 LAYOUT: één kolom tot 560px zoals een game, vaste achtergrond, views wisselen in de pagina
 */
 :root{color-scheme:light dark;
---grass:light-dark(#145a32,#0b2e1a);--grass2:light-dark(#1b6e3e,#103d23);--deep:light-dark(#0d3f23,#061a0e);
---chalk:#f4f7f1;--light:#ffd23f;--lightink:#3a2c00;--panel:light-dark(rgba(6,30,16,.74),rgba(4,16,9,.8));
---line:rgba(244,247,241,.22);--muted:rgba(244,247,241,.74)}
+--grass:#0e1633;--grass2:#141f47;--deep:#070b1a;
+--chalk:#eef1ff;--light:#ffc53d;--lightink:#2b1d00;--acc2:#4cc9f0;--panel:rgba(20,28,62,.74);
+--line:rgba(150,170,255,.2);--muted:rgba(222,228,255,.7)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#0d3f23}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#070b1a}
 body{color:var(--chalk);font:16px/1.5 Barlow,system-ui,sans-serif}
 #scr{position:fixed;inset:0;z-index:1;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
 button,input{font:inherit;color:inherit}
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;
-background:radial-gradient(120% 60% at 50% 0%,rgba(255,240,170,.18),transparent 60%),linear-gradient(var(--deep),var(--grass) 55%,var(--grass2))}
+background:radial-gradient(110% 55% at 50% -5%,rgba(110,140,255,.28),transparent 62%),radial-gradient(70% 45% at 100% 100%,rgba(255,197,61,.10),transparent 65%),radial-gradient(60% 40% at 0% 70%,rgba(76,201,240,.08),transparent 65%),linear-gradient(var(--deep),var(--grass) 55%,var(--grass2))}
 .bg svg{position:absolute;inset:0;width:100%;height:100%}
 .wrap{position:relative;width:min(560px,100%);margin:0 auto;padding:24px 16px 110px;display:flex;flex-direction:column;gap:16px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -400,7 +400,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .zpb.y{background:var(--light);color:var(--lightink);border-color:transparent;margin-left:auto}
 .zpw{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inmatch .zpbar,.inmatch .zpnext{display:none}
-.zpnext{position:sticky;top:8px;z-index:30;display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 -2px;padding:12px 14px;border-radius:18px;border:2px solid var(--light);background:linear-gradient(135deg,#123d22,#0b2414);color:var(--chalk);text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);font:inherit}
+.zpnext{position:sticky;top:8px;z-index:30;display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 -2px;padding:12px 14px;border-radius:18px;border:2px solid var(--light);background:linear-gradient(135deg,#1a2652,#0b1230);color:var(--chalk);text-align:left;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);font:inherit}
 .zpnext .zn-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--light);color:var(--lightink);font-size:22px}
 .zpnext .zn-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .zpnext small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--light)}
@@ -416,8 +416,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 [data-prof]{cursor:pointer}
 .tn[data-prof]:active,tr[data-prof]:active{opacity:.7}
 #mHomeName[data-prof],#mAwayName[data-prof]{text-decoration:underline dotted;text-underline-offset:3px}
-.prof{position:fixed;inset:0;z-index:80;background:rgba(2,10,5,.78);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;animation:fadein .2s}
-.pbox{position:relative;width:min(560px,100%);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#123620,#0a1f12 40%);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:22px 16px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.prof{position:fixed;inset:0;z-index:80;background:rgba(4,7,20,.8);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;animation:fadein .2s}
+.pbox{position:relative;width:min(560px,100%);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#1a2550,#0b1230 40%);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:22px 16px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
 @media (min-width:640px){.prof{align-items:center}.pbox{border-radius:24px;border-bottom:1px solid var(--line)}}
 .pcl{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--chalk);font-size:18px;cursor:pointer}
 .phd{display:flex;align-items:center;gap:14px;padding-right:44px}
@@ -472,7 +472,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .plist .pwr:nth-child(1) .pwn{color:#f2c94c}.plist .pwr:nth-child(2) .pwn{color:#c9d1d9}.plist .pwr:nth-child(3) .pwn{color:#d08a4a}
 /* topscorers */
 .tsr .pwn{width:22px;text-align:center;color:var(--muted)}
-.tsph{width:38px;height:38px;flex:none;border-radius:50%;background:#1b3a25 center/cover no-repeat;border:2px solid var(--line)}
+.tsph{width:38px;height:38px;flex:none;border-radius:50%;background:#1a2450 center/cover no-repeat;border:2px solid var(--line)}
 .tsr .tsn{flex:1;min-width:0;display:flex;flex-direction:column;white-space:normal!important}
 .tsr .tsn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tsr .tsn small{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -480,6 +480,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .tsg{font-size:20px;color:var(--light);text-align:right;line-height:1}.tsg small{display:block;font-size:10px;color:var(--muted);font-weight:700}
 .tsr.me{border-color:var(--light)}
 .plist .tsr:nth-child(1) .pwn{color:#f2c94c}.plist .tsr:nth-child(2) .pwn{color:#c9d1d9}.plist .tsr:nth-child(3) .pwn{color:#d08a4a}
+/* overzicht online */
+.olsec{margin:16px 0 4px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--light)}
+.olsec:first-child{margin-top:4px}.olsec.live{color:#ff6b6b}
+.olday{margin:8px 0 0;font-size:12px;font-weight:700;color:var(--muted)}
+.olm.me{background:rgba(242,201,76,.08);border-radius:10px;padding-left:6px;padding-right:6px}
 /* wedstrijd */
 .mhead{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
 .mt{display:flex;align-items:center;gap:8px;min-width:0}.mt.r{flex-direction:row-reverse;text-align:right}
@@ -526,15 +531,37 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
 .btn.wait{opacity:.75}.btn:disabled{cursor:default;filter:none;box-shadow:none}
 .opts[data-forms]{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
 .opts[data-forms]::-webkit-scrollbar{display:none}.opts[data-forms] .opt{flex:none}
+/* ===== nachtstadion: overzichtelijker ===== */
+.zpbar{min-width:0}.zpw{flex:1 1 auto;min-width:0;text-align:right}
+.top{flex-wrap:wrap;row-gap:8px}.top .chip{white-space:nowrap}
+.menu{grid-template-columns:1fr 1fr;gap:10px}
+.menu>.big.main,.menu>[data-go=online],.menu>#makeTeam{grid-column:1/-1}
+.menu>.row2{display:contents}
+.menu>.big:not(.main):not([data-go=online]),.menu>.row2>.big{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:120px;padding:14px}
+.menu>.big:not(.main):not([data-go=online]) b,.menu>.row2>.big b{font-size:18px}
+.menu>.big:not(.main):not([data-go=online]) small,.menu>.row2>.big small{font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.menu>.big .badge{position:absolute;top:10px;right:10px}.menu>.big{position:relative}
+.menu>[data-go=online]{background:linear-gradient(135deg,rgba(76,201,240,.22),rgba(20,28,62,.75));border-color:rgba(76,201,240,.45)}
+.menu>[data-go=online] .ic{background:var(--acc2);color:#04202b}
+.big{background:linear-gradient(180deg,rgba(30,40,84,.8),rgba(16,22,50,.8))}
+.card{background:linear-gradient(180deg,rgba(28,38,80,.78),rgba(14,20,46,.82))}
+.olprog{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 10px}.olprog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--light));border-radius:99px}
+.olfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.olfacts span{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:12px;color:var(--muted)}.olfacts b{display:block;font-size:17px;color:var(--chalk)}
+.olm{background:rgba(255,255,255,.035);border:1px solid rgba(150,170,255,.1);border-radius:12px;padding:9px 8px;margin-top:6px;border-top:1px solid rgba(150,170,255,.1)}
+.olm.me{background:rgba(255,197,61,.1);border-color:rgba(255,197,61,.45)}
+.olsec{display:flex;align-items:center;gap:8px}.olsec::after{content:"";flex:1;height:1px;background:var(--line)}
+.olday{color:var(--acc2)}
+.badge:empty{display:none}
+.zpnext{border-color:var(--light);box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 0 1px rgba(255,197,61,.15)}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
- <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient></defs>
- <rect x="0" y="170" width="400" height="80" fill="#061a0e" opacity=".6"/>
- <rect x="38" y="40" width="4" height="140" fill="#0a2414"/><rect x="18" y="30" width="44" height="16" rx="3" fill="#fff6c8"/>
+ <defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".3"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></linearGradient></defs>
+ <rect x="0" y="170" width="400" height="80" fill="#050816" opacity=".55"/>
+ <rect x="38" y="40" width="4" height="140" fill="#0b1230"/><rect x="18" y="30" width="44" height="16" rx="3" fill="#fff6c8"/>
  <path d="M18 46 L62 46 L180 520 L-80 520Z" fill="url(#beam)"/>
- <rect x="358" y="40" width="4" height="140" fill="#0a2414"/><rect x="338" y="30" width="44" height="16" rx="3" fill="#fff6c8"/>
+ <rect x="358" y="40" width="4" height="140" fill="#0b1230"/><rect x="338" y="30" width="44" height="16" rx="3" fill="#fff6c8"/>
  <path d="M338 46 L382 46 L480 520 L220 520Z" fill="url(#beam)"/>
  <g stroke="#f4f7f1" stroke-opacity=".26" stroke-width="2" fill="none"><path d="M60 250 L340 250 L420 800 L-20 800Z"/><path d="M10 520 L390 520"/><ellipse cx="200" cy="520" rx="90" ry="34"/><path d="M140 250 L150 300 L250 300 L260 250"/></g>
  <g fill="#000" opacity=".08"><path d="M60 250 L120 250 L80 800 L-20 800Z"/><path d="M180 250 L240 250 L260 800 L160 800Z"/><path d="M300 250 L340 250 L420 800 L340 800Z"/></g>
@@ -568,7 +595,7 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
     <button class="big" data-go="opstelling"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Opstelling</b><small>Basis, bank en tactiek</small></span></button>
     <button class="big" data-go="club"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 2-1 9q-1 5-7 7-6-2-7-7L4 5z"/></svg></span><span><b>Mijn team</b><small>Naam en logo</small></span></button>
    </div>
-   <button class="big" data-go="online"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>Online spelen</b><small>Competitie met vrienden</small></span><span class="badge">Binnenkort</span></button>
+   <button class="big" data-go="online"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>Online competitie</b><small>Wedstrijden, stand en topscorers</small></span></button>
   </div>
   <details class="card how"><summary>Hoe werkt het?</summary>
    <ol>
@@ -717,6 +744,7 @@ window.CCIMG={"ad": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcF
 <script>
 (function(){
  if(!window.firebase)return;
+ const _dn=Date.now.bind(Date);window.CLOCKOFF=0;Date.now=()=>_dn()+(window.CLOCKOFF||0);
  const cfg={apiKey:"AIzaSyD_6yv1599Lm0dHh7Dy4fH3lT81BUg0HO0",authDomain:"zonderplan-86803.firebaseapp.com",projectId:"zonderplan-86803",storageBucket:"zonderplan-86803.firebasestorage.app",messagingSenderId:"1039487852004",appId:"1:1039487852004:web:c00a516332b869ff897bf1"};
  if(!firebase.apps.length)firebase.initializeApp(cfg);
  const fdb=firebase.firestore(),auth=firebase.auth(),P='cc_';
@@ -803,11 +831,17 @@ function pkey(n){return String(n||"").trim().toLowerCase()}
   const L=all.filter(c=>String(c.id).startsWith('coach2_')&&c.type==='league'&&Array.isArray(c.teams)&&c.teams.length>1).sort((a,b)=>(b.created||0)-(a.created||0));
   ZP.comp=L.find(c=>!isDone(c))||null;ZP.last=L[0]||null;ZP.ready=true;window.dispatchEvent(new Event('zpcomp'));
   if(!ZP.comp)authReady.then(()=>newSeason(all))},e=>console.warn(e));
+ async function syncClock(){if(!user)return;try{const ref=fdb.collection(P+'time').doc(user.uid),t0=_dn();await ref.set({t:firebase.firestore.FieldValue.serverTimestamp()});
+  const x=await ref.get({source:'server'}),t1=_dn(),st=x.exists&&x.data().t,srv=st&&st.toMillis?st.toMillis():0;
+  if(srv){window.CLOCKOFF=Math.round(srv-(t0+t1)/2);const w=document.getElementById('zpWho');if(w&&Math.abs(window.CLOCKOFF)>10*60e3)w.textContent='Je klok staat verkeerd, de echte tijd wordt gebruikt'}}catch(e){console.warn('klok',e)}}
+ ZP.dropScores=async(cid,keys)=>{if(!keys.length)return;const ref=fdb.collection('comps').doc(cid),D=firebase.firestore.FieldValue.delete(),args=[];
+  keys.forEach(k=>{args.push(new firebase.firestore.FieldPath('scores',k),D,new firebase.firestore.FieldPath('meta',k),D)});try{await ref.update(...args)}catch(e){console.warn('herstel',e)}};
  authReady.then(async u=>{
   const bar=document.getElementById('zpbar'),who=document.getElementById('zpWho'),btn=document.getElementById('zpLogin');
   if(!u){if(btn){btn.classList.remove('hide');btn.onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());location.reload()}catch(e){try{await auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}catch(x){alert('Inloggen lukte niet')}}}}
    if(who)who.textContent='Log in om online mee te doen';meDone();return}
   if(who)who.textContent=u.displayName||u.email||'';
+  await syncClock();setInterval(syncClock,120000);
   // 1. bewaarde voortgang terugzetten (nieuw apparaat)
   try{if(!store.get('cc-club')){const sv=await fdb.collection(P+'saves').doc(u.uid).get();const d=sv.exists&&sv.data().data;
    if(d&&d['cc-club']){Object.entries(d).forEach(([k,v])=>store.set(k,v));location.reload();return}}}catch(e){console.warn(e)}
@@ -1335,7 +1369,7 @@ function renderNext(){const el=$('nextStep');if(!hasTeam()){el.classList.add('hi
  el.innerHTML=`<span class="nlbl">Volgende stap</span><p></p><button class="btn y" data-go="${go}">${btn}</button>`;el.querySelector('p').textContent=txt;el.classList.remove('hide')}
 function renderTop(){const n=coach(),t=hasTeam();if(SQ)mkInit();showCoins();renderNext();const fp=PACKS.filter(p=>p.price===0&&p.show()).length;$('packBadge').textContent=fp?fp+' gratis':'';$('packBadge').classList.toggle('hot',!!fp);$('makeTeam').classList.toggle('hide',t);$('carBtn').classList.toggle('main',t);$('coachName').textContent=n;$('avatar').textContent=n.charAt(0).toUpperCase()||'C';
  $('clubLine').textContent=myName()+(C?' · '+LV[C.level][0]+' · Seizoen '+C.season:'');
- $('topLevel').textContent=t&&SQ?'Teamkracht '+krTxt():'Nog geen team';try{renderPower()}catch(e){}$('homeCrest').innerHTML=crest(logoSel())}
+ {const cb=t&&SQ?chemBonus():0;$('topLevel').innerHTML=t&&SQ?`💪 <b>${teamOvr()+cb}</b>${cb?` <small style="opacity:.7">${cb>0?'+':'−'}${Math.abs(cb)} chemie</small>`:''}`:'Nog geen team'}try{renderPower()}catch(e){}$('homeCrest').innerHTML=crest(logoSel())}
 
 function pitchSvg(f){const L=f.split('-').map(Number),n=L.length;let d=`<circle cx="150" cy="350" r="11" fill="#e6f1fb" stroke="#185fa5" stroke-width="2"/>`;
  L.forEach((c,li)=>{const y=290-li*(200/(n-1));for(let j=0;j<c;j++)d+=`<circle cx="${(20+(j+1)*260/(c+1)).toFixed(0)}" cy="${y.toFixed(0)}" r="11" fill="#ffd23f" stroke="#3a2c00" stroke-width="2"/>`});
@@ -1436,8 +1470,10 @@ const ev=(m,k,txt,x)=>{if(m.ev)m.ev(Object.assign({k,txt,min:Math.max(1,Math.min
 const fx=(m,o)=>{m.fx.push(Object.assign({life:1,age:0},o))};
 
 /* ---------- opbouw ---------- */
+const EDGEK=.6;
 const FMS={'4-2-3-1':-9,'4-3-3':-4,'5-4-1':-4,'4-4-2':2,'3-5-2':3,'3-3-4':5,'5-3-2':4.5};
-function agents(m,t){const sd=m.sides[t],adj=FMS[sd.form]||0,L=sd.form.split('-').map(Number),n=L.length,sl=[{pos:'K',ax:CX,au:4.5}];
+function teamMean(sd){let s=0,n=0;(sd.xi||[]).forEach(p=>(p.st||[]).forEach(v=>{s+=v;n++}));return n?s/n:50}
+function agents(m,t){const sd=m.sides[t],EK=(typeof window!=='undefined'&&window.__EDGE!=null)?window.__EDGE:EDGEK,edge=Math.max(-14,Math.min(14,(teamMean(sd)-teamMean(m.sides[1-t]))*EK)),adj=(FMS[sd.form]||0)+edge,L=sd.form.split('-').map(Number),n=L.length,sl=[{pos:'K',ax:CX,au:4.5}];
  L.forEach((c,li)=>{const au=25+li*(50/(n-1)),mg=c>=5?7:c===4?9.5:c===3?15:c===2?23:CX;for(let j=0;j<c;j++)sl.push({pos:li===0?'V':li===n-1?'S':'M',ax:c===1?CX:mg+j*(W-2*mg)/(c-1),au})});
  return sd.xi.map((p,k)=>{const s=sl[k],ax=t===0?s.ax:W-s.ax,gk=s.pos==='K',st=p.st.map(v=>cl(v+adj,20,99));
   return {t,k,p,name:p.name,no:p.no,fp:p.fp,pos:s.pos,ax,au:s.au,x:ax,y:Yu(t,s.au),vx:0,vy:0,fx:0,fy:t===0?-1:1,tx:ax,ty:Yu(t,s.au),
@@ -1942,7 +1978,8 @@ function cleanSide(raw,name){let o;try{o=typeof raw==='string'?JSON.parse(raw):r
   xi.push({id:Number.isInteger(p.id)?p.id:null,name:String(p.name||'Speler').slice(0,28),short:String(p.short||p.name||'').slice(0,18),no:Math.max(0,Math.min(99,Math.round(+p.no)||0)),fp:p.fp,st:p.st.map(v=>Math.max(20,Math.min(99,Math.round(+v)||20))),r:Math.max(30,Math.min(99,Math.round(+p.r)||50))})}
  return {name:String(name||o.name||'Club').slice(0,24),form:o.form,sty:[-1,0,1].includes(o.sty)?o.sty:0,xi}}
 const olLogo=v=>Number.isInteger(v)&&v>=0&&v<CL.length;
-function olOk(md){return md&&md.id&&!(md.cid&&!(md.sv>=3)&&!md.lk&&!OL.results.has(md.id)&&!(+md.T<Date.now()))&&!(md.cid&&window.ZP&&!String(md.cid).startsWith('coach2_'))&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
+const FIXT=Date.UTC(2026,11,5,21,0);const bogus=md=>!!(md&&md.cid&&!(+md.sv>=4)&&+md.T>FIXT);
+function olOk(md){return md&&md.id&&!bogus(md)&&!(md.cid&&!(md.sv>=3)&&!md.lk&&!OL.results.has(md.id)&&!(+md.T<Date.now()))&&!(md.cid&&window.ZP&&!String(md.cid).startsWith('coach2_'))&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
 function olSides(md){if(!olOk(md))return null;const a=cleanSide(md.sh,md.hn),b=cleanSide(md.sa,md.an);if(!a||!b)return null;
  const k0=kitFor(md.hl),k1=kitFor(md.al,k0);k0.gk=gkKit(k0.c1,k1.c1);k1.gk=gkKit(k0.c1,k1.c1,k0.gk);return [Object.assign(a,k0),Object.assign(b,k1)]}
 const olMe=md=>MK.uid&&md.h===MK.uid?0:MK.uid&&md.a===MK.uid?1:-1;
@@ -1989,27 +2026,31 @@ function olRedoTick(){if(!MK.db||OL.redoing||!OL.lr||!OL.mr||!OL.rr)return;OL.re
  const md=[...OL.matches.values()].find(m=>m.cid&&olOk(m)&&!OL.redone.has(m.id)&&OL.results.has(m.id)&&!OL.results.get(m.id).v);
  if(!md)return;OL.redoing=true;OL.redone.add(md.id);olRedo(md).catch(e=>console.warn('redo',e)).finally(()=>{OL.redoing=false;setTimeout(olRedoTick,300)})}
 function olLockTick(){if(!MK.db||OL.locking||!OL.lr)return;const now=Date.now();
- const md=[...OL.matches.values()].find(m=>m.cid&&!m.lk&&!OL.tried.has(m.id)&&!OL.results.has(m.id)&&now>=+m.T-OLLOCK);
+ const md=[...OL.matches.values()].find(m=>m.cid&&olOk(m)&&!m.lk&&!OL.tried.has(m.id)&&!OL.results.has(m.id)&&now>=+m.T-OLLOCK);
  if(!md)return;OL.locking=true;OL.tried.add(md.id);olLock(md).finally(()=>{OL.locking=false;setTimeout(olLockTick,200)})}
 function compProg(c){const R=ZP.rounds(c),sc=c.scores||{};const tot=R.reduce((n,r)=>n+r.games.filter(g=>g.a&&g.b).length,0),done=Object.keys(sc).length;
  const next=R.findIndex(rd=>rd.games.some(g=>g.a&&g.b&&!sc[g.key]));return {tot,done,rounds:R.length,next:next<0?R.length:next+1}}
 async function olEnsureComp(k,comp){if(!MK.db||OL.busy)return;const now=Date.now();if(now<OL.tryAt)return;OL.tryAt=now+20000;OL.busy=true;
- try{const ref=MK.db.doc('slots/'+comp.id+'_v3_'+k);let sn=await ref.get();if(sn.exists)return;
+ try{const ref=MK.db.doc('slots/'+comp.id+'_v4_'+k);let sn=await ref.get();if(sn.exists)return;
   const a=await ref.acquire({holder:MK.uid,ttlMs:15000});if(!a.acquired)return;sn=await ref.get();if(sn.exists)return;
   const R=ZP.rounds(comp),sc=comp.scores||{},used=new Set([...OL.matches.values()].filter(m=>m.cid===comp.id&&olOk(m)).map(m=>m.ck));
   const r=R.findIndex(rd=>rd.games.some(g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key)));
   if(r<0){await ref.set({k,by:MK.uid,ts:now,n:0,cid:comp.id,done:true});return}
   const gs=R[r].games.filter(g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key)).sort(()=>Math.random()-.5),TT=spreadT(k,gs.length);let n=0;for(const g of gs){const h=compSide(g.a),w=compSide(g.b);
-   await MK.db.doc('matches/z'+comp.id+'_v3_'+k+'_'+n).set({k,T:TT[n],h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key))>>>0,cid:comp.id,ck:g.key,zh:g.a,za:g.b,rd:r+1,sv:3});n++}
+   await MK.db.doc('matches/z'+comp.id+'_v4_'+k+'_'+n).set({k,T:TT[n],h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key))>>>0,cid:comp.id,ck:g.key,zh:g.a,za:g.b,rd:r+1,sv:4});n++}
   await ref.set({k,by:MK.uid,ts:now,n,cid:comp.id,round:r+1})}
  catch(e){console.warn(e)}finally{OL.busy=false}}
 // uitslagen die nog niet in de Zonderplan-competitie staan alsnog doorgeven
+function compRepair(c){if(!OL.mr||!OL.rr||!ZP.dropScores)return;const sc=c.scores||{},good=new Set();
+ OL.matches.forEach(m=>{if(m.cid===c.id&&m.ck&&olOk(m)&&OL.results.has(m.id))good.add(m.ck)});
+ const bad=[...new Set([...OL.matches.values()].filter(m=>m.cid===c.id&&m.ck&&bogus(m)&&sc[m.ck]&&!good.has(m.ck)).map(m=>m.ck))];
+ const key=c.id+':'+bad.join(',');if(bad.length&&OL.repaired!==key){OL.repaired=key;ZP.dropScores(c.id,bad)}}
 function compSync(){const c=window.ZP&&ZP.comp;if(!c)return;const sc=c.scores||{};
- OL.results.forEach(r=>{const md=OL.matches.get(r.m);if(md&&md.cid===c.id&&md.ck&&!sc[md.ck])ZP.setScore(c.id,md.ck,+r.gh||0,+r.ga||0)})}
+ compRepair(c);OL.results.forEach(r=>{const md=OL.matches.get(r.m);if(md&&olOk(md)&&md.cid===c.id&&md.ck&&!sc[md.ck])ZP.setScore(c.id,md.ck,+r.gh||0,+r.ga||0)})}
 window.addEventListener('zpcomp',()=>{olTick();if(CUR==='online')renderOnline()});
 const onDone=()=>{try{return JSON.parse(store.get('cc-onDone')||'[]')}catch(e){return[]}};
 function olTick(){if(!MK.db||!SQ||!hasTeam())return;const k=slotOf(Date.now()),comp=window.ZP&&ZP.comp;
- olLockTick();olRedoTick();if(comp){if(OL.lr&&OL.mr&&OL.rr&&![...OL.matches.values()].some(m=>m.k===k+1&&m.cid===comp.id&&m.sv>=3))olEnsureComp(k+1,comp);compSync()}
+ olLockTick();olRedoTick();if(comp){if(OL.lr&&OL.mr&&OL.rr&&![...OL.matches.values()].some(m=>m.k===k+1&&m.cid===comp.id&&m.sv>=3&&olOk(m)))olEnsureComp(k+1,comp);compSync()}
  else if(window.ZP){}
  else if(![...OL.matches.values()].some(m=>m.k===k)&&OL.lineups.size>=2)olEnsure(k);olSettle()}
 function olAcc(sd,acc,played){sd.xi.forEach(p=>{if(p.id==null)return;const e=acc[p.id]||(acc[p.id]={s:0,g:0,o:0,v:0,y:0});e.s+=p.shotsM||0;e.g+=p.goalsM||0;e.o+=p.sotM||0;e.v+=p.savM||0;e.y+=p.yelM||0;p.shotsM=p.goalsM=p.sotM=p.savM=p.yelM=0;played.add(p.id)})}
@@ -2061,19 +2102,21 @@ function renderScorers(){const el=$('olScorers');if(!el)return;const out=[],seen
 function renderOnline(){renderPower();renderScorers();if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
  const off=!MK.db,zc=window.ZP&&ZP.comp,zp=zc&&compProg(zc);
  if(zc){$('olInfo').innerHTML=`<b style="font-size:18px">${esc(zc.name||'Online competitie')}</b>
-  <p>Vaste competitie met alle spelers van Zonderplan: iedereen speelt tegen iedereen. Elke dag 2 rondes, verspreid tussen 10:00 en 22:00: elke wedstrijd heeft zijn eigen aftrap, soms spelen er 2 tegelijk. Nooit 's nachts. Zit je coach erbij, dan kun je live meedoen en in de rust wisselen.</p>
-  <p class="note" style="margin:8px 0 0">${zp.done}/${zp.tot} wedstrijden gespeeld · ${zp.next<=zp.rounds?'volgende: ronde '+zp.next+' van '+zp.rounds:'alle rondes gespeeld'}. Stand en uitslagen staan ook op Zonderplan bij Coachcarrière.</p>
-  <p class="note" style="margin:8px 0 0">${off?'Online is nu niet bereikbaar.':`Volgende ronde ${dayN(nT)} om ${fmtClock(nT)}, over ${fmtT(nT-now)}.`} Wie nog geen eigen opstelling heeft, speelt met een standaardteam.</p>${store.get('cc-olmsg')?`<p style="margin:10px 0 0;color:var(--chalk);font-weight:600">${esc(store.get('cc-olmsg'))}</p>`:''}`}
+  <div class="olprog"><i style="width:${zp.tot?Math.round(zp.done/zp.tot*100):0}%"></i></div>
+  <div class="olfacts"><span><b>${zp.done}/${zp.tot}</b> gespeeld</span><span><b>${Math.min(zp.next,zp.rounds)}/${zp.rounds}</b> ronde</span><span><b>10–22u</b> elke dag</span></div>
+  <p class="note" style="margin:10px 0 0">Iedereen speelt 1x tegen iedereen, 2 rondes per dag. Ben je erbij, dan kun je live meedoen en in de rust wisselen.${off?' Online is nu niet bereikbaar.':''}</p>${store.get('cc-olmsg')?`<p style="margin:10px 0 0;color:var(--chalk);font-weight:600">${esc(store.get('cc-olmsg'))}</p>`:''}`}
  else $('olInfo').innerHTML=`<b style="font-size:18px">Competitie met alle coaches</b>
   <p>Elke dag tussen 10:00 en 22:00 speelt je team automatisch, elke wedstrijd op zijn eigen tijd. Zit je coach erbij, dan kun je live meedoen en in de rust wisselen en een peptalk geven. Je hebt dan 60 seconden, daarna gaat de wedstrijd gewoon door. Andere clubs kunnen live meekijken.</p>
   <p class="note" style="margin:8px 0 0">${off?'Online is nu niet bereikbaar. Probeer het later opnieuw.':`Volgende ronde ${dayN(nT)} om ${fmtClock(nT)}, over ${fmtT(nT-now)}.`}</p>${store.get('cc-olmsg')?`<p style="margin:10px 0 0;color:var(--chalk);font-weight:600">${esc(store.get('cc-olmsg'))}</p>`:''}
   <p class="note" style="margin:8px 0 0">Tip: zet je opstelling klaar voor de ronde begint. Je opstelling wordt automatisch gedeeld.</p>`;
  if(off&&window.firebase&&!window.ZP?.me)$('olInfo').innerHTML+=`<p class="note" style="margin:8px 0 0">Log bovenaan in met Google om online mee te doen.</p>`;
+ if(zc)renderCompMatches(zc,now);else{
  const ms=[...OL.matches.values()].filter(m=>olOk(m)&&m.k>=k-(zc?2:1)).sort((a,b)=>b.T-a.T||String(a.id).localeCompare(String(b.id),'nl',{numeric:true}));
  $('olMatches').innerHTML=ms.length?ms.map(m=>{const r=OL.results.get(m.id),me=olMe(m)>=0,st=now<+m.T?'later':now>+m.T+OLEND?'klaar':'live',live=st==='live';
   const mid=r?`${+r.gh||0} – ${+r.ga||0}<small>Afgelopen</small>`:live?`<span class="live-dot"></span>Live<small>${fmtClock(m.T)}</small>`:now<+m.T?`${fmtClock(m.T)}<small>${dayN(+m.T)}</small>`:`…<small>wordt berekend</small>`;
   const btn=r||live?`<button class="btn${live&&me?' y':''}" data-live="${esc(m.id)}">${live?(me?'Meedoen':'Kijk live'):'Terugkijken'}</button>`:'';
   return `<div class="olm${me?' me':''}"><div class="tn" data-prof="${esc(m.zh||('u:'+m.h))}"><span class="tiny">${crest(m.hl)}</span><span>${esc(m.hn)}</span></div><div class="sc">${mid}</div><div class="tn r" data-prof="${esc(m.za||('u:'+m.a))}"><span>${esc(m.an)}</span><span class="tiny">${crest(m.al)}</span></div>${btn}</div>`}).join(''):`<p class="note" style="margin:8px 0 0">${off?'Nog geen verbinding.':'Zodra er minstens twee clubs zijn, worden de wedstrijden hier getoond.'}</p>`;
+}
  const T=standings();$('olTable').innerHTML=T.length?`<table class="olt"><tr><th>#</th><th>Club</th><th>G</th><th>W</th><th>GL</th><th>V</th><th>DS</th><th>Pt</th></tr>${T.map((x,i)=>`<tr class="${x.u===MK.uid?'me':''}" data-prof="${esc(x.z||('u:'+x.u))}"><td>${i+1}</td><td><span class="tiny">${crest(x.l)}</span>${esc(x.n)}</td><td>${x.P}</td><td>${x.W}</td><td>${x.D}</td><td>${x.L}</td><td>${x.GF-x.GA}</td><td><b>${x.Pts}</b></td></tr>`).join('')}</table>`:`<p class="note" style="margin:8px 0 0">De ranglijst verschijnt na de eerste gespeelde wedstrijden.</p>`}
 $('olMatches').addEventListener('click',e=>{const b=e.target.closest('[data-live]');if(b)openLive(b.dataset.live)});
 
@@ -2135,6 +2178,37 @@ document.querySelectorAll('[data-fr]').forEach(b=>b.addEventListener('click',e=>
 setInterval(()=>{if(MK.db)frInbox();frBanner()},3000);
 // link met #join=CODE
 (function(){const m=/^#join=([A-Za-z]{4})$/.exec(location.hash||'');if(!m)return;let n=0;const go2=()=>{n++;if(MK.db&&SQ){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}frOpen();frJoin(m[1])}else if(n<60)setTimeout(go2,300);else frOpen()};setTimeout(go2,400)})();
+
+
+/* ===== overzicht online competitie: live, volgende wedstrijden, nog in te plannen, uitslagen per ronde ===== */
+function renderCompMatches(zc,now){const R=ZP.rounds(zc),sc=zc.scores||{},meN=zkey(window.ZP&&ZP.me&&ZP.me.name);
+ const valid=[...OL.matches.values()].filter(m=>m.cid===zc.id&&m.ck&&olOk(m)),byK=new Map();
+ valid.forEach(m=>{const o=byK.get(m.ck);if(!o||(OL.results.has(m.id)&&!OL.results.has(o.id))||(+m.sv||0)>(+o.sv||0))byK.set(m.ck,m)});
+ const rdOf={};R.forEach((r,i)=>r.games.forEach(g=>rdOf[g.key]=i+1));
+ const isMe=(m,g)=>(m&&olMe(m)>=0)||(meN&&g&&(zkey(g.a)===meN||zkey(g.b)===meN));
+ const dayL=t=>{const d=new Date(t).toDateString();return d===new Date(now).toDateString()?'Vandaag':d===new Date(now+864e5).toDateString()?'Morgen':fmtDay(t)};
+ const side=(n,l,ref,r)=>`<div class="tn${r?' r':''}" data-prof="${esc(ref)}">${r?`<span>${esc(n)}</span><span class="tiny">${crest(l)}</span>`:`<span class="tiny">${crest(l)}</span><span>${esc(n)}</span>`}</div>`;
+ const row=(m,g,mid,btn)=>{const hn=m?m.hn:g.a,an=m?m.an:g.b,hl=m?m.hl:hashStr(g.a)%CL.length,al=m?m.al:hashStr(g.b)%CL.length;
+  return `<div class="olm${isMe(m,g)?' me':''}">${side(hn,hl,m?(m.zh||('u:'+m.h)):g.a)}<div class="sc">${mid}</div>${side(an,al,m?(m.za||('u:'+m.a)):g.b,1)}${btn||''}</div>`};
+ const live=[],next=[],calc=[];
+ valid.forEach(m=>{if(OL.results.has(m.id)||sc[m.ck])return;const t=+m.T;if(now<t)next.push(m);else if(now<=t+OLEND)live.push(m);else calc.push(m)});
+ next.sort((a,b)=>a.T-b.T);live.sort((a,b)=>a.T-b.T);
+ let h='';
+ if(live.length)h+=`<div class="olsec live">🔴 Nu live</div>`+live.map(m=>row(m,null,`<span class="live-dot"></span>Live<small>${fmtClock(m.T)}</small>`,`<button class="btn${olMe(m)>=0?' y':''}" data-live="${esc(m.id)}">${olMe(m)>=0?'Meedoen':'Kijk live'}</button>`)).join('');
+ if(calc.length)h+=`<div class="olsec">Net afgelopen</div>`+calc.map(m=>row(m,null,`…<small>wordt berekend</small>`,'')).join('');
+ if(next.length){h+=`<div class="olsec">Volgende wedstrijden</div>`;let lastD='';
+  next.forEach(m=>{const d=dayL(+m.T);if(d!==lastD){h+=`<div class="olday">${d} · ronde ${m.rd||rdOf[m.ck]||'?'}</div>`;lastD=d}h+=row(m,null,`${fmtClock(m.T)}<small>${olMe(m)>=0?'jouw wedstrijd':'aftrap'}</small>`,'')})}
+ // nog niet ingeplande wedstrijden per ronde
+ const todo=[];R.forEach((r,i)=>{const gs=r.games.filter(g=>g.a&&g.b&&!sc[g.key]&&!byK.has(g.key));if(gs.length)todo.push({rd:i+1,gs})});
+ if(todo.length){h+=`<div class="olsec">Nog te spelen</div><p class="note" style="margin:0 0 4px">Deze wedstrijden krijgen een tijd zodra hun ronde wordt ingepland (elke dag tussen 10:00 en 22:00).</p>`;
+  todo.slice(0,2).forEach(t=>{h+=`<div class="olday">Ronde ${t.rd}</div>`+t.gs.map(g=>row(null,g,`–<small>nog geen tijd</small>`,'')).join('')});
+  if(todo.length>2)h+=`<p class="note" style="margin:8px 0 0">En nog ${todo.length-2} ${todo.length-2===1?'ronde':'rondes'} daarna.</p>`}
+ // uitslagen per ronde (nieuwste ronde eerst)
+ const done=[];R.forEach((r,i)=>{const gs=r.games.filter(g=>g.a&&g.b&&sc[g.key]);if(gs.length)done.push({rd:i+1,gs})});
+ if(done.length){h+=`<div class="olsec">Uitslagen</div>`;done.reverse().forEach(t=>{h+=`<div class="olday">Ronde ${t.rd}</div>`+t.gs.map(g=>{const m=byK.get(g.key),s=sc[g.key],r=m&&OL.results.get(m.id);
+   return row(m,g,`${+s[0]||0} – ${+s[1]||0}<small>${m?fmtDay(+m.T):'afgelopen'}</small>`,m&&r?`<button class="btn" data-live="${esc(m.id)}">Terugkijken</button>`:'')}).join('')})}
+ if(!h)h=`<p class="note" style="margin:8px 0 0">De eerste ronde wordt zo ingepland.</p>`;
+ $('olMatches').innerHTML=h}
 
 function noProf(){['mHomeName','mAwayName'].forEach(i=>{const e=$(i);if(e)delete e.dataset.prof})}
 
