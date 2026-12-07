@@ -2239,9 +2239,12 @@ function renderCompMatches(zc,now,el){const R=ZP.rounds(zc),sc=zc.scores||{},meN
 /* ===== Carrière met divisies: alle spelers + clubs, elke 3 uur een ronde (10-22u), promotie en degradatie ===== */
 const CDIV={ED:{n:'Eredivisie',lo:69,hi:76,size:10,x:2},D1:{n:'Eerste divisie',lo:60,hi:67,size:10,x:2},D2:{n:'Tweede divisie',lo:50,hi:58,ai:10,x:1}};
 const CORDER=['ED','D1','D2'];
-const CSL=[10,13,16,19,22];
-const cSlotT=k=>{const day=Math.floor(k/5),i=((k%5)+5)%5,L=day*864e5+CSL[i]*3600e3;return L-amsOff(L-amsOff(L))};
-const cSlotOf=t=>{const L=t+amsOff(t),day=Math.floor(L/864e5),h=(L-day*864e5)/3600e3;if(h<CSL[0])return 5*day-1;let i=0;while(i<4&&h>=CSL[i+1])i++;return 5*day+i};
+const CSL=[10,13,16,19],CN=CSL.length;
+const cSlotT=k=>{const day=Math.floor(k/CN),i=((k%CN)+CN)%CN,L=day*864e5+CSL[i]*3600e3;return L-amsOff(L-amsOff(L))};
+const cSlotOf=t=>{const L=t+amsOff(t),day=Math.floor(L/864e5),h=(L-day*864e5)/3600e3;if(h<CSL[0])return CN*day-1;if(h>=22)return CN*day+CN-1;let i=0;while(i<CN-1&&h>=CSL[i+1])i++;return CN*day+i};
+// aftraptijden verspreid binnen het blok van 3 uur (kwartier-stappen), soms 2 tegelijk
+function cSpread(k,n){const st=cSlotT(k),G=12,pos=[];for(let i=0;i<n;i++)pos.push(Math.min(G-1,Math.floor((i+Math.random())*G/Math.max(n,1))));
+ if(n>=2&&Math.random()<.45){const j=1+Math.floor(Math.random()*(n-1));pos[j]=pos[j-1]}pos.sort((a,b)=>a-b);return pos.map(p=>st+p*15*60e3)}
 const CLA=['VV','SC','FC','SV','RKVV','VVV','SDO','DOS','Quick','Sparta','Rapid','Victoria','Olympia','Velocitas','Fortuna','Hercules'];
 const CLB=['Polderstorm','Slootboys','Kaaskoppen','Molenwiek','Dijkvogels','Tulpenrode','Klompstad','Haringhaven','Windmolen','Grachtenrijk','Zandvoort-Oost','De Turfput','Elfsteden','Waddenwind','Hunebed','De Veenkolonie','Fierljeppers','Bitterballen','Stroopwafel','Drop City','Heidebloem','Kanaalzicht','Duinkieken','Koeienweide','Botervloot','Ganzenhoek','IJsselzee','Krentenbol','Pannenkoek','Hagelslag','Vlaggenmast','Lantaarnpaal'];
 OL.leagues=[];OL.lgr=false;let CVIEW='';
@@ -2276,8 +2279,8 @@ async function cEnsure(L,k){if(!MK.db)return;OL.ctry=OL.ctry||{};const key=L.id+
   const R=ZP.rounds(L),sc=L.scores||{},used=new Set([...OL.matches.values()].filter(m=>m.cid===L.id&&olOk(m)).map(m=>m.ck));
   const r=R.findIndex(rd=>rd.games.some(g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key)));
   if(r<0){await ref.set({k,by:MK.uid,ts:now,n:0,cid:L.id,done:true});return}
-  const T=cSlotT(k);let n=0;
-  for(const g of R[r].games){if(!g.a||!g.b||sc[g.key]||used.has(g.key))continue;const h=compSideL(g.a,L),w=compSideL(g.b,L);
+  const gs=R[r].games.filter(g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key)).sort(()=>Math.random()-.5),TT=cSpread(k,gs.length);let n=0;
+  for(const g of gs){const h=compSideL(g.a,L),w=compSideL(g.b,L),T=TT[n];
    await MK.db.doc('matches/c'+L.id+'_'+k+'_'+n).set({k,T,h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key+L.id))>>>0,cid:L.id,ck:g.key,zh:g.a,za:g.b,rd:r+1,sv:5,car:1});n++}
   await ref.set({k,by:MK.uid,ts:now,n,cid:L.id,round:r+1})}catch(e){console.warn('carrière',e)}}
 function careerTick(){if(!MK.db||!OL.lgr||!OL.lr||!OL.mr||!OL.rr||!window.ZP||!ZP.ready)return;const S=cSeason(),now=Date.now();
@@ -2287,7 +2290,7 @@ function careerTick(){if(!MK.db||!OL.lgr||!OL.lr||!OL.mr||!OL.rr||!window.ZP||!Z
  const k=cSlotOf(now);
  cur.forEach(L=>{if(cDone(L))return;const sc=L.scores||{};
   OL.results.forEach(r=>{const md=OL.matches.get(r.m);if(md&&olOk(md)&&md.cid===L.id&&md.ck&&!sc[md.ck])ZP.setScore(L.id,md.ck,+r.gh||0,+r.ga||0)});
-  if(![...OL.matches.values()].some(m=>m.cid===L.id&&m.k===k+1&&olOk(m)))cEnsure(L,k+1)})}
+  if(![...OL.matches.values()].some(m=>m.cid===L.id&&olOk(m)&&!OL.results.has(m.id)&&cSlotOf(+m.T)>=k+1))cEnsure(L,k+1)})}
 function careerInit(db){if(OL.cinit)return;OL.cinit=true;db.collection('leagues').limit(60).onSnapshot(sn=>{OL.lgr=true;OL.leagues=sn.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data())).filter(l=>l.game==='coachcar');careerTick();if(CUR==='carriere')renderCareer()},()=>{});
  setInterval(()=>{careerTick();if(CUR==='carriere')renderCareer()},15000)}
 function cNext(L){const now=Date.now(),me=window.ZP&&ZP.me&&ZP.me.name;
@@ -2306,7 +2309,7 @@ function renderCareer(){const B=$('carBody');if(!B)return;renderTop();const now=
  let h=`<div class="card cHero"><div class="cS">Seizoen ${S}</div><b class="cD">${mine?CDIV[mine.div].n:'Nog niet ingedeeld'}</b>
   ${mine?`<p class="note" style="margin:4px 0 0">Je staat <b style="color:var(--chalk)">${myPos}e</b> van ${compStand(mine).length}.</p>`:`<p class="note" style="margin:4px 0 0">Je doet mee vanaf het volgende seizoen.</p>`}
   ${nx?`<div class="cNx"><span>Jouw volgende wedstrijd</span><b>${esc(nx.hn)} – ${esc(nx.an)}</b><small>${now>=+nx.T?'Nu live!':(fmtDay(+nx.T)+' om '+fmtClock(+nx.T)+' · over '+fmtT(+nx.T-now))}</small>${now>=+nx.T?`<button class="btn y" data-live="${esc(nx.id)}">Meedoen</button>`:''}</div>`:''}
-  <div class="olprog"><i style="width:${tot?Math.round(done/tot*100):0}%"></i></div><p class="note" style="margin:0">${done}/${tot} wedstrijden gespeeld in de ${esc(CDIV[L.div].n)} · elke 3 uur een ronde (10, 13, 16, 19 en 22 uur)</p></div>
+  <div class="olprog"><i style="width:${tot?Math.round(done/tot*100):0}%"></i></div><p class="note" style="margin:0">${done}/${tot} wedstrijden gespeeld in de ${esc(CDIV[L.div].n)} · elke 3 uur een ronde, verspreid tussen 10:00 en 22:00</p></div>
  <div class="cTabs">${cur.map(l=>`<button class="opt${l.div===CVIEW?' on':''}" data-cdiv="${l.div}">${CDIV[l.div].n}</button>`).join('')}</div>
  <div class="card"><b>Stand ${esc(CDIV[L.div].n)}</b>
   <div class="cLeg">${L.div==='D2'?'<span class="up1">1e → Eredivisie</span><span class="up2">2e–5e → Eerste divisie</span>':L.div==='D1'?'<span class="up1">1e–2e → Eredivisie</span><span class="down">laatste 2 → Tweede divisie</span>':'<span class="down">laatste 2 → Eerste divisie</span>'}</div>
@@ -2314,7 +2317,7 @@ function renderCareer(){const B=$('carBody');if(!B)return;renderTop();const now=
   ${T.map((r,i)=>`<tr class="${zone(i)}${zkey(r.z)===meN?' me':''}" data-prof="${esc(r.z)}"><td>${i+1}</td><td style="text-align:left"><span class="tn2"><span class="tiny">${crest(r.l)}</span>${esc(r.n)}${ai.has(zkey(r.z))?'':' <i class="cPl">speler</i>'}</span></td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GF-r.GA}</td><td><b>${r.Pts}</b></td></tr>`).join('')}
   </tbody></table></div>
  <div class="card"><b>Wedstrijden ${esc(CDIV[L.div].n)}</b><div id="carMatches"></div></div>
- <div class="card"><b>Zo werkt het</b><p class="note" style="margin:6px 0 0">Alle spelers van Zonderplan beginnen in de Tweede divisie met 10 andere clubs. De kampioen gaat direct naar de Eredivisie, nummer 2 t/m 5 naar de Eerste divisie. In de Eerste divisie promoveren de top 2 en degraderen de laatste 2, in de Eredivisie degraderen de laatste 2. Hoe hoger, hoe sterker de clubs. Je speelt met je eigen opstelling; ben je online bij de aftrap, dan kun je live meedoen.</p></div>`;
+ <div class="card"><b>Zo werkt het</b><p class="note" style="margin:6px 0 0">Alle spelers van Zonderplan beginnen in de Tweede divisie met 10 andere clubs. Er is elke 3 uur een ronde (10–13, 13–16, 16–19 en 19–22 uur); elke wedstrijd heeft zijn eigen aftrap binnen dat blok. De kampioen gaat direct naar de Eredivisie, nummer 2 t/m 5 naar de Eerste divisie. In de Eerste divisie promoveren de top 2 en degraderen de laatste 2, in de Eredivisie degraderen de laatste 2. Hoe hoger, hoe sterker de clubs. Je speelt met je eigen opstelling; ben je online bij de aftrap, dan kun je live meedoen.</p></div>`;
  B.innerHTML=h;renderCompMatches(L,now,$('carMatches'))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cdiv]');if(b){CVIEW=b.dataset.cdiv;renderCareer();return}const lv=e.target.closest('#carBody [data-live]');if(lv){openLive(lv.dataset.live)}});
 
