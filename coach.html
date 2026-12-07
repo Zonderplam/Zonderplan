@@ -2253,13 +2253,16 @@ function aiClubs(season,div,n,taken){const r=cRng('clubs|'+season+'|'+div),out=[
  while(out.length<n&&t++<500){const nm=CLA[Math.floor(r()*CLA.length)]+' '+CLB[Math.floor(r()*CLB.length)];if(used.has(zkey(nm)))continue;used.add(zkey(nm));out.push(nm)}return out}
 const cLeague=id=>OL.leagues.find(l=>l.id===id);
 function aiLvlOf(name){const L=OL.leagues.filter(l=>(l.ai||[]).some(a=>zkey(a)===zkey(name))).sort((a,b)=>(b.season||0)-(a.season||0))[0];if(!L)return 0;const d=CDIV[L.div]||CDIV.D2;return d.lo+hashStr(zkey(name)+'|'+L.season)%(d.hi-d.lo+1)}
-function compSideL(name,L){if((L.ai||[]).some(a=>zkey(a)===zkey(name))){const lv=aiLvlOf(name)||56;return {uid:'ai:'+zkey(name),club:String(name).slice(0,24),coach:'Trainer',logo:hashStr(name)%CL.length,side:JSON.stringify(aiSide(name,lv))}}return compSide(name)}
+function compSideL(name,L){const W=cWanted();if((L.ai||[]).some(a=>zkey(a)===zkey(name))||(W&&!W.some(n=>zkey(n)===zkey(name)))){const lv=aiLvlOf(name)||56;return {uid:'ai:'+zkey(name),club:String(name).slice(0,24),coach:'Trainer',logo:hashStr(name)%CL.length,side:JSON.stringify(aiSide(name,lv))}}return compSide(name)}
 function cDone(L){const sc=L.scores||{};return ZP.rounds(L).every(r=>r.games.every(g=>!g.a||!g.b||sc[g.key]))}
 function cSeason(){return OL.leagues.reduce((m,l)=>Math.max(m,+l.season||0),0)}
 // wie ben ik in de carrière: Zonderplan-naam, of anders je coachnaam
 const cMeName=()=>(window.ZP&&ZP.me&&ZP.me.name)||(hasTeam()?coach():'');
 // iedereen die meedoet: spelers van Zonderplan + coaches met een team in Coachcarrière
-function cLineupNames(){const out=[],now=Date.now();OL.lineups.forEach(l=>{if(!l||!l.uid||!olLogo(l.logo)||(+l.ts||0)<now-30*864e5)return;const n=String(l.zp||l.coach||l.club||'').trim();if(n)out.push(n)});return out}
+// per club maar 1 deelnemer (zelfde club van een tweede account of apparaat telt niet dubbel)
+function cLineupNames(){const now=Date.now(),grp=new Map();OL.lineups.forEach(l=>{if(!l||!l.uid||!olLogo(l.logo)||(+l.ts||0)<now-30*864e5)return;const k=zkey(l.club||l.coach);if(!k)return;const g=grp.get(k)||[];g.push(l);grp.set(k,g)});
+ const out=[];grp.forEach(g=>{const z=g.find(l=>l.zp),n=String(z?z.zp:(g.sort((a,b)=>(+b.ts||0)-(+a.ts||0))[0].coach||g[0].club)||'').trim();if(n&&!out.some(x=>zkey(x)===zkey(n)))out.push(n)});return out}
+function cWanted(){if(!OL.zpN)return null;const seen=new Set(),all=[];[...OL.zpN,...cLineupNames()].forEach(n=>{if(!seen.has(zkey(n))){seen.add(zkey(n));all.push(n)}});return all}
 function cMine(){const me=zkey(cMeName()),S=cSeason();return me?OL.leagues.find(l=>l.season===S&&(l.players||[]).some(p=>zkey(p)===me)):null}
 // eindstand -> wie gaat waarheen
 function cMoves(L){const T=compStand(L),pl=new Set((L.players||[]).map(zkey)),out={};T.forEach((r,i)=>{const z=zkey(r.z);if(!pl.has(z))return;const pos=i+1,n=T.length;let to=L.div;
@@ -2270,7 +2273,7 @@ function cMoves(L){const T=compStand(L),pl=new Set((L.players||[]).map(zkey)),ou
 async function cCreateSeason(S,prev,rebuild){if(!MK.db||OL.cbusy)return;OL.cbusy=true;
  try{const lock=MK.db.doc('leagues/car'+S+'_D2');const a=await lock.acquire({holder:MK.uid,ttlMs:30000});if(!a.acquired)return;
   let ver=0;for(const d of CORDER){const x=await MK.db.doc('leagues/car'+S+'_'+d).get();if(x.exists){if(!rebuild)return;const dd=x.data();if(Object.keys(dd.scores||{}).length)return;ver=Math.max(ver,(+dd.ver||0)+1)}}
-  const all0=(window.ZP&&ZP.allNames)?await ZP.allNames():[],seenN=new Set(),all=[];[...all0,...cLineupNames()].forEach(n=>{if(!seenN.has(zkey(n))){seenN.add(zkey(n));all.push(n)}});if(!all.length)return;
+  OL.zpN=(window.ZP&&ZP.allNames)?await ZP.allNames():[];OL.zpAt=Date.now();const all=cWanted()||[];if(!all.length)return;
   const mem={ED:[],D1:[],D2:[]},placed=new Set();
   (prev||[]).forEach(L=>{const mv=cMoves(L);Object.entries(mv).forEach(([nm,to])=>{if(placed.has(zkey(nm)))return;placed.add(zkey(nm));mem[to].push(nm)})});
   all.forEach(nm=>{if(!placed.has(zkey(nm))){placed.add(zkey(nm));mem.D2.push(nm)}});
@@ -2292,7 +2295,8 @@ function careerTick(){if(!MK.db||!OL.lgr||!OL.lr||!OL.mr||!OL.rr||!window.ZP||!Z
  const cur=OL.leagues.filter(l=>l.season===S);
  if(cur.length&&cur.every(cDone)){cCreateSeason(S+1,cur);return}
  // nog niets gespeeld en er is iemand bij gekomen? seizoen opnieuw indelen
- if(!cur.some(l=>Object.keys(l.scores||{}).length)){const inL=new Set(cur.flatMap(l=>(l.players||[]).map(zkey))),miss=cLineupNames().filter(n=>!inL.has(zkey(n)));if(miss.length&&!OL.cbusy&&(!OL.rbAt||now-OL.rbAt>60000)){OL.rbAt=now;cCreateSeason(S,OL.leagues.filter(l=>l.season===S-1),true);return}}
+ if((!OL.zpAt||now-OL.zpAt>120000)&&ZP.allNames){OL.zpAt=now;ZP.allNames().then(n=>{OL.zpN=n})}
+ if(!cur.some(l=>Object.keys(l.scores||{}).length)&&cWanted()){const want=cWanted(),wk=new Set(want.map(zkey)),inL=new Set(cur.flatMap(l=>(l.players||[]).map(zkey))),miss=want.filter(n=>!inL.has(zkey(n))),extra=[...inL].filter(k=>!wk.has(k));if((miss.length||extra.length)&&!OL.cbusy&&(!OL.rbAt||now-OL.rbAt>60000)){OL.rbAt=now;cCreateSeason(S,OL.leagues.filter(l=>l.season===S-1),true);return}}
  const k=cSlotOf(now);
  cur.forEach(L=>{if(cDone(L))return;const sc=L.scores||{};
   OL.results.forEach(r=>{const md=OL.matches.get(r.m);if(md&&olOk(md)&&md.cid===L.id&&md.ck&&!sc[md.ck])ZP.setScore(L.id,md.ck,+r.gh||0,+r.ga||0)});
