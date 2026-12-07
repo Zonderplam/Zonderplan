@@ -555,6 +555,17 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
 .duos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;font-size:12px;color:var(--muted)}.duos span{display:inline-flex;align-items:center;gap:3px}.duos .flg{width:16px;height:11px;border-radius:2px}
 .fc.icon{--b:#fff4c2;--ink:#3b2a00;--bg1:#ffffff;--bg2:#f6e7b0;--bg3:#d9b34a;--glow:rgba(255,230,140,.95)}
 .fc.icon::after{content:'ICOON';position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font:900 9px/1 Barlow,sans-serif;letter-spacing:.18em;color:#7a5a00;z-index:3}
+.cHero .cS{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc2)}
+.cHero .cD{display:block;font-size:26px;margin-top:2px}
+.cNx{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;margin:12px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(255,197,61,.1);border:1px solid rgba(255,197,61,.4)}
+.cNx span{grid-column:1/-1;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--light)}.cNx b{font-size:17px}.cNx small{grid-column:1;color:var(--muted);font-size:13px}.cNx .btn{grid-column:2;grid-row:2/4;min-height:38px}
+.cTabs{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto}.cTabs .opt{white-space:nowrap}
+.cLeg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.cLeg span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}
+.cLeg .up1,.cTbl tr.up1 td:first-child{background:rgba(61,220,90,.22);color:#7dffa0}.cLeg .up2,.cTbl tr.up2 td:first-child{background:rgba(76,201,240,.2);color:#9be3ff}.cLeg .down,.cTbl tr.down td:first-child{background:rgba(255,74,74,.2);color:#ff9a9a}
+.cTbl{width:100%;border-collapse:collapse;font-size:13px}.cTbl th{font-size:11px;color:var(--muted);font-weight:700;padding:4px 3px}.cTbl td{padding:7px 3px;text-align:center;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cTbl td:first-child{border-radius:6px;font-weight:800;width:26px}.cTbl tr.me td{background:rgba(255,197,61,.1)}.cTbl tr.me td:first-child{outline:1px solid var(--light)}
+.tn2{display:inline-flex;align-items:center;gap:6px;max-width:150px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tn2 .tiny{width:18px;height:18px;flex:none}
+.cPl{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;background:var(--light);color:var(--lightink)}
 .zpnext{border-color:var(--light);box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 0 1px rgba(255,197,61,.15)}
 </style>
 </head>
@@ -589,7 +600,7 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
   <div class="card hpow hide" id="homePower"></div>
   <div class="menu">
    <button class="big main" id="makeTeam" data-go="club"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 2-1 9q-1 5-7 7-6-2-7-7L4 5z"/><path d="M12 9v6M9 12h6"/></svg></span><span><b>Maak je team</b><small>Naam, coach en logo. Voor carrière en online</small></span><span class="badge">Stap 1</span></button>
-   <button class="big main" id="carBtn" data-go="carriere"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 4 3M19 5h2v2a3 3 0 0 1-4 3M12 14v4M8 21h8"/></svg></span><span><b>Carrière spelen</b><small>Van amateurclub tot bondscoach</small></span><span class="badge">Offline</span></button>
+   <button class="big main" id="carBtn" data-go="carriere"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M5 5H3v2a3 3 0 0 0 4 3M19 5h2v2a3 3 0 0 1-4 3M12 14v4M8 21h8"/></svg></span><span><b>Carrière</b><small>Tweede divisie → Eerste divisie → Eredivisie</small></span><span class="badge">Offline</span></button>
    <button class="big" id="oefBtn" data-go="oef"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.5 2.5-1.3 4h-4.4l-1.3-4zM12 3v5M20 10l-4.5.5M17.5 18l-3.3-3.5M6.5 18l3.3-3.5M4 10l4.5.5"/></svg></span><span><b>Oefenwedstrijd</b><small>Speel direct, zonder wachttijd. Telt niet mee</small></span></button>
    <button class="big" id="frBtn" data-fr><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></svg></span><span><b>Tegen een vriend</b><small>Oefenpotje online met een code of uitnodiging</small></span></button>
    <button class="big" id="mktBtn" data-go="markt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9h16M9 20v-6h6v6"/></svg></span><span><b>Markt</b><small>Koop en verkoop kaarten</small></span><span class="badge" id="mktBadge"></span></button>
@@ -760,8 +771,8 @@ window.CCIMG={"ad": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcF
   acquire:async({holder,ttlMs})=>{const L=fdb.doc(P+'locks/'+String(path).replace(/\//g,'__'));
    try{return await fdb.runTransaction(async tx=>{const x=await tx.get(L),now=Date.now();if(x.exists){const d=x.data();if(d.holder!==holder&&d.until>now)return{acquired:false}}tx.set(L,{holder,until:now+(ttlMs||8000)});return{acquired:true}})}
    catch(e){console.warn(e);return{acquired:false}}}}}
- function coll(name,lim){const q=()=>{const c=fdb.collection(P+name);return lim?c.limit(lim):c};return{
-  limit:n=>coll(name,n),get:async()=>{const x=await q().get();return{docs:x.docs.map(wrap)}},
+ function coll(name,lim,wh){const q=()=>{let c=fdb.collection(P+name);if(wh)c=c.where(wh[0],wh[1],wh[2]);return lim?c.limit(lim):c};return{
+  limit:n=>coll(name,n,wh),where:(f,o,v)=>coll(name,lim,[f,o,v]),get:async()=>{const x=await q().get();return{docs:x.docs.map(wrap)}},
   onSnapshot:(cb,err)=>q().onSnapshot(x=>cb({docs:x.docs.map(wrap)}),err),doc:id=>docRef(name+'/'+id)}}
  const db={collection:n=>coll(n),doc:p=>docRef(p)};
  window.claude={use:async w=>{const u=await authReady;if(!u)return null;await meReady;if(w==='db')return db;if(w==='user')return{id:async()=>u.uid,name:async()=>u.displayName||''};return null}};
@@ -812,7 +823,8 @@ function finalPlaces(c){
 function pkey(n){return String(n||"").trim().toLowerCase()}
  const ZP=window.ZP={me:null,comp:null,ready:false,
   rounds:c=>leagueFix(c),
-  setScore:async(cid,key,gh,ga,force)=>{const ref=fdb.collection('comps').doc(cid);
+  allNames:async()=>{try{const ps=await fdb.collection('players').get(),seen=new Set(),out=[];ps.docs.forEach(d=>{const n=String((d.data()||{}).name||'').trim();if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());out.push(n)}});return out.sort((a,b)=>a.localeCompare(b,'nl'))}catch(e){return []}},
+  setScore:async(cid,key,gh,ga,force)=>{const ref=fdb.collection(String(cid).startsWith('car')?P+'leagues':'comps').doc(cid);
    try{await fdb.runTransaction(async tx=>{const x=await tx.get(ref);if(!x.exists)return;const d=x.data();if((d.scores||{})[key]&&!force)return;
     tx.update(ref,new firebase.firestore.FieldPath('scores',key),[gh,ga],new firebase.firestore.FieldPath('meta',key),{t:Date.now(),by:'coach'})})}catch(e){console.warn('score',e)}}};
  const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1210,9 +1222,9 @@ async function mkInit(){if(MK.init||!SQ)return;MK.init=true;mkMigrate();
   if(!db||!id){MK.state='off';if(CUR==='markt')renderMarkt();return}
   MK.db=db;MK.uid=id;
   db.collection('lineups').limit(120).onSnapshot(sn=>{OL.lr=true;OL.lineups=new Map(sn.docs.filter(d=>d.exists).map(d=>[d.id,d.data()]));olTick()},()=>{});
-  db.collection('matches').limit(400).onSnapshot(sn=>{OL.mr=true;OL.matches=new Map(sn.docs.filter(d=>d.exists).map(d=>[d.id,Object.assign({id:d.id},d.data())]));olTick();renderOnline()},()=>{});
-  db.collection('results').limit(800).onSnapshot(sn=>{OL.rr=true;OL.results=new Map(sn.docs.filter(d=>d.exists).map(d=>[d.id,d.data()]));renderOnline()},()=>{});
-  if(!OL.iv)OL.iv=setInterval(()=>{if(CUR==='online')renderOnline();if(++OL.ct%5===0)olTick()},1000);pubLineup();
+  (db.collection('matches').where?db.collection('matches').where('T','>',Date.now()-12*864e5):db.collection('matches')).limit(1500).onSnapshot(sn=>{OL.mr=true;OL.matches=new Map(sn.docs.filter(d=>d.exists).map(d=>[d.id,Object.assign({id:d.id},d.data())]));olTick();renderOnline()},()=>{});
+  (db.collection('results').where?db.collection('results').where('ts','>',Date.now()-12*864e5):db.collection('results')).limit(1500).onSnapshot(sn=>{OL.rr=true;OL.results=new Map(sn.docs.filter(d=>d.exists).map(d=>[d.id,d.data()]));renderOnline()},()=>{});
+  if(!OL.iv)OL.iv=setInterval(()=>{if(CUR==='online')renderOnline();if(++OL.ct%5===0)olTick()},1000);pubLineup();if(window.ZP)careerInit(db);
   db.collection('clubs').limit(300).onSnapshot(sn=>{MK.clubs=new Map(sn.docs.filter(d=>d.exists).map(d=>[+d.data().logo,d.data().uid]));
    if(!hasTeam()&&takenBy(logoSel())){const f=[...Array(CL.length).keys()].find(i=>!takenBy(i));if(f!==undefined)store.set('cc-logo',f)}
    renderLogos();$('homeCrest').innerHTML=crest(logoSel());if(hasTeam()&&!MK.clubs.has(logoSel()))claimLogo(logoSel(),myName())},()=>{});
@@ -1392,7 +1404,7 @@ function table(compact){const s=sorted(),n=s.length;
  s.map((t,k)=>`<tr class="${t.i===0?'me ':''}${k<2&&C.level<4?'up':''}${k===n-1&&C.level>0?'down':''}"${t.i?` data-opp="${t.i}" tabindex="0"`:''}><td>${k+1}</td><td><span class="tiny">${crest(tlogo(t.i))}</span>${esc(tname(t.i))}${t.i?'<span class="chev">›</span>':''}</td><td>${t.P}</td>${compact?'':`<td class="hide-s">${t.W}</td><td class="hide-s">${t.D}</td><td class="hide-s">${t.L}</td>`}<td>${t.GF-t.GA>0?'+':''}${t.GF-t.GA}</td><td><b>${t.Pts}</b></td></tr>`).join('')+'</tbody></table>'}
 function ladder(){return `<div class="ladder">${LV.map((l,i)=>`<span class="${i===C.level?'on':i<C.level?'done':''}">${l[0]}</span>`).join('')}</div>`}
 
-function renderCareer(){const B=$('carBody');renderTop();
+function renderCareerOld(){const B=$('carBody');renderTop();
  if(!C){B.innerHTML=`<div class="card" style="text-align:center"><div class="crest" style="width:96px;height:110px">${crest(logoSel())}</div><b style="font-size:22px">${esc(myName())}</b><p>Je begint als coach van een amateurclub. Word kampioen, promoveer en word uiteindelijk bondscoach.</p>
   ${store.get('cc-club')?'':'<p class="note" style="margin-top:8px">Tip: geef je club eerst een naam en logo bij Mijn club.</p>'}
   <button class="btn y w" id="startCar" style="margin-top:14px">Carrière beginnen</button></div>`;
@@ -1992,7 +2004,7 @@ function cleanSide(raw,name){let o;try{o=typeof raw==='string'?JSON.parse(raw):r
  return {name:String(name||o.name||'Club').slice(0,24),form:o.form,sty:[-1,0,1].includes(o.sty)?o.sty:0,xi}}
 const olLogo=v=>Number.isInteger(v)&&v>=0&&v<CL.length;
 const FIXT=Date.UTC(2026,11,5,21,0);const bogus=md=>!!(md&&md.cid&&!(+md.sv>=4)&&+md.T>FIXT);
-function olOk(md){return md&&md.id&&!bogus(md)&&!(md.cid&&!(md.sv>=3)&&!md.lk&&!OL.results.has(md.id)&&!(+md.T<Date.now()))&&!(md.cid&&window.ZP&&!String(md.cid).startsWith('coach2_'))&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
+function olOk(md){return md&&md.id&&!bogus(md)&&!(md.cid&&!(md.sv>=3)&&!md.lk&&!OL.results.has(md.id)&&!(+md.T<Date.now()))&&!(md.cid&&window.ZP&&!String(md.cid).startsWith('coach2_')&&!String(md.cid).startsWith('car'))&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
 function olSides(md){if(!olOk(md))return null;const a=cleanSide(md.sh,md.hn),b=cleanSide(md.sa,md.an);if(!a||!b)return null;
  const k0=kitFor(md.hl),k1=kitFor(md.al,k0);k0.gk=gkKit(k0.c1,k1.c1);k1.gk=gkKit(k0.c1,k1.c1,k0.gk);return [Object.assign(a,k0),Object.assign(b,k1)]}
 const olMe=md=>MK.uid&&md.h===MK.uid?0:MK.uid&&md.a===MK.uid?1:-1;
@@ -2012,8 +2024,8 @@ const hashStr=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.char
 const zkey=s=>String(s||'').trim().toLowerCase();
 const STARTXI=[['GK',58,1],['GK',51,12],['LB',56,3],['CB',59,4],['CB',57,5],['RB',55,2],['CB',52,15],['CDM',57,6],['CM',58,8],['CM',54,14],['CAM',56,10],['LW',57,11],['ST',60,9],['RW',56,7],['ST',53,19],['LB',51,13]];
 // standaardteam voor wie zelf nog geen opstelling heeft (altijd hetzelfde per naam)
-function aiSide(name){const keep=SQ,kr=Math.random;Math.random=prng(hashStr('zp:'+name));
- try{SQ={form:'4-3-3',style:'Balans',players:[],xi:[],bench:[],res:[]};STARTXI.forEach(([fp,o,no])=>SQ.players.push(genPlayer(fp,o,no)));autoBest();const sd=mySide();sd.name=String(name).slice(0,24);return sd}
+function aiSide(name,lvl){const keep=SQ,kr=Math.random;Math.random=prng(hashStr('zp:'+name+(lvl?'|'+lvl:'')));
+ try{SQ={form:'4-3-3',style:'Balans',players:[],xi:[],bench:[],res:[]};STARTXI.forEach(([fp,o,no])=>SQ.players.push(genPlayer(fp,lvl?Math.max(40,Math.min(92,o+lvl-56)):o,no)));autoBest();const sd=mySide();sd.name=String(name).slice(0,24);return sd}
  finally{SQ=keep;Math.random=kr}}
 function compSide(name){if(MK.uid&&hasTeam()&&SQ&&SQ.xi&&SQ.xi.length>=11&&window.ZP&&ZP.me&&zkey(ZP.me.name)===zkey(name))return {uid:MK.uid,club:myName().slice(0,24),coach:coach().slice(0,18),logo:logoSel(),side:JSON.stringify(mySide())};
  const ok=l=>l&&l.uid&&olLogo(l.logo)&&cleanSide(l.side),byTs=(a,b)=>(+b.ts||0)-(+a.ts||0),all=[...OL.lineups.values()].filter(ok);
@@ -2024,7 +2036,7 @@ const OLLOCK=10*60e3;OL.tried=new Set();
 async function olLock(md){if(!MK.db||!md||!md.cid||md.lk)return;
  try{const ref=MK.db.doc('matches/'+md.id);const a=await ref.acquire({holder:MK.uid,ttlMs:15000});if(!a.acquired)return;
   const sn=await ref.get();if(!sn.exists)return;const cur=sn.data();if(cur.lk){Object.assign(md,cur);return}
-  const h=compSide(cur.zh),w=compSide(cur.za);
+  const LG=cur.car?cLeague(cur.cid):null,h=LG?compSideL(cur.zh,LG):compSide(cur.zh),w=LG?compSideL(cur.za,LG):compSide(cur.za);
   const up={h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,lk:Date.now()};
   await ref.update(up);Object.assign(md,up)}catch(e){console.warn('lock',e)}}
 async function olRedo(md){const ref=MK.db.doc('results/'+md.id),a=await ref.acquire({holder:MK.uid,ttlMs:20000});if(!a.acquired)return;
@@ -2062,7 +2074,7 @@ function compSync(){const c=window.ZP&&ZP.comp;if(!c)return;const sc=c.scores||{
  compRepair(c);OL.results.forEach(r=>{const md=OL.matches.get(r.m);if(md&&olOk(md)&&md.cid===c.id&&md.ck&&!sc[md.ck])ZP.setScore(c.id,md.ck,+r.gh||0,+r.ga||0)})}
 window.addEventListener('zpcomp',()=>{olTick();if(CUR==='online')renderOnline()});
 const onDone=()=>{try{return JSON.parse(store.get('cc-onDone')||'[]')}catch(e){return[]}};
-function olTick(){if(!MK.db||!SQ||!hasTeam())return;const k=slotOf(Date.now()),comp=window.ZP&&ZP.comp;
+function olTick(){if(!MK.db||!SQ||!hasTeam())return;try{careerTick()}catch(e){console.warn(e)}const k=slotOf(Date.now()),comp=window.ZP&&ZP.comp;
  olLockTick();olRedoTick();if(comp){if(OL.lr&&OL.mr&&OL.rr&&![...OL.matches.values()].some(m=>m.k===k+1&&m.cid===comp.id&&m.sv>=3&&olOk(m)))olEnsureComp(k+1,comp);compSync()}
  else if(window.ZP){}
  else if(![...OL.matches.values()].some(m=>m.k===k)&&OL.lineups.size>=2)olEnsure(k);olSettle()}
@@ -2194,7 +2206,7 @@ setInterval(()=>{if(MK.db)frInbox();frBanner()},3000);
 
 
 /* ===== overzicht online competitie: live, volgende wedstrijden, nog in te plannen, uitslagen per ronde ===== */
-function renderCompMatches(zc,now){const R=ZP.rounds(zc),sc=zc.scores||{},meN=zkey(window.ZP&&ZP.me&&ZP.me.name);
+function renderCompMatches(zc,now,el){const R=ZP.rounds(zc),sc=zc.scores||{},meN=zkey(window.ZP&&ZP.me&&ZP.me.name);
  const valid=[...OL.matches.values()].filter(m=>m.cid===zc.id&&m.ck&&olOk(m)),byK=new Map();
  valid.forEach(m=>{const o=byK.get(m.ck);if(!o||(OL.results.has(m.id)&&!OL.results.has(o.id))||(+m.sv||0)>(+o.sv||0))byK.set(m.ck,m)});
  const rdOf={};R.forEach((r,i)=>r.games.forEach(g=>rdOf[g.key]=i+1));
@@ -2221,7 +2233,90 @@ function renderCompMatches(zc,now){const R=ZP.rounds(zc),sc=zc.scores||{},meN=zk
  if(done.length){h+=`<div class="olsec">Uitslagen</div>`;done.reverse().forEach(t=>{h+=`<div class="olday">Ronde ${t.rd}</div>`+t.gs.map(g=>{const m=byK.get(g.key),s=sc[g.key],r=m&&OL.results.get(m.id);
    return row(m,g,`${+s[0]||0} – ${+s[1]||0}<small>${m?fmtDay(+m.T):'afgelopen'}</small>`,m&&r?`<button class="btn" data-live="${esc(m.id)}">Terugkijken</button>`:'')}).join('')})}
  if(!h)h=`<p class="note" style="margin:8px 0 0">De eerste ronde wordt zo ingepland.</p>`;
- $('olMatches').innerHTML=h}
+ (el||$('olMatches')).innerHTML=h}
+
+
+/* ===== Carrière met divisies: alle spelers + clubs, elke 3 uur een ronde (10-22u), promotie en degradatie ===== */
+const CDIV={ED:{n:'Eredivisie',lo:69,hi:76,size:10,x:2},D1:{n:'Eerste divisie',lo:60,hi:67,size:10,x:2},D2:{n:'Tweede divisie',lo:50,hi:58,ai:10,x:1}};
+const CORDER=['ED','D1','D2'];
+const CSL=[10,13,16,19,22];
+const cSlotT=k=>{const day=Math.floor(k/5),i=((k%5)+5)%5,L=day*864e5+CSL[i]*3600e3;return L-amsOff(L-amsOff(L))};
+const cSlotOf=t=>{const L=t+amsOff(t),day=Math.floor(L/864e5),h=(L-day*864e5)/3600e3;if(h<CSL[0])return 5*day-1;let i=0;while(i<4&&h>=CSL[i+1])i++;return 5*day+i};
+const CLA=['VV','SC','FC','SV','RKVV','VVV','SDO','DOS','Quick','Sparta','Rapid','Victoria','Olympia','Velocitas','Fortuna','Hercules'];
+const CLB=['Polderstorm','Slootboys','Kaaskoppen','Molenwiek','Dijkvogels','Tulpenrode','Klompstad','Haringhaven','Windmolen','Grachtenrijk','Zandvoort-Oost','De Turfput','Elfsteden','Waddenwind','Hunebed','De Veenkolonie','Fierljeppers','Bitterballen','Stroopwafel','Drop City','Heidebloem','Kanaalzicht','Duinkieken','Koeienweide','Botervloot','Ganzenhoek','IJsselzee','Krentenbol','Pannenkoek','Hagelslag','Vlaggenmast','Lantaarnpaal'];
+OL.leagues=[];OL.lgr=false;let CVIEW='';
+function cRng(seed){return prng(hashStr(seed))}
+function aiClubs(season,div,n,taken){const r=cRng('clubs|'+season+'|'+div),out=[],used=new Set([...taken].map(zkey));let t=0;
+ while(out.length<n&&t++<500){const nm=CLA[Math.floor(r()*CLA.length)]+' '+CLB[Math.floor(r()*CLB.length)];if(used.has(zkey(nm)))continue;used.add(zkey(nm));out.push(nm)}return out}
+const cLeague=id=>OL.leagues.find(l=>l.id===id);
+function aiLvlOf(name){const L=OL.leagues.filter(l=>(l.ai||[]).some(a=>zkey(a)===zkey(name))).sort((a,b)=>(b.season||0)-(a.season||0))[0];if(!L)return 0;const d=CDIV[L.div]||CDIV.D2;return d.lo+hashStr(zkey(name)+'|'+L.season)%(d.hi-d.lo+1)}
+function compSideL(name,L){if((L.ai||[]).some(a=>zkey(a)===zkey(name))){const lv=aiLvlOf(name)||56;return {uid:'ai:'+zkey(name),club:String(name).slice(0,24),coach:'Trainer',logo:hashStr(name)%CL.length,side:JSON.stringify(aiSide(name,lv))}}return compSide(name)}
+function cDone(L){const sc=L.scores||{};return ZP.rounds(L).every(r=>r.games.every(g=>!g.a||!g.b||sc[g.key]))}
+function cSeason(){return OL.leagues.reduce((m,l)=>Math.max(m,+l.season||0),0)}
+function cMine(){const me=zkey(window.ZP&&ZP.me&&ZP.me.name),S=cSeason();return me?OL.leagues.find(l=>l.season===S&&(l.players||[]).some(p=>zkey(p)===me)):null}
+// eindstand -> wie gaat waarheen
+function cMoves(L){const T=compStand(L),pl=new Set((L.players||[]).map(zkey)),out={};T.forEach((r,i)=>{const z=zkey(r.z);if(!pl.has(z))return;const pos=i+1,n=T.length;let to=L.div;
+  if(L.div==='D2'){if(pos===1)to='ED';else if(pos<=5)to='D1'}
+  else if(L.div==='D1'){if(pos<=2)to='ED';else if(pos>n-2)to='D2'}
+  else if(L.div==='ED'){if(pos>n-2)to='D1'}
+  out[r.z]=to});return out}
+async function cCreateSeason(S,prev){if(!MK.db||OL.cbusy)return;OL.cbusy=true;
+ try{const lock=MK.db.doc('leagues/car'+S+'_D2');const a=await lock.acquire({holder:MK.uid,ttlMs:30000});if(!a.acquired)return;
+  for(const d of CORDER){const x=await MK.db.doc('leagues/car'+S+'_'+d).get();if(x.exists)return}
+  const all=(window.ZP&&ZP.allNames)?await ZP.allNames():[];if(!all.length)return;
+  const mem={ED:[],D1:[],D2:[]},placed=new Set();
+  (prev||[]).forEach(L=>{const mv=cMoves(L);Object.entries(mv).forEach(([nm,to])=>{if(placed.has(zkey(nm)))return;placed.add(zkey(nm));mem[to].push(nm)})});
+  all.forEach(nm=>{if(!placed.has(zkey(nm))){placed.add(zkey(nm));mem.D2.push(nm)}});
+  for(const d of CORDER){const pl=mem[d];if(!pl.length)continue;const cfg=CDIV[d],nAi=cfg.ai!=null?cfg.ai:Math.max(4,cfg.size-pl.length),ai=aiClubs(S,d,nAi,pl);
+   const teams=[...pl,...ai].sort((p,q)=>hashStr(S+'|'+p)-hashStr(S+'|'+q));
+   await MK.db.doc('leagues/car'+S+'_'+d).set({name:cfg.n+' · seizoen '+S,type:'league',x:cfg.x,teams,players:pl,ai,div:d,season:S,scores:{},meta:{},created:Date.now(),game:'coachcar'})}}
+ catch(e){console.warn('seizoen',e)}finally{OL.cbusy=false}}
+async function cEnsure(L,k){if(!MK.db)return;OL.ctry=OL.ctry||{};const key=L.id+'_'+k,now=Date.now();if(OL.ctry[key]>now)return;OL.ctry[key]=now+20000;
+ try{const ref=MK.db.doc('slots/'+key);let sn=await ref.get();if(sn.exists)return;const a=await ref.acquire({holder:MK.uid,ttlMs:15000});if(!a.acquired)return;sn=await ref.get();if(sn.exists)return;
+  const R=ZP.rounds(L),sc=L.scores||{},used=new Set([...OL.matches.values()].filter(m=>m.cid===L.id&&olOk(m)).map(m=>m.ck));
+  const r=R.findIndex(rd=>rd.games.some(g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key)));
+  if(r<0){await ref.set({k,by:MK.uid,ts:now,n:0,cid:L.id,done:true});return}
+  const T=cSlotT(k);let n=0;
+  for(const g of R[r].games){if(!g.a||!g.b||sc[g.key]||used.has(g.key))continue;const h=compSideL(g.a,L),w=compSideL(g.b,L);
+   await MK.db.doc('matches/c'+L.id+'_'+k+'_'+n).set({k,T,h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key+L.id))>>>0,cid:L.id,ck:g.key,zh:g.a,za:g.b,rd:r+1,sv:5,car:1});n++}
+  await ref.set({k,by:MK.uid,ts:now,n,cid:L.id,round:r+1})}catch(e){console.warn('carrière',e)}}
+function careerTick(){if(!MK.db||!OL.lgr||!OL.lr||!OL.mr||!OL.rr||!window.ZP||!ZP.ready)return;const S=cSeason(),now=Date.now();
+ if(!S){cCreateSeason(1,null);return}
+ const cur=OL.leagues.filter(l=>l.season===S);
+ if(cur.length&&cur.every(cDone)){cCreateSeason(S+1,cur);return}
+ const k=cSlotOf(now);
+ cur.forEach(L=>{if(cDone(L))return;const sc=L.scores||{};
+  OL.results.forEach(r=>{const md=OL.matches.get(r.m);if(md&&olOk(md)&&md.cid===L.id&&md.ck&&!sc[md.ck])ZP.setScore(L.id,md.ck,+r.gh||0,+r.ga||0)});
+  if(![...OL.matches.values()].some(m=>m.cid===L.id&&m.k===k+1&&olOk(m)))cEnsure(L,k+1)})}
+function careerInit(db){if(OL.cinit)return;OL.cinit=true;db.collection('leagues').limit(60).onSnapshot(sn=>{OL.lgr=true;OL.leagues=sn.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data())).filter(l=>l.game==='coachcar');careerTick();if(CUR==='carriere')renderCareer()},()=>{});
+ setInterval(()=>{careerTick();if(CUR==='carriere')renderCareer()},15000)}
+function cNext(L){const now=Date.now(),me=window.ZP&&ZP.me&&ZP.me.name;
+ const ms=[...OL.matches.values()].filter(m=>m.cid===L.id&&olOk(m)&&!OL.results.has(m.id)&&now<=+m.T+OLEND&&(olMe(m)>=0||(me&&(zkey(m.zh)===zkey(me)||zkey(m.za)===zkey(me))))).sort((a,b)=>a.T-b.T);return ms[0]}
+function renderCareer(){const B=$('carBody');if(!B)return;renderTop();const now=Date.now();
+ if(!window.ZP){B.innerHTML=`<div class="card"><b>Carrière</b><p class="note">De carrière met divisies speel je online op de Zonderplan-site.</p></div>`;return}
+ if(!MK.db||!ZP.me){B.innerHTML=`<div class="card"><b style="font-size:20px">Carrière</b><p class="note" style="margin-top:6px">${window.firebase?'Log bovenaan in met Google (met je Zonderplan-account) om mee te doen.':'Online is nu niet bereikbaar.'}</p></div>`;return}
+ const S=cSeason();if(!S){B.innerHTML=`<div class="card"><b style="font-size:20px">Carrière</b><p class="note" style="margin-top:6px">Het eerste seizoen wordt nu klaargezet…</p></div>`;return}
+ const cur=OL.leagues.filter(l=>l.season===S).sort((a,b)=>CORDER.indexOf(a.div)-CORDER.indexOf(b.div)),mine=cMine();
+ if(!CVIEW||!cur.some(l=>l.div===CVIEW))CVIEW=(mine&&mine.div)||(cur[0]&&cur[0].div)||'D2';
+ const L=cur.find(l=>l.div===CVIEW);if(!L){B.innerHTML='';return}
+ const T=compStand(L),n=T.length,meN=zkey(ZP.me.name),myPos=mine?compStand(mine).findIndex(r=>zkey(r.z)===meN)+1:0;
+ const zone=i=>{const p=i+1;if(L.div==='D2')return p===1?'up1':p<=5?'up2':'';if(L.div==='D1')return p<=2?'up1':p>n-2?'down':'';return p>n-2?'down':''};
+ const zt={up1:L.div==='D2'||L.div==='D1'?'↑ Eredivisie':'',up2:'↑ Eerste divisie',down:L.div==='ED'?'↓ Eerste divisie':'↓ Tweede divisie'};
+ const R=ZP.rounds(L),sc=L.scores||{},tot=R.reduce((a,r)=>a+r.games.filter(g=>g.a&&g.b).length,0),done=Object.keys(sc).length,nx=mine?cNext(mine):null,ai=new Set((L.ai||[]).map(zkey));
+ let h=`<div class="card cHero"><div class="cS">Seizoen ${S}</div><b class="cD">${mine?CDIV[mine.div].n:'Nog niet ingedeeld'}</b>
+  ${mine?`<p class="note" style="margin:4px 0 0">Je staat <b style="color:var(--chalk)">${myPos}e</b> van ${compStand(mine).length}.</p>`:`<p class="note" style="margin:4px 0 0">Je doet mee vanaf het volgende seizoen.</p>`}
+  ${nx?`<div class="cNx"><span>Jouw volgende wedstrijd</span><b>${esc(nx.hn)} – ${esc(nx.an)}</b><small>${now>=+nx.T?'Nu live!':(fmtDay(+nx.T)+' om '+fmtClock(+nx.T)+' · over '+fmtT(+nx.T-now))}</small>${now>=+nx.T?`<button class="btn y" data-live="${esc(nx.id)}">Meedoen</button>`:''}</div>`:''}
+  <div class="olprog"><i style="width:${tot?Math.round(done/tot*100):0}%"></i></div><p class="note" style="margin:0">${done}/${tot} wedstrijden gespeeld in de ${esc(CDIV[L.div].n)} · elke 3 uur een ronde (10, 13, 16, 19 en 22 uur)</p></div>
+ <div class="cTabs">${cur.map(l=>`<button class="opt${l.div===CVIEW?' on':''}" data-cdiv="${l.div}">${CDIV[l.div].n}</button>`).join('')}</div>
+ <div class="card"><b>Stand ${esc(CDIV[L.div].n)}</b>
+  <div class="cLeg">${L.div==='D2'?'<span class="up1">1e → Eredivisie</span><span class="up2">2e–5e → Eerste divisie</span>':L.div==='D1'?'<span class="up1">1e–2e → Eredivisie</span><span class="down">laatste 2 → Tweede divisie</span>':'<span class="down">laatste 2 → Eerste divisie</span>'}</div>
+  <table class="tbl cTbl"><thead><tr><th>#</th><th style="text-align:left">Club</th><th>G</th><th>W</th><th>GL</th><th>V</th><th>DS</th><th>P</th></tr></thead><tbody>
+  ${T.map((r,i)=>`<tr class="${zone(i)}${zkey(r.z)===meN?' me':''}" data-prof="${esc(r.z)}"><td>${i+1}</td><td style="text-align:left"><span class="tn2"><span class="tiny">${crest(r.l)}</span>${esc(r.n)}${ai.has(zkey(r.z))?'':' <i class="cPl">speler</i>'}</span></td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GF-r.GA}</td><td><b>${r.Pts}</b></td></tr>`).join('')}
+  </tbody></table></div>
+ <div class="card"><b>Wedstrijden ${esc(CDIV[L.div].n)}</b><div id="carMatches"></div></div>
+ <div class="card"><b>Zo werkt het</b><p class="note" style="margin:6px 0 0">Alle spelers van Zonderplan beginnen in de Tweede divisie met 10 andere clubs. De kampioen gaat direct naar de Eredivisie, nummer 2 t/m 5 naar de Eerste divisie. In de Eerste divisie promoveren de top 2 en degraderen de laatste 2, in de Eredivisie degraderen de laatste 2. Hoe hoger, hoe sterker de clubs. Je speelt met je eigen opstelling; ben je online bij de aftrap, dan kun je live meedoen.</p></div>`;
+ B.innerHTML=h;renderCompMatches(L,now,$('carMatches'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cdiv]');if(b){CVIEW=b.dataset.cdiv;renderCareer();return}const lv=e.target.closest('#carBody [data-live]');if(lv){openLive(lv.dataset.live)}});
 
 function noProf(){['mHomeName','mAwayName'].forEach(i=>{const e=$(i);if(e)delete e.dataset.prof})}
 
@@ -2251,7 +2346,7 @@ function profTeam(f){if(f.mine&&SQ&&hasTeam())return {pro:proOf(),club:myName(),
  const L=f.L;if(L){let pro=null;try{pro=L.pro?JSON.parse(L.pro):null}catch(e){}
   if(!pro){const sd=cleanSide(L.side,L.club);if(sd)pro={form:sd.form,style:'',xi:(sd.xi||[]).map(p=>({key:'',name:p.name,fp:p.fp,pos:LINE(p.fp),r:p.r,t:tierOf(p.r),st:(p.st||[]).map(v=>Math.round(v)),no:p.no,g:0,m:0})),bench:[]}}
   return {pro,club:L.club||f.name,coach:L.coach||'',logo:+L.logo||0}}
- if(f.name){const sd=aiSide(f.name);return {pro:{form:sd.form,style:'Balans',xi:sd.xi.map(p=>({key:'',name:p.name,fp:p.fp,pos:LINE(p.fp),r:p.r,t:tierOf(p.r),st:(p.st||[]).map(v=>Math.round(v)),no:p.no,g:0,m:0})),bench:[]},club:f.name,coach:f.name,logo:hashStr(f.name)%CL.length,ai:true}}
+ if(f.name){const sd=aiSide(f.name,aiLvlOf(f.name)||0);return {pro:{form:sd.form,style:'Balans',xi:sd.xi.map(p=>({key:'',name:p.name,fp:p.fp,pos:LINE(p.fp),r:p.r,t:tierOf(p.r),st:(p.st||[]).map(v=>Math.round(v)),no:p.no,g:0,m:0})),bench:[]},club:f.name,coach:f.name,logo:hashStr(f.name)%CL.length,ai:true}}
  return {pro:null,club:'Onbekend',coach:'',logo:0}}
 function openProf(ref){if(!ref)return;const f=profFind(ref),tm=profTeam(f),st=profStats(f),pro=tm.pro;
  let ov=$('profOv');if(!ov){ov=document.createElement('div');ov.id='profOv';ov.className='prof';document.body.appendChild(ov);
