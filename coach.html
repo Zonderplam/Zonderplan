@@ -2003,7 +2003,7 @@ function cleanSide(raw,name){let o;try{o=typeof raw==='string'?JSON.parse(raw):r
   xi.push({id:Number.isInteger(p.id)?p.id:null,name:String(p.name||'Speler').slice(0,28),short:String(p.short||p.name||'').slice(0,18),no:Math.max(0,Math.min(99,Math.round(+p.no)||0)),fp:p.fp,st:p.st.map(v=>Math.max(20,Math.min(99,Math.round(+v)||20))),r:Math.max(30,Math.min(99,Math.round(+p.r)||50))})}
  return {name:String(name||o.name||'Club').slice(0,24),form:o.form,sty:[-1,0,1].includes(o.sty)?o.sty:0,xi}}
 const olLogo=v=>Number.isInteger(v)&&v>=0&&v<CL.length;
-const FIXT=Date.UTC(2026,11,5,21,0);const bogus=md=>!!(md&&md.cid&&!(+md.sv>=4)&&+md.T>FIXT);
+const FIXT=Date.UTC(2026,11,5,21,0);const bogus=md=>!!(md&&md.cid&&((!(+md.sv>=4)&&+md.T>FIXT)||(md.car&&!md.sp&&!md.lk&&+md.T>Date.now()&&!(OL.results&&OL.results.has(md.id)))));
 function olOk(md){return md&&md.id&&!bogus(md)&&!(md.cid&&!(md.sv>=3)&&!md.lk&&!OL.results.has(md.id)&&!(+md.T<Date.now()))&&!(md.cid&&window.ZP&&!String(md.cid).startsWith('coach2_')&&!String(md.cid).startsWith('car'))&&olLogo(md.hl)&&olLogo(md.al)&&Number.isFinite(+md.T)&&Number.isFinite(+md.seed)&&!OL.bad.has(md.id)}
 function olSides(md){if(!olOk(md))return null;const a=cleanSide(md.sh,md.hn),b=cleanSide(md.sa,md.an);if(!a||!b)return null;
  const k0=kitFor(md.hl),k1=kitFor(md.al,k0);k0.gk=gkKit(k0.c1,k1.c1);k1.gk=gkKit(k0.c1,k1.c1,k0.gk);return [Object.assign(a,k0),Object.assign(b,k1)]}
@@ -2281,7 +2281,7 @@ async function cEnsure(L,k){if(!MK.db)return;OL.ctry=OL.ctry||{};const key=L.id+
   if(r<0){await ref.set({k,by:MK.uid,ts:now,n:0,cid:L.id,done:true});return}
   const gs=R[r].games.filter(g=>g.a&&g.b&&!sc[g.key]&&!used.has(g.key)).sort(()=>Math.random()-.5),TT=cSpread(k,gs.length);let n=0;
   for(const g of gs){const h=compSideL(g.a,L),w=compSideL(g.b,L),T=TT[n];
-   await MK.db.doc('matches/c'+L.id+'_'+k+'_'+n).set({k,T,h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key+L.id))>>>0,cid:L.id,ck:g.key,zh:g.a,za:g.b,rd:r+1,sv:5,car:1});n++}
+   await MK.db.doc('matches/c'+L.id+'_'+k+'_'+n).set({k,T,h:h.uid,a:w.uid,hn:h.club,an:w.club,hl:h.logo,al:w.logo,hc:h.coach,ac:w.coach,sh:h.side,sa:w.side,seed:(k*7919+n*104729+hashStr(g.key+L.id))>>>0,cid:L.id,ck:g.key,zh:g.a,za:g.b,rd:r+1,sv:5,car:1,sp:1});n++}
   await ref.set({k,by:MK.uid,ts:now,n,cid:L.id,round:r+1})}catch(e){console.warn('carrière',e)}}
 function careerTick(){if(!MK.db||!OL.lgr||!OL.lr||!OL.mr||!OL.rr||!window.ZP||!ZP.ready)return;const S=cSeason(),now=Date.now();
  if(!S){cCreateSeason(1,null);return}
