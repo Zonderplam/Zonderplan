@@ -695,7 +695,7 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
   <button class="btn y" data-fr style="width:100%;margin-bottom:14px">Oefenpotje tegen een vriend</button>
   <div class="card"><b>Wedstrijden</b><div id="olMatches"></div></div>
   <div class="card"><b>Online ranglijst</b><div id="olTable"></div></div>
-  <div class="card"><b>Topscorers</b><p class="note" style="margin:4px 0 8px">Doelpunten in online wedstrijden. Tik op een speler voor zijn club.</p><div id="olScorers"></div></div>
+  <div class="card"><b id="olScHd">Topscorers</b><p class="note" style="margin:4px 0 8px">Doelpunten in de online competitie van dit seizoen; elk nieuw seizoen begint de lijst opnieuw. Tik op een speler voor zijn club.</p><div id="olScorers"></div></div>
   <div class="card"><b>Top teamkracht</b><p class="note" style="margin:4px 0 8px">Teamkracht van elke coach, met chemie erbij. Tik op een club voor zijn team.</p><div id="olPower"></div></div>
  </section>
 
@@ -864,6 +864,9 @@ function pkey(n){return String(n||"").trim().toLowerCase()}
   try{let pid=null;const em=(u.email||'').toLowerCase();
    if(em){try{const e=await fdb.collection('emails').doc(em).get();if(e.exists)pid=e.data().pid}catch(x){}}
    if(!pid){const p=await fdb.collection('players').doc(u.uid).get();if(p.exists)pid=u.uid}
+   if(!pid){const nm=String(store.get('cc-coach')||u.displayName||(em.split('@')[0])||'').trim().slice(0,24);
+    if(nm){const ps=await fdb.collection('players').get();const taken=ps.docs.some(d=>String((d.data()||{}).name||'').trim().toLowerCase()===nm.toLowerCase());
+     if(!taken){await fdb.collection('players').doc(u.uid).set({name:nm,photo:'',owner:u.uid,created:Date.now()});if(em){try{await fdb.collection('emails').doc(em).set({pid:u.uid})}catch(x){}}pid=u.uid}}}
    if(pid){const p=await fdb.collection('players').doc(pid).get();if(p.exists&&p.data().name)ZP.me={pid,name:p.data().name}}}catch(e){console.warn(e)}
   if(!(ZP.me&&!store.get('cc-club')))meDone();
   // 3. Zonderplan-speler zonder team: automatisch een team met zijn naam
@@ -2072,7 +2075,7 @@ function compRepair(c){if(!OL.mr||!OL.rr||!ZP.dropScores)return;const sc=c.score
  const key=c.id+':'+bad.join(',');if(bad.length&&OL.repaired!==key){OL.repaired=key;ZP.dropScores(c.id,bad)}}
 function compSync(){const c=window.ZP&&ZP.comp;if(!c)return;const sc=c.scores||{};
  compRepair(c);OL.results.forEach(r=>{const md=OL.matches.get(r.m);if(md&&olOk(md)&&md.cid===c.id&&md.ck&&!sc[md.ck])ZP.setScore(c.id,md.ck,+r.gh||0,+r.ga||0)})}
-window.addEventListener('zpcomp',()=>{olTick();if(CUR==='online')renderOnline()});
+window.addEventListener('zpcomp',()=>{olTick();try{pubLineup()}catch(e){}if(CUR==='online')renderOnline()});
 const onDone=()=>{try{return JSON.parse(store.get('cc-onDone')||'[]')}catch(e){return[]}};
 function olTick(){if(!MK.db||!SQ||!hasTeam())return;try{careerTick()}catch(e){console.warn(e)}const k=slotOf(Date.now()),comp=window.ZP&&ZP.comp;
  olLockTick();olRedoTick();if(comp){if(OL.lr&&OL.mr&&OL.rr&&![...OL.matches.values()].some(m=>m.k===k+1&&m.cid===comp.id&&m.sv>=3&&olOk(m)))olEnsureComp(k+1,comp);compSync()}
@@ -2089,7 +2092,7 @@ async function olFinish(md,r){if(md&&md.fr){r.earn=0;return}
  if(MK.db&&!OL.results.has(md.id)){OL.results.set(md.id,{m:md.id,k:md.k,gh:r.gh,ga:r.ga,v:md.lk?2:0});try{const ref=MK.db.doc('results/'+md.id),sn=await ref.get();if(!sn.exists)await ref.set({m:md.id,k:md.k,gh:r.gh,ga:r.ga,by:MK.uid,ts:Date.now(),v:md.lk?2:0})}catch(e){}}
  if(md.cid&&md.ck&&window.ZP&&ZP.setScore)ZP.setScore(md.cid,md.ck,+r.gh||0,+r.ga||0);
  if(r.me>=0&&!onDone().includes(md.id)){const mg=r.me===0?r.gh:r.ga,og=r.me===0?r.ga:r.gh,earn=(mg>og?400:mg===og?200:100)+mg*50,opp=r.me===0?md.an:md.hn;
-  applyStats(r.played,r.acc,'on');setCoins(coins()+earn,true);const l=onDone();l.push(md.id);store.set('cc-onDone',JSON.stringify(l.slice(-80)));
+  applyStats(r.played,r.acc,'on');olSeasonStats(md,r);setCoins(coins()+earn,true);const l=onDone();l.push(md.id);store.set('cc-onDone',JSON.stringify(l.slice(-80)));
   store.set('cc-olmsg',`${mg>og?'Gewonnen':mg<og?'Verloren':'Gelijkspel'} tegen ${opp}: ${mg} – ${og}. Je verdiende ${earn} munten.`);r.earn=earn}
  renderOnline()}
 async function olSettle(){if(OL.scan)return;const now=Date.now();
@@ -2117,13 +2120,15 @@ function renderPower(){const el=$('olPower');if(!el)return;const rows=[];const s
   const li=(r,i)=>`<div class="pwr${r.me?' me':''}" data-prof="${esc(r.me?(window.ZP&&ZP.me&&ZP.me.name)||('u:'+r.u):(r.zp||('u:'+r.u)))}"><b class="pwn">${i+1}</b><span class="tiny">${crest(r.logo)}</span><span>${esc(r.club)}</span><b class="pwt">${r.tot}</b>${r.ch?`<small class="pwc">${r.ch>0?'+':'−'}${Math.abs(r.ch)}</small>`:'<small class="pwc"></small>'}</div>`;
   hp.innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><b style="font-size:18px">🏆 Top teamkracht</b><button class="btn" data-go="online" style="margin-left:auto;min-height:36px;padding:0 12px">Alles</button></div><div class="plist">${top.map(li).join('')}${mi>=5?`<div class="note" style="text-align:center;margin:2px 0">…</div>`+li(rows[mi],mi):''}</div>`}
  el.innerHTML=rows.length?`<div class="plist">${rows.slice(0,30).map((r,i)=>`<div class="pwr${r.me?' me':''}" data-prof="${esc(r.me?(window.ZP&&ZP.me&&ZP.me.name)||('u:'+r.u):(r.zp||('u:'+r.u)))}"><b class="pwn">${i+1}</b><span class="tiny">${crest(r.logo)}</span><span>${esc(r.club)}${r.coach?` <small style="color:var(--muted)">· ${esc(r.coach)}</small>`:''}</span><b class="pwt">${r.tot}</b>${r.ch?`<small class="pwc">${r.ch>0?'+':'−'}${Math.abs(r.ch)}</small>`:'<small class="pwc"></small>'}</div>`).join('')}</div>`:'<p class="note">Nog geen teams.</p>'}
-function renderScorers(){const el=$('olScorers');if(!el)return;const out=[],seenK=new Set(),seen=new Set(),pk=l=>l.zp?'z:'+zkey(l.zp):'c:'+zkey(l.club)+'|'+zkey(l.coach);
- const addTeam=(pro,club,logo,ref,me)=>{if(!pro)return;[...(pro.xi||[]),...(pro.bench||[])].forEach(p=>{if(p&&+p.g>0)out.push({n:p.name,key:p.key||'',fp:p.fp,g:+p.g,m:+p.m||0,club,logo,ref,me})})};
+const olSid=()=>{const c=window.ZP&&(ZP.comp||ZP.last);return c?String(c.id):''};
+function olSeasonStats(md,r){if(!md||!String(md.cid||'').startsWith('coach2_'))return;r.played.forEach(id=>{const p=P(id);if(!p)return;const ss=p.ss||(p.ss={});if(!ss.os||ss.os.sid!==md.cid)ss.os={sid:md.cid,m:0,g:0};const e=r.acc[id]||{};ss.os.m++;ss.os.g+=+e.g||0});saveSQ()}
+function renderScorers(){const el=$('olScorers');if(!el)return;const SID=olSid(),hd=$('olScHd');if(hd)hd.textContent='Topscorers'+(SID.match(/_s(\d+)$/)?' · seizoen '+SID.match(/_s(\d+)$/)[1]:'');const out=[],seenK=new Set(),seen=new Set(),pk=l=>l.zp?'z:'+zkey(l.zp):'c:'+zkey(l.club)+'|'+zkey(l.coach);
+ const addTeam=(pro,club,logo,ref,me)=>{if(!pro)return;if(!SID||pro.sid!==SID)return;[...(pro.xi||[]),...(pro.bench||[])].forEach(p=>{if(p&&+p.sg>0)out.push({n:p.name,key:p.key||'',fp:p.fp,g:+p.sg,m:+p.sm||0,club,logo,ref,me})})};
  if(SQ&&hasTeam()){addTeam(proOf(),myName(),logoSel(),(window.ZP&&ZP.me&&ZP.me.name)||('u:'+MK.uid),true);seen.add(MK.uid);seenK.add(pk({zp:(window.ZP&&ZP.me&&ZP.me.name)||'',club:myName(),coach:coach()}));seenK.add(pk({club:myName(),coach:coach()}))}
  [...OL.lineups.values()].filter(l=>l&&l.uid&&!seen.has(l.uid)&&l.pro).sort((a,b)=>(+b.ts||0)-(+a.ts||0)).forEach(l=>{const k1=pk(l),k2=pk({club:l.club,coach:l.coach});if(seenK.has(k1)||seenK.has(k2))return;seenK.add(k1);seenK.add(k2);seen.add(l.uid);
   let pro=null;try{pro=JSON.parse(l.pro)}catch(e){}addTeam(pro,l.club,+l.logo||0,l.zp||('u:'+l.uid),false)});
  out.sort((a,b)=>b.g-a.g||a.m-b.m||String(a.n).localeCompare(String(b.n),'nl'));
- el.innerHTML=out.length?`<div class="plist">${out.slice(0,20).map((r,i)=>`<div class="tsr${r.me?' me':''}" data-prof="${esc(r.ref)}"><b class="pwn">${i+1}</b><i class="tsph" style="background-image:url('${r.key&&window.CCIMG&&CCIMG[r.key]?CCIMG[r.key]:SIL}')"></i><span class="tsn"><b>${esc(r.n)}</b><small><span class="tiny">${crest(r.logo)}</span>${esc(r.club)} · ${esc(r.fp||'')}</small></span><b class="tsg">${r.g}<small>${r.g===1?'goal':'goals'}</small></b></div>`).join('')}</div>`:'<p class="note">Nog niemand heeft online gescoord.</p>'}
+ el.innerHTML=out.length?`<div class="plist">${out.slice(0,20).map((r,i)=>`<div class="tsr${r.me?' me':''}" data-prof="${esc(r.ref)}"><b class="pwn">${i+1}</b><i class="tsph" style="background-image:url('${r.key&&window.CCIMG&&CCIMG[r.key]?CCIMG[r.key]:SIL}')"></i><span class="tsn"><b>${esc(r.n)}</b><small><span class="tiny">${crest(r.logo)}</span>${esc(r.club)} · ${esc(r.fp||'')}</small></span><b class="tsg">${r.g}<small>${r.g===1?'goal':'goals'}</small></b></div>`).join('')}</div>`:'<p class="note">Nog niemand heeft dit seizoen gescoord.</p>'}
 function renderOnline(){renderPower();renderScorers();if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
  const off=!MK.db,zc=window.ZP&&ZP.comp,zp=zc&&compProg(zc);
  if(zc){$('olInfo').innerHTML=`<b style="font-size:18px">${esc(zc.name||'Online competitie')}</b>
@@ -2263,6 +2268,19 @@ const cMeName=()=>(window.ZP&&ZP.me&&ZP.me.name)||(hasTeam()?coach():'');
 function cLineupNames(){const now=Date.now(),grp=new Map();OL.lineups.forEach(l=>{if(!l||!l.uid||!olLogo(l.logo)||(+l.ts||0)<now-30*864e5)return;const k=zkey(l.club||l.coach);if(!k)return;const g=grp.get(k)||[];g.push(l);grp.set(k,g)});
  const out=[];grp.forEach(g=>{const z=g.find(l=>l.zp),n=String(z?z.zp:(g.sort((a,b)=>(+b.ts||0)-(+a.ts||0))[0].coach||g[0].club)||'').trim();if(n&&!out.some(x=>zkey(x)===zkey(n)))out.push(n)});return out}
 function cWanted(){if(!OL.zpN)return null;const seen=new Set(),all=[];[...OL.zpN,...cLineupNames()].forEach(n=>{if(!seen.has(zkey(n))){seen.add(zkey(n));all.push(n)}});return all}
+// welke club hoort bij een naam (via de opstellingen)
+function cClubOf(n){const k=zkey(n);if(!k)return '';const l=[...OL.lineups.values()].filter(l=>l&&(zkey(l.zp)===k||zkey(l.coach)===k||zkey(l.club)===k)).sort((a,b)=>(+b.ts||0)-(+a.ts||0))[0];return l?zkey(l.club||l.coach):''}
+// nieuwe speler tijdens een lopend seizoen: neemt de plek over van een computerclub uit de middenmoot van de Tweede divisie
+async function cJoin(S,names){if(!MK.db||OL.cbusy||OL.jbusy)return;OL.jbusy=true;
+ try{const ref=MK.db.doc('leagues/car'+S+'_D2');const a=await ref.acquire({holder:MK.uid,ttlMs:20000});if(!a.acquired)return;
+  const sn=await ref.get();if(!sn.exists)return;const d=Object.assign({id:'car'+S+'_D2'},sn.data());
+  const inL=new Set(OL.leagues.filter(l=>l.season===S&&l.div!=='D2').flatMap(l=>(l.players||[]).map(zkey)));(d.players||[]).forEach(p=>inL.add(zkey(p)));
+  const n=names.find(x=>!inL.has(zkey(x)));if(!n)return;
+  const ai=(d.ai||[]).filter(x=>(d.teams||[]).includes(x));if(!ai.length)return;
+  const rows=compStand(d).filter(r=>ai.some(x=>zkey(x)===zkey(r.z)));const pick=rows.length?rows[Math.floor(rows.length/2)].z:ai[0];
+  const old=ai.find(x=>zkey(x)===zkey(pick))||ai[0],teams=d.teams.map(t=>t===old?n:t);
+  await ref.update({teams,players:[...(d.players||[]),n],ai:(d.ai||[]).filter(x=>x!==old)})}
+ catch(e){console.warn('meedoen',e)}finally{OL.jbusy=false}}
 function cMine(){const me=zkey(cMeName()),S=cSeason();return me?OL.leagues.find(l=>l.season===S&&(l.players||[]).some(p=>zkey(p)===me)):null}
 // eindstand -> wie gaat waarheen
 function cMoves(L){const T=compStand(L),pl=new Set((L.players||[]).map(zkey)),out={};T.forEach((r,i)=>{const z=zkey(r.z);if(!pl.has(z))return;const pos=i+1,n=T.length;let to=L.div;
@@ -2297,6 +2315,10 @@ function careerTick(){if(!MK.db||!OL.lgr||!OL.lr||!OL.mr||!OL.rr||!window.ZP||!Z
  // nog niets gespeeld en er is iemand bij gekomen? seizoen opnieuw indelen
  if((!OL.zpAt||now-OL.zpAt>120000)&&ZP.allNames){OL.zpAt=now;ZP.allNames().then(n=>{OL.zpN=n})}
  if(!cur.some(l=>Object.keys(l.scores||{}).length)&&cWanted()){const want=cWanted(),wk=new Set(want.map(zkey)),inL=new Set(cur.flatMap(l=>(l.players||[]).map(zkey))),miss=want.filter(n=>!inL.has(zkey(n))),extra=[...inL].filter(k=>!wk.has(k));if((miss.length||extra.length)&&!OL.cbusy&&(!OL.rbAt||now-OL.rbAt>60000)){OL.rbAt=now;cCreateSeason(S,OL.leagues.filter(l=>l.season===S-1),true);return}}
+ // tijdens het seizoen iemand nieuw (nieuwe speler op Zonderplan of nieuwe coach)? die doet direct mee
+ {const W=cWanted();if(W&&cur.length&&!OL.cbusy){const mem=cur.flatMap(l=>l.players||[]),inL=new Set(mem.map(zkey)),mc=new Set(mem.map(cClubOf).filter(Boolean));
+  const miss=W.filter(n=>!inL.has(zkey(n))&&!(cClubOf(n)&&mc.has(cClubOf(n))));
+  if(miss.length&&cur.some(l=>Object.keys(l.scores||{}).length)&&(!OL.jAt||now-OL.jAt>45000)){OL.jAt=now;cJoin(S,miss)}}}
  const k=cSlotOf(now);
  cur.forEach(L=>{if(cDone(L))return;const sc=L.scores||{};
   OL.results.forEach(r=>{const md=OL.matches.get(r.m);if(md&&olOk(md)&&md.cid===L.id&&md.ck&&!sc[md.ck])ZP.setScore(L.id,md.ck,+r.gh||0,+r.ga||0)});
@@ -2337,8 +2359,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cdiv]');if
 function noProf(){['mHomeName','mAwayName'].forEach(i=>{const e=$(i);if(e)delete e.dataset.prof})}
 
 /* ===== profiel van een coach: tik op een naam (stand, wedstrijden, live) ===== */
-function proOf(){const mk=id=>{const p=P(id);if(!p)return null;const on=(p.ss&&p.ss.on)||{};return {key:p.key||'',name:p.name,nat:p.nat||'',fp:p.fp,pos:p.pos,r:p.r,t:p.t,st:p.st,no:p.no,g:on.g||0,m:on.m||0}};
- return {form:SQ.form,style:SQ.style,chem:chemBonus(),xi:SQ.xi.map(mk).filter(Boolean),bench:(SQ.bench||[]).map(mk).filter(Boolean)}}
+function proOf(){const mk=id=>{const p=P(id);if(!p)return null;const on=(p.ss&&p.ss.on)||{},os=(p.ss&&p.ss.os&&p.ss.os.sid===olSid())?p.ss.os:{};return {key:p.key||'',name:p.name,nat:p.nat||'',fp:p.fp,pos:p.pos,r:p.r,t:p.t,st:p.st,no:p.no,g:on.g||0,m:on.m||0,sg:os.g||0,sm:os.m||0}};
+ return {sid:olSid(),form:SQ.form,style:SQ.style,chem:chemBonus(),xi:SQ.xi.map(mk).filter(Boolean),bench:(SQ.bench||[]).map(mk).filter(Boolean)}}
 function profFind(ref){const s=String(ref||''),zc=window.ZP&&ZP.comp,me=window.ZP&&ZP.me&&ZP.me.name;
  let uid=s.startsWith('u:')?s.slice(2):'',name=s.startsWith('u:')?'':s;
  const all=[...OL.lineups.values()].filter(l=>l&&l.uid),byTs=(a,b)=>(+b.ts||0)-(+a.ts||0);
