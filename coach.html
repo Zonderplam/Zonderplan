@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-zfx="coach">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -505,7 +505,21 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .tick{position:absolute;left:8px;right:8px;bottom:10px;display:flex;justify-content:center;pointer-events:none}
 .tick span{background:rgba(6,26,14,.86);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
 .tick span.on{opacity:1;transform:none}
+:root{--zfx-b:96px}.inmatch .zfx-btn,.inmatch .zfx-pan{display:none}
 .mctl{display:flex;gap:6px;align-items:center}
+.pad{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none;display:block}
+.pad.hide{display:none}
+#pinfo{position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(7,11,26,.72);border:1px solid rgba(255,197,61,.45);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;backdrop-filter:blur(4px)}
+#pinfo:empty{display:none}#pinfo b{color:var(--light)}#pinfo span{opacity:.8;margin-left:4px;font-size:11px}
+.joy{position:absolute;left:10px;bottom:10px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.28);pointer-events:auto;touch-action:none;display:grid;place-items:center;transition:border-color .15s}
+.joy.act{border-color:rgba(255,197,61,.8)}
+.joy i{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c9d2ff 60%,#8d98d8);box-shadow:0 4px 12px rgba(0,0,0,.45);will-change:transform}
+.pbs{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:auto auto;gap:10px;align-items:end;pointer-events:auto}
+.pb{width:74px;height:74px;border-radius:50%;border:0;font:800 12.5px/1 inherit;letter-spacing:.04em;color:#1a1200;touch-action:none;box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 -4px 0 rgba(0,0,0,.18);transition:transform .08s}
+.pb.ps{width:62px;height:62px;background:radial-gradient(circle at 35% 30%,#bff0ff,#4cc9f0);color:#03202b}
+.pb.sh{background:radial-gradient(circle at 35% 30%,#ffe8a6,#ffc53d)}
+.pb.hit{transform:scale(.88)}
+#ctlTg{opacity:.55}#ctlTg.on{opacity:1}
 .mctl .opt{min-width:46px}
 .mst{display:grid;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
 .sr{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;font-size:14px;text-align:center}
@@ -567,6 +581,44 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
 .tn2{display:inline-flex;align-items:center;gap:6px;max-width:150px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tn2 .tiny{width:18px;height:18px;flex:none}
 .cPl{font-style:normal;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:4px;background:var(--light);color:var(--lightink)}
 .zpnext{border-color:var(--light);box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 0 1px rgba(255,197,61,.15)}
+</style>
+<style id="theme2">
+/* ===== Thema "Fel" voor Coachcarrière: vrolijke felle kleuren ===== */
+html{background:#1b0f6b!important;min-height:100%}
+:root{--grass:#2a15a8;--grass2:#3421ad;--deep:#1b0f6b;--chalk:#ffffff;--light:#ffd43b;--lightink:#2b1a00;--acc2:#2de2e6;--panel:rgba(255,255,255,.12);--line:rgba(255,255,255,.2);--muted:rgba(240,236,255,.82)}
+html,body{background:#1b0f6b}
+#scr{background:radial-gradient(60% 35% at 0% 0%,rgba(255,79,163,.55),transparent 60%),radial-gradient(55% 35% at 100% 8%,rgba(0,212,255,.45),transparent 60%),radial-gradient(70% 40% at 50% 100%,rgba(255,180,0,.22),transparent 60%),linear-gradient(180deg,#3d22d9 0%,#2a15a8 45%,#1b0f6b 100%)!important}
+.card{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:20px!important;box-shadow:0 10px 26px rgba(10,4,60,.3)!important}
+/* menu: elke knop een eigen felle kleur */
+.menu>.big,.menu>.row2>.big{border:0!important;border-radius:20px!important;color:#fff!important;box-shadow:0 6px 0 rgba(0,0,0,.18),0 12px 22px rgba(10,4,60,.3)!important;transition:transform .12s!important}
+.menu>.big:active,.menu>.row2>.big:active{transform:translateY(3px)}
+.menu>.big small,.menu>.row2>.big small{color:rgba(255,255,255,.9)!important}
+.menu .big .ic{background:rgba(255,255,255,.25)!important;color:#fff!important}
+.menu>.big .badge{background:#fff!important;color:#2a15a8!important}
+#makeTeam{background:linear-gradient(135deg,#ffb020,#ff6a00)!important}
+#carBtn{background:linear-gradient(135deg,#ff5fa8,#e2187a)!important}
+.menu [data-go=online]{background:linear-gradient(135deg,#2de2e6,#1565ff)!important}
+#oefBtn{background:linear-gradient(150deg,#2ee67f,#0bb35a)!important}
+#frBtn{background:linear-gradient(150deg,#3ba7ff,#1565ff)!important}
+#mktBtn{background:linear-gradient(150deg,#b56bff,#7a3cff)!important}
+#packBtn{background:linear-gradient(150deg,#ffe14d,#ffb800)!important;color:#3a2600!important}
+#packBtn small{color:rgba(58,38,0,.85)!important}#packBtn .ic{color:#3a2600!important}
+.menu [data-go=opstelling]{background:linear-gradient(150deg,#ff6161,#e02424)!important}
+.menu .row2 [data-go=club],.menu>[data-go=club]:not(#makeTeam){background:linear-gradient(150deg,#2de2e6,#0aa5c2)!important}
+.menu [data-go=stand]{background:linear-gradient(150deg,#8b9bff,#4d5bff)!important}
+/* knoppen en tabs */
+.btn.y,.btn.gold{background:linear-gradient(135deg,#ffe14d,#ffb800)!important;color:#3a2600!important;border:0!important;box-shadow:0 5px 0 rgba(120,70,0,.35)!important}
+.nav{background:rgba(35,18,140,.92)!important;border-color:rgba(255,255,255,.2)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tab.on{background:linear-gradient(135deg,#ffe14d,#ffb800)!important;color:#3a2600!important}
+.zpnext{background:linear-gradient(135deg,#ff4fa3,#7a3cff)!important;border:0!important;box-shadow:0 6px 0 rgba(0,0,0,.18),0 12px 26px rgba(122,60,255,.35)!important}
+.zpnext *{color:#fff}
+.olprog i{background:linear-gradient(90deg,#2ee67f,#ffd43b,#ff6a00)!important}
+.opt.on{background:#ffd43b!important;color:#3a2600!important;border-color:#ffd43b!important}
+.chip{background:rgba(255,255,255,.14)!important;border-color:rgba(255,255,255,.22)!important}
+.cTbl tr.me td{background:rgba(255,212,59,.2)!important}.cTbl tr.me td:first-child{outline-color:#ffd43b!important}
+.pb.sh{background:radial-gradient(circle at 35% 30%,#ffe8a6,#ffb800)!important;color:#3a2600!important}
+.pb.ps{background:radial-gradient(circle at 35% 30%,#bff0ff,#2de2e6)!important}
+#packBtn b,#packBtn small{color:#3a2600!important}
 </style>
 </head>
 <body>
@@ -634,8 +686,8 @@ tr[data-opp]{cursor:pointer}tr[data-opp]:hover td{background:rgba(255,255,255,.0
    <div class="mt r"><div class="mini" id="mAwayLogo"></div><b id="mAwayName"></b></div>
   </div>
   <div class="mprog" aria-hidden="true"><i id="mProg"></i></div>
-  <div class="pwrap" id="pwrap"><canvas id="cv" role="img" aria-label="De wedstrijd van boven gezien. Jouw team speelt naar boven."></canvas><div class="gban" id="gban" aria-live="polite"></div><div class="tick" id="tick" aria-live="polite"></div></div>
-  <div class="mctl" id="mctl"><button class="opt" id="pause">Pauze</button><button class="opt on" data-sp="1">1×</button><button class="opt" data-sp="2">2×</button><button class="opt" data-sp="4">4×</button><button class="opt" id="skip" style="margin-left:auto">Overslaan</button></div>
+  <div class="pwrap" id="pwrap"><canvas id="cv" role="img" aria-label="De wedstrijd van boven gezien. Jouw team speelt naar boven."></canvas><div class="pad hide" id="pad"><div class="pinfo" id="pinfo"></div><div class="joy" id="joy" aria-label="Joystick"><i id="joyK"></i></div><div class="pbs"><button class="pb sh" id="bShoot" type="button">SCHIET</button><button class="pb ps" id="bPassC" type="button">PASS</button></div></div><div class="gban" id="gban" aria-live="polite"></div><div class="tick" id="tick" aria-live="polite"></div></div>
+  <div class="mctl" id="mctl"><button class="opt" id="pause">Pauze</button><button class="opt" id="ctlTg" title="Zelf spelen met joystick">🎮</button><button class="opt" id="sndTg" title="Geluid aan/uit" onclick="this.textContent=window.ZFX&&ZFX.toggleAll()?'🔊':'🔇'">🔊</button><button class="opt on" data-sp="1">1×</button><button class="opt" data-sp="2">2×</button><button class="opt" data-sp="4">4×</button><button class="opt" id="skip" style="margin-left:auto">Overslaan</button></div>
   <div class="mst" id="mst"></div>
   <p class="note hide" id="liveNote" style="text-align:center;margin:8px 0 0"></p>
   <div id="half" class="card hide">
@@ -1165,14 +1217,14 @@ function openPack(pk){const cards=commitPack(pk,rollPack(pk)),rm=matchMedia('(pr
  ov.className='pov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',pk.name+' openen');
  ov.innerHTML=`<div class="pstage">${packArt(pk)}<p class="ptap">Tik op het pack om te openen</p></div>`;document.body.appendChild(ov);
  const packEl=ov.querySelector('.pack');let opened=false;
- const reveal=()=>{if(opened)return;opened=true;packEl.classList.add('shake');
+ const reveal=()=>{if(opened)return;opened=true;packEl.classList.add('shake');window.ZFX&&ZFX.sfx('pack');
   setTimeout(async()=>{ov.insertAdjacentHTML('beforeend','<i class="flash"></i>');SCN_SKIP=false;
    for(const c of cards.filter(c=>c.p.key).sort((a,b)=>a.p.r-b.p.r))await playScene(c.p);
    const best=cards[cards.length-1].p,walk=best.key&&(best.t==='leg'||best.t==='epi'||best.t==='icon');
    ov.querySelector('.pstage').innerHTML=`<p class="ptap" id="ptitle">${pk.name}</p><div class="prow${cards.length>3?' many':''}">${cards.map(c=>`<div class="flip"><div class="flip-in"><div class="face fbk"><div class="fc cbk"><div class="fin"><span class="pz">Z</span></div></div></div><div class="face ffr">${fcHTML(c.p)}</div></div><div class="plab ${c.dup?'dup':'new'}">${c.dup?'Dubbel: +'+c.dup+' munten':'Nieuw!'}</div></div>`).join('')}</div>
     <div class="pbtns hide"><button class="btn y" data-done>Naar je collectie</button><button class="btn" data-best>Zet je sterkste elf neer</button>${pk.price&&coins()>=pk.price?'<button class="btn" data-again>Nog een openen</button>':''}</div>`;
    const fl=[...ov.querySelectorAll('.flip')];
-   fl.forEach((f,i)=>setTimeout(()=>{if(walk&&i===fl.length-1){ov.classList.add('walk');$('ptitle').textContent=tierName(best)+'!'}f.classList.add('open')},rm?0:500+i*(walk&&i===fl.length-1?1300:750)));
+   fl.forEach((f,i)=>setTimeout(()=>{if(walk&&i===fl.length-1){ov.classList.add('walk');$('ptitle').textContent=tierName(best)+'!'}f.classList.add('open');window.ZFX&&ZFX.sfx(walk&&i===fl.length-1?'reveal':'flip',3);if(walk&&i===fl.length-1&&window.ZFX)setTimeout(()=>ZFX.confetti(),300)},rm?0:500+i*(walk&&i===fl.length-1?1300:750)));
    setTimeout(()=>ov.querySelector('.pbtns').classList.remove('hide'),rm?0:700+fl.length*750+(walk?900:0));
   },rm?0:900)};
  packEl.addEventListener('click',reveal);ov.querySelector('.ptap').addEventListener('click',reveal);
@@ -1380,10 +1432,10 @@ let CUR='home',OPP=1,cdT=0;
 function go(v){if(v!=='match'&&LVE){cancelAnimationFrame(loopId);LVE=null;if(M&&M.live)M=null;PITCH.setFlip(false)}
  if(v==='opp'&&!C)v='carriere';if((v==='carriere'||v==='online'||v==='stand'||v==='opstelling'||v==='packs')&&!hasTeam()){v='club';$('savemsg').textContent='Maak eerst je team, dan kun je spelen.'}
  if(v==='club')renderTeamHead();
- if(v==='online')$('onlineTeam').innerHTML=`<span class="mini" style="margin:0;flex:none">${crest(logoSel())}</span><div><b style="font-size:18px">${esc(myName())}</b><p>${SQ.form} · teamkracht ${krTxt()} · coach ${esc(coach())}. Dit is jouw selectie voor de online competitie.</p></div>`;if(typeof renderOnline==='function'){pubLineup();renderOnline()}
+ if(v==='online')$('onlineTeam').innerHTML=`<span class="mini" style="margin:0;flex:none">${crest(logoSel())}</span><div><b style="font-size:18px">${esc(myName())}</b><p>${SQ.form} · teamkracht ${krTxt()} · coach ${esc(coach())}. Dit is jouw selectie voor de online competitie.</p></div>`;
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===(v==='opp'||v==='match'?(M&&M.practice?'home':'carriere'):v==='oef'?'home':v==='markt'?'packs':v)));CUR=v;document.body.classList.toggle('inmatch',v==='match');
- if(v==='opp')renderOppView();if(v==='opstelling')renderOpstelling();if(v==='packs'){QS.on=false;QS.sel.clear();renderPacks()}if(v==='home')renderTop();if(v==='carriere')renderCareer();if(v==='oef')renderOef();if(v==='markt')renderMarkt();if(v==='stand')renderStand();$('scr').scrollTo({top:0})}
+ if(v==='opp')renderOppView();if(v==='opstelling')renderOpstelling();if(v==='packs'){QS.on=false;QS.sel.clear();renderPacks()}if(v==='home')renderTop();if(v==='carriere')renderCareer();if(v==='oef')renderOef();if(v==='markt')renderMarkt();if(v==='stand')renderStand();if((v==='online'||v==='home')&&typeof renderOnline==='function'){if(v==='online')pubLineup();renderOnline()}$('scr').scrollTo({top:0})}
 document.addEventListener('click',e=>{const o=e.target.closest('[data-opp]');if(o&&C){OPP=+o.dataset.opp;$('oppBack').dataset.go=CUR==='stand'?'stand':'carriere';go('opp');return}const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){const o=e.target.closest&&e.target.closest('tr[data-opp]');if(o)o.click()}});
 
@@ -1775,6 +1827,33 @@ function execRS(m,r,a){m.rs=null;m.mode='play';takeBall(m,a);const b=m.ball;b.x=
  forcedPass(m,a,{minD:4,maxD:r.type==='throw'?24:30})}
 
 /* ---------- stap ---------- */
+/* ---------- zelf besturen (alleen offline): joystick + pass/schiet ---------- */
+function ctlPick(m,t,ex){const b=m.ball;let bd=1e9,ba=null;for(const q of m.ag[t]){if(q===ex||q.pos==='K')continue;const d=hyp(q.x-b.x,q.y-b.y)/(q.maxSp/6);if(d<bd){bd=d;ba=q}}return ba}
+function ctlStep(m,dt){const c=m.ctl;if(!c||!c.on)return;const t=c.t,b=m.ball,ow=b.owner;
+ c.idle=(c.idle||0)+dt;if(c.jm>.15||c.req)c.idle=0;c.sw=Math.max(0,(c.sw||0)-dt);c.cool=Math.max(0,(c.cool||0)-dt);
+ let a=c.a&&m.ag[t].includes(c.a)?c.a:null;
+ if(ow&&ow.t===t)a=ow;
+ else if(b.fl&&b.fl.to&&b.fl.to.t===t&&b.fl.type!=='shot')a=b.fl.to;
+ else if(m.rs&&m.rs.t===t&&m.rs.taker&&m.rs.taker.t===t)a=m.rs.taker;
+ else if(!a||(c.sw<=0&&c.jm<.15)){const n=ctlPick(m,t,null);if(n&&(!a||hyp(a.x-b.x,a.y-b.y)>hyp(n.x-b.x,n.y-b.y)+3))a=n}
+ c.a=a;if(!a)return;c.has=!!(ow&&ow.t===t);
+ if(c.jm>.15&&!a.sl&&!(m.rs&&m.rs.taker===a)&&m.mode!=='goal'){const k=c.jm;a.tx=a.x+c.jx*9*k;a.ty=a.y+c.jy*9*k;if(k>.85)a.sprint=Math.max(a.sprint,.15)}
+ const req=c.req;c.req=null;if(!req||m.mode!=='play'||c.cool>0)return;c.cool=.25;
+ if(ow===a){
+  if(req==='shoot'){const [pr]=nearestOpp(m,a);let xg=xgOf(m,a,pr);
+   // betere schutters schieten zuiverder (extra bovenop de gewone kans)
+   xg=cl(xg*dpow(a.sho/70,.9),.005,.7);shoot(m,a,xg);a.dec=1;c.lastAct='shoot';return}
+  if(req==='pass'){const dir=c.jm>.15?[c.jx,c.jy]:[a.fx,a.fy];let best=null;
+   for(const q of m.ag[t]){if(q===a)continue;const dx=q.x-a.x,dy=q.y-a.y,d=hyp(dx,dy);if(d<3||d>55)continue;const cos=(dx*dir[0]+dy*dir[1])/d;if(cos<.2)continue;
+    let lane=10;for(const o of m.ag[1-t])lane=Math.min(lane,segD(o.x,o.y,a.x,a.y,q.x,q.y));const sc=cos*4+Math.min(lane,4)*.45-d*.025;if(!best||sc>best.sc)best={q,sc,d}}
+   if(!best){const n=bestPass(m,a,99,{minD:3,maxD:40});if(n){doPass(m,a,n);c.a=n.q;c.sw=.6}a.dec=1;return}
+   const q=best.q,lead=best.d/20;doPass(m,a,{q,type:best.d>32?'long':'ground',x:cl(q.x+q.vx*lead,1,W-1),y:cl(q.y+q.vy*lead,1,H-1),sc:0,off:false});c.a=q;c.sw=.6;c.lastAct='pass';return}}
+ else{
+  if(req==='pass'){const n=ctlPick(m,t,a);if(n){c.a=n;c.sw=1.4}return}
+  if(req==='shoot'&&ow&&ow.t!==t&&!a.sl&&(a.slcd||0)<=0&&a.stun<=0){const d=hyp(ow.x-a.x,ow.y-a.y);
+   if(d<7.5){const px=ow.x+ow.vx*.28,py=ow.y+ow.vy*.28,dd=hyp(px-a.x,py-a.y)||1;a.sl={t:0,T:.58,ux:(px-a.x)/dd,uy:(py-a.y)/dd,v:11+a.pac*.03,done:0};a.slcd=2.5;a.cd=.6;a.fx=a.sl.ux;a.fy=a.sl.uy;fx(m,{k:'dust',x:a.x,y:a.y,life:.9})}
+   else a.sprint=Math.max(a.sprint,.8)}}}
+
 function step(m,dt){if(m.mode==='break')return;_s=m.sd;step0(m,dt);m.sd=_s}
 function step0(m,dt){
  if(m.mode==='break')return;const b=m.ball;
@@ -1782,8 +1861,8 @@ function step0(m,dt){
  if(m.mode==='goal'){m.cel-=dt;celeb(m,dt);if(m.cel<=0)kickoff(m,m.conc);return}
  m.clock+=dt*(m.mode==='play'?1:.25)/SPM;
  if(m.clock>=m.limit&&!(b.fl&&b.fl.type==='shot')){m.mode='break';m.clock=m.limit;ev(m,m.half===1?'half':'full','');return}
- lines(m,dt);targets(m);
- const ow=b.owner;if(ow&&m.mode==='play'){ow.dec-=dt;if(ow.dec<=0)decide(m,ow)}
+ lines(m,dt);targets(m);if(m.ctl&&m.ctl.on)ctlStep(m,dt);
+ const ow=b.owner;if(ow&&m.mode==='play'){ow.dec-=dt;if(ow.dec<=0&&!(m.ctl&&m.ctl.on&&m.ctl.a===ow&&m.ctl.idle<1.8))decide(m,ow)}
  for(const t of[0,1])for(const a of m.ag[t])move(m,a,dt);
  if(m.mode==='dead'&&m.rs)runRS(m,dt);
  ballStep(m,dt);
@@ -1830,6 +1909,7 @@ function draw(m,opt){opt=opt||{};if(!w)resize();if(!bg){const f0=FL;FL=false;mak
  // spelers (achter naar voren sorteren op y)
  const all=[...m.ag[0],...m.ag[1]].sort((a,b)=>FL?b.y-a.y:a.y-b.y),r=1.75*S,k=m.sides;
  for(const a of all){const x=px(a.x),y=py(a.y),kit=a.pos==='K'?k[a.t].gk:k[a.t].c1;
+  if(m.ctl&&m.ctl.on&&m.ctl.a===a){const tt=performance.now()/1000,pu=.55+.45*Math.sin(tt*7);ctx.save();ctx.strokeStyle='#ffc53d';ctx.lineWidth=Math.max(2,.42*S);ctx.globalAlpha=.95;ctx.beginPath();ctx.ellipse(x,y+r*.5,r*1.85,r*1.1,0,0,7);ctx.stroke();ctx.globalAlpha=pu;ctx.fillStyle='#ffc53d';ctx.beginPath();ctx.moveTo(x,y-r*2.5);ctx.lineTo(x-r*.75,y-r*3.6);ctx.lineTo(x+r*.75,y-r*3.6);ctx.closePath();ctx.fill();ctx.restore()}
   if(a.sl){const L=Math.min(6,a.sl.t*a.sl.v*.9+1.5)*S,gx=ctx.createLinearGradient(x,y,x-DX(a)*L,y-DY(a)*L);gx.addColorStop(0,'rgba(255,255,255,.85)');gx.addColorStop(1,'rgba(255,255,255,0)');ctx.strokeStyle=gx;ctx.lineWidth=r*1.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-DX(a)*L,y-DY(a)*L);ctx.stroke()}
   ctx.fillStyle='rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(x+.25*S,y+.5*S,r*1.02,r*.85,0,0,7);ctx.fill();
   if(b.owner===a){const pu=.5+.5*Math.sin(t/180);ctx.strokeStyle=`rgba(255,210,63,${.55+.4*pu})`;ctx.lineWidth=.45*S;ctx.beginPath();ctx.arc(x,y,r+.7*S+pu*.3*S,0,7);ctx.stroke()}
@@ -1886,9 +1966,9 @@ function startMatch(pair,online){PITCH.setFlip(false);$('liveNote').classList.ad
  $('mHomeLogo').innerHTML=crest(tlogo(h));$('mAwayLogo').innerHTML=crest(tlogo(a));
  noProf();$('mHomeName').innerHTML=kitDot(sd[L].c1,tname(h));$('mAwayName').innerHTML=kitDot(sd[1-L].c1,tname(a));
  $('feed').innerHTML='';$('half').classList.add('hide');$('ft').classList.add('hide');$('mctl').classList.remove('hide');$('gban').classList.remove('on');$('tick').innerHTML='';
- paused=false;$('pause').textContent='Pauze';acc=0;lastTs=0;lastSt='';go('match');
+ paused=false;$('pause').textContent='Pauze';acc=0;lastTs=0;lastSt='';go('match');ctlSetup();try{$('sndTg').textContent=window.ZFX&&(ZFX.cfg.s||ZFX.cfg.m)?'🔊':'🔇'}catch(e){}
  requestAnimationFrame(()=>{PITCH.init($('cv'));hud();addEv(0,'Aftrap! '+SQ.form+', '+SQ.style.toLowerCase()+'. Jij speelt naar boven.');cancelAnimationFrame(loopId);loopId=requestAnimationFrame(frame)})}
-function frame(ts){loopId=requestAnimationFrame(frame);if(!M||!M.sim)return;const sim=M.sim,dt=Math.min(.08,(ts-(lastTs||ts))/1000);lastTs=ts;
+function frame(ts){loopId=requestAnimationFrame(frame);if(!M||!M.sim)return;try{ctlHud()}catch(e){}const sim=M.sim,dt=Math.min(.08,(ts-(lastTs||ts))/1000);lastTs=ts;
  if(!paused&&sim.mode!=='break'){acc+=dt*spd;let n=0;while(acc>=1/30&&n++<24){SIM.step(sim,1/30);acc-=1/30;if(sim.mode==='break')break}}
  PITCH.draw(sim,{t:ts});if(hudN++%5===0)hud();
  if(sim.mode==='break'&&!M.brk){M.brk=true;hud();onBreak()}}
@@ -1912,6 +1992,34 @@ $('talk').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=
  document.querySelectorAll('#talk .opt').forEach(x=>x.classList.toggle('on',x===b));$('resume').textContent='Tweede helft beginnen';M.talk=t[2]};
 $('resume').onclick=()=>{if(M&&M.live){olSubmit();return}if(M.talk==null){$('resume').textContent='Kies eerst een peptalk';return}$('half').classList.add('hide');addEv(46,M.talk+' Opstelling: '+SQ.form+'.');M.subLog.forEach(t=>addEv(46,'Wissel: '+t+'.'));M.subLog=[];
  const o=M.sim.sides[0],n=Object.assign(mySide([M.bA,M.bD]),{c1:o.c1,c2:o.c2,gk:o.gk});harvest(o);n.xi.forEach(p=>M.played.add(p.id));M.sim.sides[0]=n;SIM.secondHalf(M.sim);M.brk=false;acc=0;paused=false;$('pause').textContent='Pauze';$('mctl').classList.remove('hide');$('scr').scrollTo({top:0})};
+/* ===== zelf spelen: joystick, pass- en schietknop (alleen offline wedstrijden) ===== */
+const CTL={on:store.get('cc-ctl')!=='0'};
+function ctlActive(){return !!(M&&M.sim&&!M.online&&!M.live&&CTL.on)}
+function ctlSetup(){const pad=$('pad');if(!pad)return;const act=ctlActive();pad.classList.toggle('hide',!act);$('ctlTg').classList.toggle('on',CTL.on);$('ctlTg').classList.toggle('hide',!!(M&&(M.online||M.live)));
+ if(M&&M.sim){M.sim.ctl=act?Object.assign(M.sim.ctl||{t:0,jx:0,jy:0,jm:0,req:null},{on:true}):(M.sim.ctl?Object.assign(M.sim.ctl,{on:false,a:null}):null)}
+ document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('hide',act||!!(M&&(M.online||M.live))));
+ if(act&&spd!==1){spd=1;document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',+x.dataset.sp===1))}}
+(()=>{const joy=$('joy'),k=$('joyK');let pid=null,cx=0,cy=0;const R=46;
+ const set=(x,y)=>{let dx=x-cx,dy=y-cy;const d=Math.hypot(dx,dy);if(d>R){dx=dx/d*R;dy=dy/d*R}k.style.transform=`translate(${dx}px,${dy}px)`;const c=M&&M.sim&&M.sim.ctl;if(c){c.jx=d?(x-cx)/d:0;c.jy=d?(y-cy)/d:0;c.jm=Math.min(1,d/R)}};
+ const end=()=>{pid=null;k.style.transform='';joy.classList.remove('act');const c=M&&M.sim&&M.sim.ctl;if(c){c.jm=0}};
+ joy.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;joy.setPointerCapture(pid);const r=joy.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;joy.classList.add('act');set(e.clientX,e.clientY)});
+ joy.addEventListener('pointermove',e=>{if(e.pointerId===pid)set(e.clientX,e.clientY)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>joy.addEventListener(n,e=>{if(e.pointerId===pid)end()}));
+ const btn=(id,req)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();const c=M&&M.sim&&M.sim.ctl;if(c&&c.on){c.req=req;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),160);if(window.ZFX)ZFX.sfx(req==='shoot'?(c.has?'kick':'tackle'):(c.has?'pass':'switch'))}})};
+ btn('bShoot','shoot');btn('bPassC','pass');
+ // toetsenbord (computer): pijltjes/WASD lopen, spatie = schieten, X/E = passen
+ const keys=new Set();const kv=()=>{const c=M&&M.sim&&M.sim.ctl;if(!c||!c.on||pid!=null)return;let x=(keys.has('ArrowRight')||keys.has('d')?1:0)-(keys.has('ArrowLeft')||keys.has('a')?1:0),y=(keys.has('ArrowDown')||keys.has('s')?1:0)-(keys.has('ArrowUp')||keys.has('w')?1:0);const l=Math.hypot(x,y);c.jx=l?x/l:0;c.jy=l?y/l:0;c.jm=l?(keys.has('Shift')?1:.8):0};
+ addEventListener('keydown',e=>{if(CUR!=='match'||!ctlActive()||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||''))return;const K=e.key.length===1?e.key.toLowerCase():e.key;
+  if(K===' '){e.preventDefault();$('bShoot').dispatchEvent(new PointerEvent('pointerdown'));return}if(K==='x'||K==='e'){$('bPassC').dispatchEvent(new PointerEvent('pointerdown'));return}
+  if(/^(Arrow|w$|a$|s$|d$|Shift)/.test(K)){keys.add(K);kv();if(K.startsWith('Arrow'))e.preventDefault()}});
+ addEventListener('keyup',e=>{const K=e.key.length===1?e.key.toLowerCase():e.key;keys.delete(K);kv()});
+ $('ctlTg').onclick=()=>{CTL.on=!CTL.on;store.set('cc-ctl',CTL.on?'1':'0');ctlSetup()};
+})();
+// knoppen en spelerinfo bijwerken tijdens de wedstrijd
+function ctlHud(){const c=M&&M.sim&&M.sim.ctl;if(!c||!c.on)return;const has=!!c.has,a=c.a;
+ const s=has?'SCHIET':'TACKLE',p=has?'PASS':'WISSEL';if($('bShoot').dataset.l!==s){$('bShoot').dataset.l=s;$('bShoot').textContent=s}if($('bPassC').dataset.l!==p){$('bPassC').dataset.l=p;$('bPassC').textContent=p}
+ const id=a?(a.k+'|'+a.t):'';if($('pinfo').dataset.id!==id){$('pinfo').dataset.id=id;$('pinfo').innerHTML=a?`<b>${a.no||''}</b> ${esc(a.name)} <span>⚡${Math.round(a.pac)} · 🎯${Math.round(a.sho)} · 👟${Math.round(a.pas)} · 🪄${Math.round(a.dri)}</span>`:''}}
+
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Verder':'Pauze'};
 document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{spd=+b.dataset.sp;store.set('cc-speed',spd);document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===b))});
 document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',+x.dataset.sp===spd));
@@ -2012,7 +2120,9 @@ function olSides(md){if(!olOk(md))return null;const a=cleanSide(md.sh,md.hn),b=c
  const k0=kitFor(md.hl),k1=kitFor(md.al,k0);k0.gk=gkKit(k0.c1,k1.c1);k1.gk=gkKit(k0.c1,k1.c1,k0.gk);return [Object.assign(a,k0),Object.assign(b,k1)]}
 const olMe=md=>MK.uid&&md.h===MK.uid?0:MK.uid&&md.a===MK.uid?1:-1;
 async function pubLineup(){if(!MK.db||!MK.uid||!SQ||!hasTeam()||!SQ.xi||SQ.xi.length<11)return;
- try{await MK.db.doc('lineups/'+MK.uid).set({uid:MK.uid,club:myName().slice(0,24),coach:coach().slice(0,18),logo:logoSel(),ts:Date.now(),side:JSON.stringify(mySide()),pro:JSON.stringify(proOf()),zp:(window.ZP&&ZP.me&&ZP.me.name)||''})}catch(e){}}
+ try{const b={uid:MK.uid,club:myName().slice(0,24),coach:coach().slice(0,18),logo:logoSel(),side:JSON.stringify(mySide()),pro:JSON.stringify(proOf()),zp:(window.ZP&&ZP.me&&ZP.me.name)||''},sig=JSON.stringify(b),now=Date.now();
+  // alleen opslaan als er echt iets veranderd is (of 1x per 6 uur), anders bespaar je Firebase en loopt alles soepeler
+  if(sig===OL.pubSig&&now-(OL.pubAt||0)<6*3600e3)return;OL.pubSig=sig;OL.pubAt=now;await MK.db.doc('lineups/'+MK.uid).set(Object.assign(b,{ts:now}))}catch(e){OL.pubSig=null}}
 async function olEnsure(k){if(!MK.db||OL.busy)return;const now=Date.now();if(now<OL.tryAt)return;OL.tryAt=now+20000;OL.busy=true;
  try{const ref=MK.db.doc('slots/'+k);let sn=await ref.get();if(sn.exists)return;
   const a=await ref.acquire({holder:MK.uid,ttlMs:15000});if(!a.acquired)return;sn=await ref.get();if(sn.exists)return;
@@ -2129,7 +2239,7 @@ function renderScorers(){const el=$('olScorers');if(!el)return;const SID=olSid()
   let pro=null;try{pro=JSON.parse(l.pro)}catch(e){}addTeam(pro,l.club,+l.logo||0,l.zp||('u:'+l.uid),false)});
  out.sort((a,b)=>b.g-a.g||a.m-b.m||String(a.n).localeCompare(String(b.n),'nl'));
  el.innerHTML=out.length?`<div class="plist">${out.slice(0,20).map((r,i)=>`<div class="tsr${r.me?' me':''}" data-prof="${esc(r.ref)}"><b class="pwn">${i+1}</b><i class="tsph" style="background-image:url('${r.key&&window.CCIMG&&CCIMG[r.key]?CCIMG[r.key]:SIL}')"></i><span class="tsn"><b>${esc(r.n)}</b><small><span class="tiny">${crest(r.logo)}</span>${esc(r.club)} · ${esc(r.fp||'')}</small></span><b class="tsg">${r.g}<small>${r.g===1?'goal':'goals'}</small></b></div>`).join('')}</div>`:'<p class="note">Nog niemand heeft dit seizoen gescoord.</p>'}
-function renderOnline(){renderPower();renderScorers();if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
+function renderOnline(){if(CUR==='online'||CUR==='home')renderPower();if(CUR==='online')renderScorers();if(CUR!=='online'||!SQ)return;const now=Date.now(),k=slotOf(now),nT=slotT(k+1),dayN=t=>new Date(t).getDate()===new Date(now).getDate()?'vandaag':fmtDay(t);
  const off=!MK.db,zc=window.ZP&&ZP.comp,zp=zc&&compProg(zc);
  if(zc){$('olInfo').innerHTML=`<b style="font-size:18px">${esc(zc.name||'Online competitie')}</b>
   <div class="olprog"><i style="width:${zp.tot?Math.round(zp.done/zp.tot*100):0}%"></i></div>
@@ -2445,7 +2555,7 @@ setInterval(renderZpNext,1000);setInterval(()=>{try{renderPower()}catch(e){}},60
 /* live wedstrijd */
 function openLive(id){const md0=OL.matches.get(id)||(OL.fr&&OL.fr.get(id));if(md0&&md0.cid&&!md0.lk&&!OL.tried.has(id)){OL.tried.add(id);olLock(md0).finally(()=>openLive(id));return}
  const md=OL.matches.get(id)||(OL.fr&&OL.fr.get(id)),sd=olSides(md);if(!sd)return;const me=olMe(md);cancelAnimationFrame(loopId);
- M={live:true,online:true,h:0,a:1,opp:1,practice:false,pst:{},played:new Set(),gh:0,ga:0,min:0,bA:0,bD:0,subs:0,subLog:[],talk:null,quiet:false,brk:false,md,me};
+ M={live:true,online:true,h:0,a:1,opp:1,practice:false,pst:{},played:new Set(),gh:0,ga:0,min:0,bA:0,bD:0,subs:0,subLog:[],talk:null,quiet:false,brk:false,md,me};try{ctlSetup()}catch(e){}
  LVE={md,me,T:+md.T,sd,ph:1,n:0,n1:0,t2:0,sent:false,fetch:false,fin:false,acc:{},played:new Set(),nt:0,ui:false};
  M.sim=SIM.create(sd,{seed:md.seed,kick:0,ev:onEv});PITCH.setFlip(me===1);
  $('mctl').classList.add('hide');$('mHomeLogo').innerHTML=crest(md.hl);$('mAwayLogo').innerHTML=crest(md.al);
@@ -2478,7 +2588,213 @@ function liveEnd(){LVE.fin=true;LVE.ph='d';const s=M.sim,md=LVE.md;if(LVE.me>=0)
  olFinish(md,r).then(()=>{if(!M||!M.live)return;$('ftText').textContent='Eindstand '+md.hn+' '+r.gh+' – '+r.ga+' '+md.an+'.'+(r.earn?' Je verdient '+r.earn+' munten.':'');$('ft').classList.remove('hide')});
  $('ftText').textContent='Eindstand '+md.hn+' '+r.gh+' – '+r.ga+' '+md.an+'.';$('ft').classList.remove('hide')}
 loadSQ();load();ensureNames();showCoins();renderTop();renderLogos();renderOpp();renderTeamHead();
+/* ===== geluid en effecten koppelen aan de wedstrijd, packs en munten ===== */
+(()=>{const Z=(n,a)=>{try{window.ZFX&&ZFX.sfx(n,a)}catch(e){}},F=()=>window.ZFX;
+ const myT=()=>!M||!M.sim?0:M.live?(M.sim.sides[0].name===myName()?0:1):0;
+ const _ev=onEv;onEv=function(e){_ev(e);if(!M||M.quiet)return;
+  if(e.k==='goal'){Z('goal');if(e.team===myT()){F()&&F().confetti({n:110,y:innerHeight*.3});F()&&F().flash()}else F()&&F().shake($('pwrap'))}
+  else if(e.k==='chance'||e.k==='post')Z('chance');else if(e.k==='save')Z('save');else if(e.k==='card')Z('card');
+  else if(e.k==='pen'||e.k==='off'||e.k==='foul')Z('whistle',1);else if(e.k==='slide'||e.k==='tackle')Z('tackle')};
+ const _br=onBreak;onBreak=function(){const s=M&&M.sim;if(s&&!M.quiet){if(s.half===1)Z('whistle',2);else{Z('whistle',3);const my=myT(),a=s.score[my],b=s.score[1-my];setTimeout(()=>{Z(a>b?'win':a<b?'lose':'draw');if(a>b&&F())F().confetti()},1300)}}return _br.apply(this,arguments)};
+ const _go=go;go=function(v){const r=_go.apply(this,arguments);try{F()&&F().setMode(CUR==='match'?'match':'menu')}catch(e){}return r};
+ const _sm=startMatch;startMatch=function(){const r=_sm.apply(this,arguments);setTimeout(()=>Z('whistle',1),700);return r};
+ const _sc=showCoins;showCoins=function(from,anim){try{if(anim&&from!==undefined&&coins()>from)Z('coins')}catch(e){}return _sc.apply(this,arguments)};
+ const _ps=playScene;playScene=function(p){Z('reveal',p&&(p.t==='icon'||p.t==='epi')?3:p&&p.t==='leg'?2:p&&p.t==='gold'?1:0);return _ps.apply(this,arguments)};
+ $('resume').addEventListener('click',()=>setTimeout(()=>{if(M&&M.sim&&M.sim.half===2&&!$('half').classList.contains('hide'))return;Z('whistle',1)},300));
+})();
+
 }
+</script>
+<script>
+/* ===== ZFX: geluid, achtergrondmuziek, intro en effecten voor Zonderplan, Coachcarrière en Zonderbord =====
+   Alles wordt live gemaakt met de Web Audio API: geen losse geluidsbestanden nodig. */
+(function(){
+if(window.ZFX)return;
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const cfg=Object.assign({s:1,m:1,v:.8},(()=>{try{return JSON.parse(LS.get('zfx')||'{}')}catch(e){return {}}})());
+const save=()=>LS.set('zfx',JSON.stringify(cfg));
+const APP=(document.documentElement.dataset.zfx||'zonderplan');
+let AC=null,master=null,sfxBus=null,musBus=null,ambBus=null,noiseBuf=null,unlocked=false,rev=null;
+function ctx(){if(AC)return AC;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();
+ master=AC.createGain();master.gain.value=cfg.v;
+ const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;master.connect(comp);comp.connect(AC.destination);
+ sfxBus=AC.createGain();sfxBus.gain.value=cfg.s?1:0;sfxBus.connect(master);
+ musBus=AC.createGain();musBus.gain.value=0;musBus.connect(master);
+ ambBus=AC.createGain();ambBus.gain.value=0;ambBus.connect(master);
+ // korte galm voor muziek
+ rev=AC.createConvolver();const L=AC.sampleRate*1.6,ib=AC.createBuffer(2,L,AC.sampleRate);for(let c=0;c<2;c++){const d=ib.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}rev.buffer=ib;const rg=AC.createGain();rg.gain.value=.22;rev.connect(rg);rg.connect(musBus);
+ noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const nd=noiseBuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ return AC}
+function unlock(){const c=ctx();if(!c)return;if(c.state==='suspended')c.resume();if(!unlocked){unlocked=true;if(cfg.m)musicStart()}}
+['pointerdown','keydown','touchstart'].forEach(n=>addEventListener(n,unlock,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(unlocked)AC.resume()});
+
+/* ---------- bouwstenen ---------- */
+function tone(f,t0,d,o){o=o||{};const c=AC,g=c.createGain(),os=c.createOscillator();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);
+ if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+(o.glide||d));if(o.vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=o.vib;lg.gain.value=o.vd||f*.02;l.connect(lg);lg.connect(os.frequency);l.start(t0);l.stop(t0+d+.05)}
+ const a=o.a||.005,v=o.v||.3;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+a);g.gain.exponentialRampToValueAtTime(.0008,t0+d);
+ let n=os;if(o.lp){const f2=c.createBiquadFilter();f2.type='lowpass';f2.frequency.value=o.lp;os.connect(f2);n=f2}n.connect(g);g.connect(o.bus||sfxBus);if(o.rev)g.connect(rev);os.start(t0);os.stop(t0+d+.05)}
+function noise(t0,d,o){o=o||{};const c=AC,s=c.createBufferSource();s.buffer=noiseBuf;s.loop=true;const f=c.createBiquadFilter();f.type=o.ft||'bandpass';f.frequency.setValueAtTime(o.f||1200,t0);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t0+d);f.Q.value=o.q||1;
+ const g=c.createGain(),v=o.v||.25,a=o.a||.005;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+a);if(o.hold)g.gain.setValueAtTime(v,t0+a+o.hold);g.gain.exponentialRampToValueAtTime(.0008,t0+d);
+ s.connect(f);f.connect(g);g.connect(o.bus||sfxBus);s.start(t0,Math.random());s.stop(t0+d+.05);return g}
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+
+/* ---------- geluidseffecten ---------- */
+const FX={
+ click(t){tone(1250,t,.045,{type:'triangle',v:.07});tone(620,t+.004,.04,{v:.05})},
+ tab(t){tone(880,t,.06,{type:'triangle',v:.08,to:1320,glide:.05})},
+ back(t){tone(700,t,.07,{type:'triangle',v:.07,to:440,glide:.06})},
+ whoosh(t){noise(t,.32,{f:500,to:3500,q:.8,v:.12,a:.08})},
+ pop(t){tone(520,t,.09,{v:.16,to:1040,glide:.05})},
+ pass(t){tone(170,t,.09,{v:.38,to:70,glide:.08});noise(t,.05,{f:2200,q:.7,v:.06})},
+ kick(t){tone(130,t,.16,{v:.55,to:45,glide:.14});noise(t,.09,{f:1600,q:.6,v:.16})},
+ tackle(t){noise(t,.28,{ft:'lowpass',f:900,v:.3,a:.01});tone(90,t,.12,{v:.25})},
+ switch(t){tone(660,t,.05,{type:'square',v:.05,lp:2400});tone(990,t+.05,.06,{type:'square',v:.05,lp:2400})},
+ whistle(t,n){n=n||1;for(let i=0;i<n;i++){const s=t+i*.42,d=i===n-1&&n>1?.75:.32;tone(2750,s,d,{v:.18,vib:28,vd:70,a:.02});tone(2760*1.5,s,d,{v:.04,vib:28,vd:90,a:.02})}},
+ goal(t){crowd(t,3.4,.55);[0,4,7,12,16].forEach((n,i)=>tone(NOTE(72+n),t+.08+i*.09,.5,{type:'triangle',v:.13,rev:1}));this.whistle(t+.05,1)},
+ chance(t){crowd(t,1.4,.25)},
+ save(t){noise(t,.18,{ft:'lowpass',f:700,v:.3});crowd(t+.05,1.2,.2,true)},
+ card(t){tone(1500,t,.25,{v:.12,vib:30,vd:60})},
+ coin(t){tone(NOTE(83),t,.09,{type:'square',v:.06,lp:3500});tone(NOTE(88),t+.07,.28,{type:'square',v:.06,lp:3500})},
+ coins(t){for(let i=0;i<6;i++)this.coin(t+i*.06)},
+ win(t){[60,64,67,72].forEach((n,i)=>{tone(NOTE(n),t+i*.13,.35,{type:'triangle',v:.16,rev:1});tone(NOTE(n+12),t+i*.13,.3,{v:.05})});tone(NOTE(72),t+.55,1.1,{type:'triangle',v:.16,rev:1});tone(NOTE(76),t+.55,1.1,{type:'triangle',v:.1,rev:1})},
+ draw(t){[67,64,67].forEach((n,i)=>tone(NOTE(n),t+i*.15,.3,{type:'triangle',v:.13}))},
+ lose(t){[67,63,60,55].forEach((n,i)=>tone(NOTE(n),t+i*.18,.42,{type:'triangle',v:.13,to:NOTE(n)*.97}))},
+ pack(t){noise(t,1.1,{f:300,to:6000,q:1.5,v:.14,a:.9});tone(220,t,1.1,{type:'sawtooth',v:.05,to:880,glide:1.05,lp:2000})},
+ reveal(t,r){r=r||0;const base=r>=3?72:r>=2?67:62;[0,4,7,11,14].slice(0,2+Math.min(3,r)).forEach((n,i)=>tone(NOTE(base+n),t+i*.07,.6,{type:'triangle',v:.12,rev:1}));if(r>=3)noise(t,1.2,{f:6000,q:2,v:.05,a:.05})},
+ flip(t){noise(t,.07,{f:3000,q:1.2,v:.12})},
+ place(t){tone(300,t,.07,{v:.22,to:140,glide:.06});noise(t,.04,{f:2500,v:.05})},
+ drink(t){for(let i=0;i<3;i++)tone(380+i*40,t+i*.11,.09,{v:.1,to:260,glide:.08})},
+ error(t){tone(160,t,.18,{type:'square',v:.07,lp:900});tone(150,t+.12,.2,{type:'square',v:.07,lp:900})},
+ turn(t){tone(784,t,.12,{type:'triangle',v:.1});tone(1046,t+.1,.18,{type:'triangle',v:.1})},
+ open(t){noise(t,.5,{f:400,to:2600,q:.9,v:.09,a:.2});[67,74,79].forEach((n,i)=>tone(NOTE(n),t+.18+i*.08,.5,{type:'triangle',v:.09,rev:1}))}
+};
+function crowd(t,d,v,ooh){const g=noise(t,d,{f:ooh?500:900,q:.5,v:v*.6,a:ooh?.15:.06,hold:d*.35});noise(t,d,{f:ooh?300:2200,q:.6,v:v*.25,a:.1,hold:d*.3})}
+let lastS={};
+function sfx(name,arg){if(!cfg.s)return;const c=ctx();if(!c||c.state!=='running'||!FX[name])return;const now=performance.now();if(lastS[name]&&now-lastS[name]<35)return;lastS[name]=now;try{FX[name].call(FX,c.currentTime+.01,arg)}catch(e){}}
+
+/* ---------- achtergrondmuziek: rustige loop die zichzelf speelt ---------- */
+const SONGS={
+ zonderplan:{bpm:96,prog:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],bass:[45,41,36,43],scale:[69,72,74,76,79,81,84]},
+ coach:{bpm:104,prog:[[50,53,57],[46,50,53],[53,57,60],[48,52,55]],bass:[38,34,41,36],scale:[62,65,67,69,72,74,77]},
+ zonderbord:{bpm:112,prog:[[52,55,59],[48,52,55],[55,59,62],[50,54,57]],bass:[40,36,43,38],scale:[64,67,69,71,74,76,79]}
+};
+let mus={on:false,tm:null,next:0,step:0,mel:null,duck:1,mode:'menu'};
+function makeMel(S){let s=0;const r=()=>{s=(s*9301+49297)%233280;return s/233280};s=S.bpm*7;const m=[];for(let i=0;i<64;i++){m.push(r()<.42?null:S.scale[Math.floor(r()*S.scale.length)])}return m}
+function musicStart(){const c=ctx();if(!c||mus.on)return;mus.on=true;const S=SONGS[APP]||SONGS.zonderplan;mus.S=S;mus.mel=mus.mel||makeMel(S);mus.next=c.currentTime+.15;mus.step=0;
+ musBus.gain.cancelScheduledValues(c.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,c.currentTime);musBus.gain.linearRampToValueAtTime(musLevel(),c.currentTime+2.5);
+ clearInterval(mus.tm);mus.tm=setInterval(sched,90)}
+function musLevel(){return cfg.m?(mus.mode==='match'?.05:.16)*mus.duck:0}
+function musicStop(){if(!AC||!mus.on)return;mus.on=false;clearInterval(mus.tm);musBus.gain.cancelScheduledValues(AC.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,AC.currentTime);musBus.gain.linearRampToValueAtTime(0,AC.currentTime+.8)}
+function sched(){const c=AC;if(!c||c.state!=='running')return;const S=mus.S,sp=60/S.bpm/2;
+ while(mus.next<c.currentTime+.35){const st=mus.step,t=mus.next,bar=Math.floor(st/8)%4,b8=st%8,ch=S.prog[bar];
+  // akkoord (zacht pad) op de eerste tel van elke maat
+  if(b8===0)ch.forEach(n=>{tone(NOTE(n),t,sp*8.4,{type:'triangle',v:.035,a:.25,bus:musBus,lp:1600,rev:1});tone(NOTE(n+12),t,sp*8.2,{type:'sine',v:.015,a:.4,bus:musBus})});
+  // bas
+  if(b8===0||b8===3||b8===6)tone(NOTE(S.bass[bar]),t,sp*1.6,{type:'triangle',v:b8===0?.12:.08,bus:musBus,lp:600});
+  // drums: kick, snare-achtige klap, hihat
+  if(b8===0||b8===4)tone(110,t,.18,{v:.22,to:40,glide:.12,bus:musBus});
+  if(b8===2||b8===6)noise(t,.14,{f:1800,q:.7,v:.07,bus:musBus});
+  noise(t,.04,{ft:'highpass',f:7000,v:b8%2?.018:.03,bus:musBus});
+  // melodie
+  const n=mus.mel[st%64];if(n&&(st%64)>=16)tone(NOTE(n),t,sp*1.8,{type:'triangle',v:.045,a:.01,bus:musBus,rev:1,lp:3200});
+  mus.next+=sp;mus.step++}}
+// sfeer tijdens een wedstrijd: publiek op de achtergrond
+let amb=null;
+function ambience(on){const c=ctx();if(!c)return;if(on&&!amb&&cfg.s){const s=c.createBufferSource();s.buffer=noiseBuf;s.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=650;f.Q.value=.45;const g=c.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(ambBus);s.start();amb={s,g};ambBus.gain.value=1;g.gain.linearRampToValueAtTime(.05,c.currentTime+1.5)}
+ if(!on&&amb){const a=amb;amb=null;a.g.gain.linearRampToValueAtTime(0,c.currentTime+.8);setTimeout(()=>{try{a.s.stop()}catch(e){}},1000)}}
+function setMode(m){mus.mode=m;if(AC&&mus.on){musBus.gain.cancelScheduledValues(AC.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,AC.currentTime);musBus.gain.linearRampToValueAtTime(musLevel(),AC.currentTime+1)}ambience(m==='match')}
+
+/* ---------- confetti en andere effecten ---------- */
+function confetti(o){o=o||{};if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=document.createElement('canvas');cv.className='zfx-conf';document.body.appendChild(cv);const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;const g=cv.getContext('2d');g.scale(d,d);
+ const cols=o.colors||['#ffc53d','#4cc9f0','#ff5d8f','#7dffa0','#ffffff','#b388ff'],N=o.n||140,P=[];const ox=o.x!=null?o.x:innerWidth/2,oy=o.y!=null?o.y:innerHeight*.35;
+ for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;P.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:4+Math.random()*5,c:cols[i%cols.length],w:Math.random()*6,s:Math.random()<.5})}
+ let t0=performance.now();(function f(t){const k=(t-t0)/1000;g.clearRect(0,0,innerWidth,innerHeight);let alive=0;for(const p of P){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.w+=.2;if(p.y<innerHeight+20)alive++;g.save();g.globalAlpha=Math.max(0,1-k/2.6);g.translate(p.x,p.y);g.rotate(p.w);g.fillStyle=p.c;if(p.s)g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);else{g.beginPath();g.arc(0,0,p.r/2.4,0,7);g.fill()}g.restore()}
+  if(alive&&k<2.8)requestAnimationFrame(f);else cv.remove()})(t0)}
+function flash(color){const d=document.createElement('div');d.className='zfx-flash';if(color)d.style.background=color;document.body.appendChild(d);setTimeout(()=>d.remove(),700)}
+function shake(el){el=el||document.body;el.classList.remove('zfx-shake');void el.offsetWidth;el.classList.add('zfx-shake');setTimeout(()=>el.classList.remove('zfx-shake'),500)}
+function banner(text,sub){const d=document.createElement('div');d.className='zfx-ban';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=text;d.querySelector('span').textContent=sub||'';document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1500);setTimeout(()=>d.remove(),2100)}
+
+/* ---------- stijl ---------- */
+const css=`
+.zfx-notes{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483050;display:grid;gap:8px;width:min(440px,calc(100vw - 24px));pointer-events:none}
+.zfx-note{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(12,18,44,.96);color:#fff;font:600 14.5px/1.4 system-ui,sans-serif;border:1px solid rgba(150,170,255,.28);box-shadow:0 14px 34px rgba(0,0,0,.45);animation:zfxNi .32s cubic-bezier(.2,1.4,.4,1);white-space:pre-line}
+.zfx-note i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;background:#4cc9f0;color:#03202b}
+.zfx-note.ok i{background:#3ddc5a;color:#032b0c}.zfx-note.bad i{background:#ff5d5d;color:#2b0303}.zfx-note.out{animation:zfxNo .3s ease-in forwards}
+@keyframes zfxNi{from{opacity:0;transform:translateY(-14px) scale(.96)}}@keyframes zfxNo{to{opacity:0;transform:translateY(-10px)}}
+html[data-zfx=zonderplan]{--zfx-b:122px}
+@keyframes zfxIn{from{opacity:0;transform:translateY(10px)}}
+html[data-zfx=coach] .view.on,html[data-zfx=zonderbord] .scr.on{animation:zfxIn .3s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){html[data-zfx] .view.on,html[data-zfx] .scr.on{animation:none}}
+html[data-zfx] button:active,html[data-zfx] .btn:active{filter:brightness(1.12)}.zfx-hide .zfx-btn,.zfx-hide .zfx-pan{display:none!important}
+.zfx-conf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}
+.zfx-flash{position:fixed;inset:0;pointer-events:none;z-index:2147482999;background:radial-gradient(circle,rgba(255,215,90,.45),transparent 70%);animation:zfxFl .7s ease-out forwards}
+@keyframes zfxFl{from{opacity:1}to{opacity:0}}
+.zfx-shake{animation:zfxSh .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes zfxSh{10%,90%{transform:translate3d(-1px,0,0)}20%,80%{transform:translate3d(3px,0,0)}30%,50%,70%{transform:translate3d(-5px,0,0)}40%,60%{transform:translate3d(5px,0,0)}}
+.zfx-ban{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:2147482998;pointer-events:none;text-align:center;opacity:0;animation:zfxBan .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.zfx-ban b{display:block;font:900 clamp(38px,12vw,72px)/1 system-ui,sans-serif;letter-spacing:.02em;color:#ffc53d;text-shadow:0 4px 0 #8a5a00,0 10px 30px rgba(0,0,0,.6)}
+.zfx-ban span{display:inline-block;margin-top:10px;font:700 15px system-ui,sans-serif;color:#fff;background:rgba(7,11,26,.75);padding:6px 14px;border-radius:999px}
+.zfx-ban.out{animation:zfxBanO .5s ease-in forwards}
+@keyframes zfxBan{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}@keyframes zfxBanO{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-80%) scale(1.1)}}
+.zfx-btn{position:fixed;right:12px;bottom:calc(var(--zfx-b,12px) + env(safe-area-inset-bottom));z-index:2147482990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,14,32,.78);color:#fff;font-size:19px;display:grid;place-items:center;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s,opacity .2s;opacity:.85}
+.zfx-btn:hover{opacity:1;transform:scale(1.06)}
+.zfx-pan{position:fixed;right:12px;bottom:calc(var(--zfx-b,12px) + 52px + env(safe-area-inset-bottom));z-index:2147482991;background:rgba(10,14,32,.94);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px;display:grid;gap:6px;min-width:190px;color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.5);transform-origin:bottom right;animation:zfxPan .18s ease-out}
+@keyframes zfxPan{from{opacity:0;transform:scale(.9)}}
+.zfx-pan label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 6px;cursor:pointer}
+.zfx-pan input[type=checkbox]{appearance:none;-webkit-appearance:none;width:42px!important;height:24px!important;min-height:0!important;max-width:none!important;padding:0!important;border:0!important;border-radius:99px!important;background:rgba(255,255,255,.2)!important;position:relative;transition:background .2s;cursor:pointer;margin:0!important;flex:none;box-shadow:none!important}
+.zfx-pan input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.zfx-pan input[type=checkbox]:checked{background:#ffc53d!important}.zfx-pan input[type=checkbox]:checked::after{transform:translateX(18px)}
+.zfx-pan input[type=range]{width:100%!important;accent-color:#ffc53d;margin:8px 0 0!important;padding:0!important;height:auto!important;background:none!important;border:0!important}
+.zfx-intro{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1b2a66 0%,#070b1a 60%,#03050d 100%);cursor:pointer;animation:zfxIo .55s ease-in 1.75s forwards}
+.zfx-intro .zi-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,197,61,.07) 0 8deg,transparent 8deg 22deg);animation:zfxSpin 9s linear infinite}
+.zfx-intro .zi-in{position:relative;text-align:center;transform:scale(.4);opacity:0;animation:zfxPopIn .7s cubic-bezier(.2,1.5,.4,1) .15s forwards}
+.zfx-intro .zi-logo{width:96px;height:96px;margin:0 auto 14px;border-radius:26px;display:grid;place-items:center;font-size:52px;background:linear-gradient(145deg,#ffd76a,#ff9f1a);box-shadow:0 0 0 6px rgba(255,197,61,.18),0 18px 50px rgba(255,160,20,.45)}
+.zfx-intro h1{margin:0;font:900 clamp(34px,10vw,64px)/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 6px 30px rgba(76,201,240,.45)}
+.zfx-intro h1 i{font-style:normal;background:linear-gradient(90deg,#ffc53d,#ffe8a6,#ffc53d);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:zfxShine 1.4s linear .5s}
+.zfx-intro p{margin:12px 0 0;color:rgba(230,236,255,.75);font:600 14px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.zfx-intro .zi-bar{width:160px;height:4px;margin:22px auto 0;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.zfx-intro .zi-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cc9f0,#ffc53d);animation:zfxLoad 1.5s ease-out .2s forwards}
+.zfx-intro .zi-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffc53d;opacity:.0;animation:zfxDot 2.2s ease-out forwards}
+@keyframes zfxSpin{to{transform:rotate(360deg)}}@keyframes zfxPopIn{to{transform:scale(1);opacity:1}}@keyframes zfxShine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes zfxLoad{to{width:100%}}@keyframes zfxIo{to{opacity:0;visibility:hidden}}@keyframes zfxDot{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+@media (prefers-reduced-motion: reduce){.zfx-intro{animation-delay:.3s}.zfx-intro *{animation-duration:.01s!important}}
+`;
+const st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).appendChild(st);
+
+/* ---------- intro bij het openen (1x per sessie, tik om over te slaan) ---------- */
+const INTRO={zonderplan:['🏆','ZONDER<i>PLAN</i>','Uitslagen · competities · ranks'],coach:['📋','COACH<i>CARRIÈRE</i>','Jij bent de coach'],zonderbord:['🃏','ZONDER<i>BORD</i>','Het kaartspel']};
+function intro(){if(SS.get('zfx-intro-'+APP))return;SS.set('zfx-intro-'+APP,'1');const I=INTRO[APP]||INTRO.zonderplan;const d=document.createElement('div');d.className='zfx-intro';d.setAttribute('aria-hidden','true');
+ d.innerHTML=`<div class="zi-rays"></div><div class="zi-in"><div class="zi-logo">${I[0]}</div><h1>${I[1]}</h1><p>${I[2]}</p><div class="zi-bar"><i></i></div></div>`;
+ for(let i=0;i<26;i++){const s=document.createElement('i');s.className='zi-dot';const a=Math.random()*Math.PI*2,r=120+Math.random()*260;s.style.cssText=`left:50%;top:45%;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${.2+Math.random()*.6}s;background:${i%3?'#ffc53d':'#4cc9f0'}`;d.appendChild(s)}
+ const go=()=>{d.style.animation='zfxIo .35s ease-in forwards';setTimeout(()=>d.remove(),400)};d.addEventListener('pointerdown',go);setTimeout(()=>d.remove(),2400);
+ (document.body||document.documentElement).appendChild(d)}
+
+/* ---------- knop voor geluid en muziek ---------- */
+function ui(){if(document.querySelector('.zfx-btn'))return;const b=document.createElement('button');b.className='zfx-btn';b.type='button';b.setAttribute('aria-label','Geluid en muziek');
+ const ic=()=>{b.textContent=!cfg.s&&!cfg.m?'🔇':cfg.m?'🎵':'🔊'};ic();let pan=null;
+ b.onclick=e=>{e.stopPropagation();if(pan){pan.remove();pan=null;return}pan=document.createElement('div');pan.className='zfx-pan';
+  pan.innerHTML=`<label>Geluidseffecten <input type="checkbox" data-k="s"${cfg.s?' checked':''}></label><label>Muziek <input type="checkbox" data-k="m"${cfg.m?' checked':''}></label><label style="display:block">Volume<input type="range" min="0" max="1" step=".05" value="${cfg.v}"></label>`;
+  pan.addEventListener('click',e=>e.stopPropagation());
+  pan.querySelectorAll('input[type=checkbox]').forEach(x=>x.onchange=()=>{cfg[x.dataset.k]=x.checked?1:0;save();ic();unlock();if(sfxBus)sfxBus.gain.value=cfg.s?1:0;if(x.dataset.k==='m'){if(cfg.m){musicStart();setMode(mus.mode)}else musicStop()}if(x.dataset.k==='s'&&!cfg.s)ambience(false);sfx('click')});
+  pan.querySelector('input[type=range]').oninput=e=>{cfg.v=+e.target.value;save();if(master)master.gain.value=cfg.v};
+  document.body.appendChild(pan)};
+ document.addEventListener('click',()=>{if(pan){pan.remove();pan=null}});
+ document.body.appendChild(b)}
+
+/* ---------- klikgeluid voor alle knoppen ---------- */
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('button,.btn,.opt,[data-go],.tab,.di,a[href],[role=button],.big,.mc,.slot,.c.hl');if(!t||t.closest('.zfx-pan,.pad,.joy'))return;
+ const back=t.matches('.back,[aria-label=Terug],#bHome')||/^(terug|sluit|annuleer)/i.test((t.innerText||'').trim());sfx(back?'back':t.matches('.tab,.di,[data-go]')?'tab':'click')},{passive:true});
+
+function note(m,kind){m=String(m==null?'':m);const ok=kind==='ok'||/opgeslagen|gelukt|toegevoegd|bewaard|verstuurd|klaar|gekopieerd/i.test(m),bad=kind==='err'||/mislukt|fout|niet gelukt|geen toegang|kan niet|lukte niet/i.test(m);
+ let box=document.querySelector('.zfx-notes');if(!box){box=document.createElement('div');box.className='zfx-notes';document.body.appendChild(box)}
+ const d=document.createElement('div');d.className='zfx-note'+(ok?' ok':bad?' bad':'');d.innerHTML='<i></i><span></span>';d.firstChild.textContent=ok?'✓':bad?'!':'i';d.lastChild.textContent=m;box.appendChild(d);
+ sfx(ok?'coin':bad?'error':'pop');const T=Math.min(7000,2200+m.length*45);d.onclick=()=>d.remove();setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},T)}
+function toggleAll(){const on=!(cfg.s||cfg.m);cfg.s=on?1:0;cfg.m=on?1:0;save();unlock();if(sfxBus)sfxBus.gain.value=cfg.s?1:0;if(on){musicStart();setMode(mus.mode)}else{musicStop();ambience(false)}const b=document.querySelector('.zfx-btn');if(b)b.textContent=on?'🎵':'🔇';return on}
+window.ZFX={note,toggleAll,sfx,confetti,flash,shake,banner,setMode,music:on=>{cfg.m=on?1:0;save();on?musicStart():musicStop()},get cfg(){return cfg},unlock};
+const boot=()=>{ui();intro()};if(document.body)boot();else addEventListener('DOMContentLoaded',boot);
+})();
+
 </script>
 </body>
 </html>

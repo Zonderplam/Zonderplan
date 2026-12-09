@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-zfx="zonderplan">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -503,6 +503,68 @@ th{color:var(--mu)}
 #toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:11px 18px;border-radius:99px;font-size:15px;font-weight:600;display:none;z-index:60;max-width:90%;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:420px){.ch h2{font-size:22px}.slide{padding-inline:8px}.mid{font-size:28px;min-width:54px}.t{gap:7px;font-size:15px}.sc{min-width:58px;font-size:19px}}
+</style>
+<style id="theme2">
+/* ===== Thema "Fel": vrolijke felle kleuren, alles in beeld ===== */
+html{background:radial-gradient(60% 35% at 0% 0%,rgba(255,79,163,.55),transparent 60%),radial-gradient(55% 35% at 100% 8%,rgba(0,212,255,.45),transparent 60%),radial-gradient(70% 40% at 50% 100%,rgba(255,180,0,.25),transparent 60%),linear-gradient(180deg,#3d22d9 0%,#2a15a8 40%,#1b0f6b 100%) #1b0f6b!important;background-attachment:fixed!important;min-height:100%}
+:root{--bg:#1b0f6b;--bg2:#24138a;--card:#2a1a95;--card2:#3421ad;--ink:#ffffff;--mu:#d6d0ff;--line:rgba(255,255,255,.18);--brand:#ffd43b;--gold:#ffd43b;
+ --shadow:0 10px 26px rgba(10,4,60,.35);--glow:0 0 0 3px #fff;--fd:"Barlow",system-ui,sans-serif}
+:root[data-game="voetvolley"]{--top:#22e07a}:root[data-game="zonderbord"],:root:not([data-game]){--top:#ff8a1f}:root[data-game="fifa"]{--top:#3ba7ff}:root[data-game="clash"]{--top:#d65bff}:root[data-game="coach"]{--top:#ffd43b}
+body{background:transparent!important;min-height:100vh}
+body::before{background:transparent}
+body *{font-style:normal!important}
+.bar{background:rgba(45,24,180,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.18);color:#fff}
+.bar h1{font:900 21px/1 var(--fb);letter-spacing:.01em;text-transform:none}
+.bar h1 .hd{color:var(--top)}
+.ib{color:#fff}
+/* begroeting */
+.hero{text-align:left;padding:20px 4px 4px}
+.hero::before,.hero::after,.hero .bar2{display:none}
+.hero h2{font:900 clamp(30px,8vw,46px)/1.05 var(--fb);letter-spacing:-.02em;color:#fff;text-shadow:0 3px 0 rgba(20,8,90,.35)}
+.hero h2 em{color:#ffd43b;text-shadow:0 3px 0 rgba(120,70,0,.35)}
+.hero p{color:#e3ddff;margin:6px 0 0;font-size:15px}
+/* snel naar: alles direct in beeld */
+.qnav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.qt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:10px 4px;border:0;border-radius:18px;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.18),0 10px 20px rgba(10,4,60,.3);transition:transform .12s}
+.qt:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.qt svg{width:28px;height:28px}
+.qt b{font:800 12.5px/1.1 var(--fb);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.q1{background:linear-gradient(150deg,#3ba7ff,#1565ff)}.q2{background:linear-gradient(150deg,#2ee67f,#0bb35a)}.q3{background:linear-gradient(150deg,#ffb020,#ff6a00)}.q4{background:linear-gradient(150deg,#b56bff,#7a3cff)}
+.q5{background:linear-gradient(150deg,#ff5fa8,#e2187a)}.q6{background:linear-gradient(150deg,#ff6161,#e02424)}.q7{background:linear-gradient(150deg,#ffe14d,#ffb800);color:#3a2600}.q7 b{text-shadow:none}.q8{background:linear-gradient(150deg,#2de2e6,#0aa5c2)}
+.qbadge{position:absolute;top:6px;right:8px;min-width:20px;height:20px;border-radius:99px;background:#fff;color:#e02424;font:900 12px/20px var(--fb);text-align:center;padding:0 5px}
+@media (min-width:640px){.qnav{grid-template-columns:repeat(8,1fr)}}
+/* koppen */
+.shead{margin:22px 2px 10px}
+.shead h3,.nx .nh,.news2 .nh b,.ch h2,.ch h3,.ns h4{font-family:var(--fb)!important;font-weight:900!important;letter-spacing:-.01em;color:#fff}
+.shead h3{font-size:19px}.shead h3 svg{color:#ffd43b}
+.shead button{color:#fff!important}
+/* gamemodes: alle 5 tegelijk in beeld */
+.gmodes{display:grid!important;grid-template-columns:repeat(6,1fr)!important;gap:10px;overflow:visible}
+.gm{grid-column:span 2;aspect-ratio:auto;height:118px;border:0;border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--gc) 85%,#fff),color-mix(in srgb,var(--gc) 75%,#1b0f6b));box-shadow:0 6px 0 rgba(0,0,0,.2),0 10px 20px rgba(10,4,60,.3);transition:transform .12s}
+.gmodes>.gm{grid-column:span 2!important;height:118px!important;min-height:0!important;aspect-ratio:auto!important}.gmodes>.gm:nth-child(n+4){grid-column:span 3!important}
+.gm .art{inset:8px 8px 36% 8px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.gm .gi{display:none}
+.gm b{position:absolute;left:0;right:0;bottom:10px;margin:0;text-align:center;font:900 14.5px/1.1 var(--fb)!important;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.gm .now{top:7px;right:7px;background:#fff;color:#1b0f6b;font-size:10.5px;padding:2px 8px}
+.gm.on{outline:4px solid #fff;outline-offset:-4px;transform:translateY(-2px)}
+@media (min-width:760px){.gmodes{grid-template-columns:repeat(5,1fr)!important}.gmodes>.gm,.gmodes>.gm:nth-child(n+4){grid-column:span 1!important;height:150px}}
+/* kaarten */
+.card,.nx,.news2,.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;box-shadow:var(--shadow);color:#fff}
+.nx .nh{font-size:17px;border-bottom-color:rgba(255,255,255,.18)}
+.nx .bar3,.news2::before{display:none}
+.nx .ghost{opacity:.22}
+.nx .nb b{font:900 18px/1.2 var(--fb)}
+.nx .who,.nx .meta,.sub,small{color:#e3ddff}
+.news2 .nh b{font-size:18px}.news2 .nh b svg{color:#ffd43b}
+.ns .in{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+.ns p{color:#efeaff}
+.playz{background:linear-gradient(120deg,#ff4fa3,#ff8a1f);border:0;box-shadow:0 6px 0 rgba(0,0,0,.18),0 12px 26px rgba(255,79,163,.35)}
+.playz.cc{background:linear-gradient(120deg,#00c2ff,#3d5afe)}
+.stat b{color:#ffd43b;font-family:var(--fb)}
+.cfoot{font:800 16px var(--fb);border-top-color:rgba(255,255,255,.18);color:#fff}
+.cfoot:hover{background:rgba(255,255,255,.08)}
+.dock{background:rgba(35,18,140,.9)!important;border-top-color:rgba(255,255,255,.18)!important}
+:focus-visible{outline-color:#ffd43b}
 </style>
 </head>
 <body>
@@ -1090,7 +1152,7 @@ function chrome(){
  ${admin&&canWrite?`<button class="di ${view==="add"?"on":""}" onclick="go('add')">${IC.plus}Beheer</button><button class="di" onclick="logout()">${IC.unlock}Uitloggen</button>`:`<button class="di ${view==="login"?"on":""}" onclick="go('login')">${IC.lock}Beheer</button>`}
  ${window.firebase&&!isStandalone()?`<button class="di ${view==="install"?"on":""}" onclick="installApp()">${IC.down}App installeren</button>`:""}
  ${live?"":`<p class="note">Nog niet verbonden met de database</p>`}
- <p class="note" style="opacity:.7">Versie 3 dec · met Coachcarrière</p>
+ <p class="note" style="opacity:.7">Versie 9 dec · geluid, muziek en effecten</p>
  <svg class="dpad" viewBox="0 0 96 66" aria-hidden="true"><path d="M24 8h48c12 0 20 10 22 24l2 14c1 10-9 16-17 9l-10-9H27l-10 9c-8 7-18 1-17-9l2-14C4 18 12 8 24 8z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28 24v16M20 32h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="27" r="3.5" fill="currentColor"/><circle cx="74" cy="35" r="3.5" fill="currentColor"/></svg>`;
 }
 function render(){
@@ -1145,6 +1207,7 @@ async function ensureCoachComp(){if(coachBusy||!LOADED.has("comps")||!LOADED.has
 function homeHtml(){
  const up=upcoming(),res=allRes().sort((a,b)=>b.t-a.t),last=res[0],nx=up[0],fn=firstName(),N=newsItems();window._up=up;
  let h=`<section class="hero"><h2>Welkom${fn?`, <em>${esc(fn)}!</em>`:"!"}</h2><p>Kies een gamemode, bekijk je programma of beheer je team.</p><div class="bar2"></div></section>`;
+ h+=`<div class="qnav">${[["program","Programma",IC.cal,"q1"],["results","Uitslagen",IC.list,"q2"],["comps","Competities",IC.trophy,"q3"],["ranks","Ranks",IC.rank,"q4"],["players","Spelers",IC.user,"q5"],["teams","Teams",IC.team,"q6"],["toto","Toto",IC.coin,"q7"],["media","Media",IC.image,"q8"]].map(([k,l,ic,c])=>`<button class="qt ${c}" onclick="go('${k}')">${ic}<b>${l}</b>${k==="teams"&&typeof myInvites==="function"&&myInvites().length?`<i class="qbadge">${myInvites().length}</i>`:""}</button>`).join("")}</div>`;
  h+=`<div class="shead"><h3>${IC.pad}Gamemodes</h3></div><div class="gmodes">${Object.keys(GM).map(k=>`<button class="gm ${game===k?"on":""}" style="--gc:${GM[k].c}" onclick="setGame('${k}')" aria-pressed="${game===k}">${game===k?`<span class="now">Gekozen</span>`:""}<span class="art" aria-hidden="true">${GART[k]}</span><span class="gi" aria-hidden="true">${GICO[k]}</span><b>${GM[k].n}</b></button>`).join("")}</div>`;
  h+=game==="coach"?coachBanner():`<a class="playz" href="spel.html"><span class="fanz" aria-hidden="true"><i></i><i></i><i></i></span><span class="pzt"><b>Zonderbord spelen</b><span>Kies blind je kaarten. Versla je vrienden. Online of op 1 telefoon.</span></span><span class="pzgo">Spelen ${IC.chev}</span></a>`;
  h+=`<div class="duo" style="--gc:${GM[game].c}">`;
@@ -1688,5 +1751,202 @@ applyGame();render();
  render();
 })();
 </script>
+<!--ZFX--><script>
+/* ===== ZFX: geluid, achtergrondmuziek, intro en effecten voor Zonderplan, Coachcarrière en Zonderbord =====
+   Alles wordt live gemaakt met de Web Audio API: geen losse geluidsbestanden nodig. */
+(function(){
+if(window.ZFX)return;
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const cfg=Object.assign({s:1,m:1,v:.8},(()=>{try{return JSON.parse(LS.get('zfx')||'{}')}catch(e){return {}}})());
+const save=()=>LS.set('zfx',JSON.stringify(cfg));
+const APP=(document.documentElement.dataset.zfx||'zonderplan');
+let AC=null,master=null,sfxBus=null,musBus=null,ambBus=null,noiseBuf=null,unlocked=false,rev=null;
+function ctx(){if(AC)return AC;const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();
+ master=AC.createGain();master.gain.value=cfg.v;
+ const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;master.connect(comp);comp.connect(AC.destination);
+ sfxBus=AC.createGain();sfxBus.gain.value=cfg.s?1:0;sfxBus.connect(master);
+ musBus=AC.createGain();musBus.gain.value=0;musBus.connect(master);
+ ambBus=AC.createGain();ambBus.gain.value=0;ambBus.connect(master);
+ // korte galm voor muziek
+ rev=AC.createConvolver();const L=AC.sampleRate*1.6,ib=AC.createBuffer(2,L,AC.sampleRate);for(let c=0;c<2;c++){const d=ib.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}rev.buffer=ib;const rg=AC.createGain();rg.gain.value=.22;rev.connect(rg);rg.connect(musBus);
+ noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const nd=noiseBuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ return AC}
+function unlock(){const c=ctx();if(!c)return;if(c.state==='suspended')c.resume();if(!unlocked){unlocked=true;if(cfg.m)musicStart()}}
+['pointerdown','keydown','touchstart'].forEach(n=>addEventListener(n,unlock,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(unlocked)AC.resume()});
+
+/* ---------- bouwstenen ---------- */
+function tone(f,t0,d,o){o=o||{};const c=AC,g=c.createGain(),os=c.createOscillator();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t0);
+ if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t0+(o.glide||d));if(o.vib){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=o.vib;lg.gain.value=o.vd||f*.02;l.connect(lg);lg.connect(os.frequency);l.start(t0);l.stop(t0+d+.05)}
+ const a=o.a||.005,v=o.v||.3;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+a);g.gain.exponentialRampToValueAtTime(.0008,t0+d);
+ let n=os;if(o.lp){const f2=c.createBiquadFilter();f2.type='lowpass';f2.frequency.value=o.lp;os.connect(f2);n=f2}n.connect(g);g.connect(o.bus||sfxBus);if(o.rev)g.connect(rev);os.start(t0);os.stop(t0+d+.05)}
+function noise(t0,d,o){o=o||{};const c=AC,s=c.createBufferSource();s.buffer=noiseBuf;s.loop=true;const f=c.createBiquadFilter();f.type=o.ft||'bandpass';f.frequency.setValueAtTime(o.f||1200,t0);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t0+d);f.Q.value=o.q||1;
+ const g=c.createGain(),v=o.v||.25,a=o.a||.005;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+a);if(o.hold)g.gain.setValueAtTime(v,t0+a+o.hold);g.gain.exponentialRampToValueAtTime(.0008,t0+d);
+ s.connect(f);f.connect(g);g.connect(o.bus||sfxBus);s.start(t0,Math.random());s.stop(t0+d+.05);return g}
+const NOTE=n=>440*Math.pow(2,(n-69)/12);
+
+/* ---------- geluidseffecten ---------- */
+const FX={
+ click(t){tone(1250,t,.045,{type:'triangle',v:.07});tone(620,t+.004,.04,{v:.05})},
+ tab(t){tone(880,t,.06,{type:'triangle',v:.08,to:1320,glide:.05})},
+ back(t){tone(700,t,.07,{type:'triangle',v:.07,to:440,glide:.06})},
+ whoosh(t){noise(t,.32,{f:500,to:3500,q:.8,v:.12,a:.08})},
+ pop(t){tone(520,t,.09,{v:.16,to:1040,glide:.05})},
+ pass(t){tone(170,t,.09,{v:.38,to:70,glide:.08});noise(t,.05,{f:2200,q:.7,v:.06})},
+ kick(t){tone(130,t,.16,{v:.55,to:45,glide:.14});noise(t,.09,{f:1600,q:.6,v:.16})},
+ tackle(t){noise(t,.28,{ft:'lowpass',f:900,v:.3,a:.01});tone(90,t,.12,{v:.25})},
+ switch(t){tone(660,t,.05,{type:'square',v:.05,lp:2400});tone(990,t+.05,.06,{type:'square',v:.05,lp:2400})},
+ whistle(t,n){n=n||1;for(let i=0;i<n;i++){const s=t+i*.42,d=i===n-1&&n>1?.75:.32;tone(2750,s,d,{v:.18,vib:28,vd:70,a:.02});tone(2760*1.5,s,d,{v:.04,vib:28,vd:90,a:.02})}},
+ goal(t){crowd(t,3.4,.55);[0,4,7,12,16].forEach((n,i)=>tone(NOTE(72+n),t+.08+i*.09,.5,{type:'triangle',v:.13,rev:1}));this.whistle(t+.05,1)},
+ chance(t){crowd(t,1.4,.25)},
+ save(t){noise(t,.18,{ft:'lowpass',f:700,v:.3});crowd(t+.05,1.2,.2,true)},
+ card(t){tone(1500,t,.25,{v:.12,vib:30,vd:60})},
+ coin(t){tone(NOTE(83),t,.09,{type:'square',v:.06,lp:3500});tone(NOTE(88),t+.07,.28,{type:'square',v:.06,lp:3500})},
+ coins(t){for(let i=0;i<6;i++)this.coin(t+i*.06)},
+ win(t){[60,64,67,72].forEach((n,i)=>{tone(NOTE(n),t+i*.13,.35,{type:'triangle',v:.16,rev:1});tone(NOTE(n+12),t+i*.13,.3,{v:.05})});tone(NOTE(72),t+.55,1.1,{type:'triangle',v:.16,rev:1});tone(NOTE(76),t+.55,1.1,{type:'triangle',v:.1,rev:1})},
+ draw(t){[67,64,67].forEach((n,i)=>tone(NOTE(n),t+i*.15,.3,{type:'triangle',v:.13}))},
+ lose(t){[67,63,60,55].forEach((n,i)=>tone(NOTE(n),t+i*.18,.42,{type:'triangle',v:.13,to:NOTE(n)*.97}))},
+ pack(t){noise(t,1.1,{f:300,to:6000,q:1.5,v:.14,a:.9});tone(220,t,1.1,{type:'sawtooth',v:.05,to:880,glide:1.05,lp:2000})},
+ reveal(t,r){r=r||0;const base=r>=3?72:r>=2?67:62;[0,4,7,11,14].slice(0,2+Math.min(3,r)).forEach((n,i)=>tone(NOTE(base+n),t+i*.07,.6,{type:'triangle',v:.12,rev:1}));if(r>=3)noise(t,1.2,{f:6000,q:2,v:.05,a:.05})},
+ flip(t){noise(t,.07,{f:3000,q:1.2,v:.12})},
+ place(t){tone(300,t,.07,{v:.22,to:140,glide:.06});noise(t,.04,{f:2500,v:.05})},
+ drink(t){for(let i=0;i<3;i++)tone(380+i*40,t+i*.11,.09,{v:.1,to:260,glide:.08})},
+ error(t){tone(160,t,.18,{type:'square',v:.07,lp:900});tone(150,t+.12,.2,{type:'square',v:.07,lp:900})},
+ turn(t){tone(784,t,.12,{type:'triangle',v:.1});tone(1046,t+.1,.18,{type:'triangle',v:.1})},
+ open(t){noise(t,.5,{f:400,to:2600,q:.9,v:.09,a:.2});[67,74,79].forEach((n,i)=>tone(NOTE(n),t+.18+i*.08,.5,{type:'triangle',v:.09,rev:1}))}
+};
+function crowd(t,d,v,ooh){const g=noise(t,d,{f:ooh?500:900,q:.5,v:v*.6,a:ooh?.15:.06,hold:d*.35});noise(t,d,{f:ooh?300:2200,q:.6,v:v*.25,a:.1,hold:d*.3})}
+let lastS={};
+function sfx(name,arg){if(!cfg.s)return;const c=ctx();if(!c||c.state!=='running'||!FX[name])return;const now=performance.now();if(lastS[name]&&now-lastS[name]<35)return;lastS[name]=now;try{FX[name].call(FX,c.currentTime+.01,arg)}catch(e){}}
+
+/* ---------- achtergrondmuziek: rustige loop die zichzelf speelt ---------- */
+const SONGS={
+ zonderplan:{bpm:96,prog:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],bass:[45,41,36,43],scale:[69,72,74,76,79,81,84]},
+ coach:{bpm:104,prog:[[50,53,57],[46,50,53],[53,57,60],[48,52,55]],bass:[38,34,41,36],scale:[62,65,67,69,72,74,77]},
+ zonderbord:{bpm:112,prog:[[52,55,59],[48,52,55],[55,59,62],[50,54,57]],bass:[40,36,43,38],scale:[64,67,69,71,74,76,79]}
+};
+let mus={on:false,tm:null,next:0,step:0,mel:null,duck:1,mode:'menu'};
+function makeMel(S){let s=0;const r=()=>{s=(s*9301+49297)%233280;return s/233280};s=S.bpm*7;const m=[];for(let i=0;i<64;i++){m.push(r()<.42?null:S.scale[Math.floor(r()*S.scale.length)])}return m}
+function musicStart(){const c=ctx();if(!c||mus.on)return;mus.on=true;const S=SONGS[APP]||SONGS.zonderplan;mus.S=S;mus.mel=mus.mel||makeMel(S);mus.next=c.currentTime+.15;mus.step=0;
+ musBus.gain.cancelScheduledValues(c.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,c.currentTime);musBus.gain.linearRampToValueAtTime(musLevel(),c.currentTime+2.5);
+ clearInterval(mus.tm);mus.tm=setInterval(sched,90)}
+function musLevel(){return cfg.m?(mus.mode==='match'?.05:.16)*mus.duck:0}
+function musicStop(){if(!AC||!mus.on)return;mus.on=false;clearInterval(mus.tm);musBus.gain.cancelScheduledValues(AC.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,AC.currentTime);musBus.gain.linearRampToValueAtTime(0,AC.currentTime+.8)}
+function sched(){const c=AC;if(!c||c.state!=='running')return;const S=mus.S,sp=60/S.bpm/2;
+ while(mus.next<c.currentTime+.35){const st=mus.step,t=mus.next,bar=Math.floor(st/8)%4,b8=st%8,ch=S.prog[bar];
+  // akkoord (zacht pad) op de eerste tel van elke maat
+  if(b8===0)ch.forEach(n=>{tone(NOTE(n),t,sp*8.4,{type:'triangle',v:.035,a:.25,bus:musBus,lp:1600,rev:1});tone(NOTE(n+12),t,sp*8.2,{type:'sine',v:.015,a:.4,bus:musBus})});
+  // bas
+  if(b8===0||b8===3||b8===6)tone(NOTE(S.bass[bar]),t,sp*1.6,{type:'triangle',v:b8===0?.12:.08,bus:musBus,lp:600});
+  // drums: kick, snare-achtige klap, hihat
+  if(b8===0||b8===4)tone(110,t,.18,{v:.22,to:40,glide:.12,bus:musBus});
+  if(b8===2||b8===6)noise(t,.14,{f:1800,q:.7,v:.07,bus:musBus});
+  noise(t,.04,{ft:'highpass',f:7000,v:b8%2?.018:.03,bus:musBus});
+  // melodie
+  const n=mus.mel[st%64];if(n&&(st%64)>=16)tone(NOTE(n),t,sp*1.8,{type:'triangle',v:.045,a:.01,bus:musBus,rev:1,lp:3200});
+  mus.next+=sp;mus.step++}}
+// sfeer tijdens een wedstrijd: publiek op de achtergrond
+let amb=null;
+function ambience(on){const c=ctx();if(!c)return;if(on&&!amb&&cfg.s){const s=c.createBufferSource();s.buffer=noiseBuf;s.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=650;f.Q.value=.45;const g=c.createGain();g.gain.value=0;s.connect(f);f.connect(g);g.connect(ambBus);s.start();amb={s,g};ambBus.gain.value=1;g.gain.linearRampToValueAtTime(.05,c.currentTime+1.5)}
+ if(!on&&amb){const a=amb;amb=null;a.g.gain.linearRampToValueAtTime(0,c.currentTime+.8);setTimeout(()=>{try{a.s.stop()}catch(e){}},1000)}}
+function setMode(m){mus.mode=m;if(AC&&mus.on){musBus.gain.cancelScheduledValues(AC.currentTime);musBus.gain.setValueAtTime(musBus.gain.value,AC.currentTime);musBus.gain.linearRampToValueAtTime(musLevel(),AC.currentTime+1)}ambience(m==='match')}
+
+/* ---------- confetti en andere effecten ---------- */
+function confetti(o){o=o||{};if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cv=document.createElement('canvas');cv.className='zfx-conf';document.body.appendChild(cv);const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;const g=cv.getContext('2d');g.scale(d,d);
+ const cols=o.colors||['#ffc53d','#4cc9f0','#ff5d8f','#7dffa0','#ffffff','#b388ff'],N=o.n||140,P=[];const ox=o.x!=null?o.x:innerWidth/2,oy=o.y!=null?o.y:innerHeight*.35;
+ for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;P.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:4+Math.random()*5,c:cols[i%cols.length],w:Math.random()*6,s:Math.random()<.5})}
+ let t0=performance.now();(function f(t){const k=(t-t0)/1000;g.clearRect(0,0,innerWidth,innerHeight);let alive=0;for(const p of P){p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.w+=.2;if(p.y<innerHeight+20)alive++;g.save();g.globalAlpha=Math.max(0,1-k/2.6);g.translate(p.x,p.y);g.rotate(p.w);g.fillStyle=p.c;if(p.s)g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);else{g.beginPath();g.arc(0,0,p.r/2.4,0,7);g.fill()}g.restore()}
+  if(alive&&k<2.8)requestAnimationFrame(f);else cv.remove()})(t0)}
+function flash(color){const d=document.createElement('div');d.className='zfx-flash';if(color)d.style.background=color;document.body.appendChild(d);setTimeout(()=>d.remove(),700)}
+function shake(el){el=el||document.body;el.classList.remove('zfx-shake');void el.offsetWidth;el.classList.add('zfx-shake');setTimeout(()=>el.classList.remove('zfx-shake'),500)}
+function banner(text,sub){const d=document.createElement('div');d.className='zfx-ban';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=text;d.querySelector('span').textContent=sub||'';document.body.appendChild(d);setTimeout(()=>d.classList.add('out'),1500);setTimeout(()=>d.remove(),2100)}
+
+/* ---------- stijl ---------- */
+const css=`
+.zfx-notes{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483050;display:grid;gap:8px;width:min(440px,calc(100vw - 24px));pointer-events:none}
+.zfx-note{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(12,18,44,.96);color:#fff;font:600 14.5px/1.4 system-ui,sans-serif;border:1px solid rgba(150,170,255,.28);box-shadow:0 14px 34px rgba(0,0,0,.45);animation:zfxNi .32s cubic-bezier(.2,1.4,.4,1);white-space:pre-line}
+.zfx-note i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;background:#4cc9f0;color:#03202b}
+.zfx-note.ok i{background:#3ddc5a;color:#032b0c}.zfx-note.bad i{background:#ff5d5d;color:#2b0303}.zfx-note.out{animation:zfxNo .3s ease-in forwards}
+@keyframes zfxNi{from{opacity:0;transform:translateY(-14px) scale(.96)}}@keyframes zfxNo{to{opacity:0;transform:translateY(-10px)}}
+html[data-zfx=zonderplan]{--zfx-b:122px}
+@keyframes zfxIn{from{opacity:0;transform:translateY(10px)}}
+html[data-zfx=coach] .view.on,html[data-zfx=zonderbord] .scr.on{animation:zfxIn .3s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){html[data-zfx] .view.on,html[data-zfx] .scr.on{animation:none}}
+html[data-zfx] button:active,html[data-zfx] .btn:active{filter:brightness(1.12)}.zfx-hide .zfx-btn,.zfx-hide .zfx-pan{display:none!important}
+.zfx-conf{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000}
+.zfx-flash{position:fixed;inset:0;pointer-events:none;z-index:2147482999;background:radial-gradient(circle,rgba(255,215,90,.45),transparent 70%);animation:zfxFl .7s ease-out forwards}
+@keyframes zfxFl{from{opacity:1}to{opacity:0}}
+.zfx-shake{animation:zfxSh .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes zfxSh{10%,90%{transform:translate3d(-1px,0,0)}20%,80%{transform:translate3d(3px,0,0)}30%,50%,70%{transform:translate3d(-5px,0,0)}40%,60%{transform:translate3d(5px,0,0)}}
+.zfx-ban{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.6);z-index:2147482998;pointer-events:none;text-align:center;opacity:0;animation:zfxBan .45s cubic-bezier(.2,1.6,.4,1) forwards}
+.zfx-ban b{display:block;font:900 clamp(38px,12vw,72px)/1 system-ui,sans-serif;letter-spacing:.02em;color:#ffc53d;text-shadow:0 4px 0 #8a5a00,0 10px 30px rgba(0,0,0,.6)}
+.zfx-ban span{display:inline-block;margin-top:10px;font:700 15px system-ui,sans-serif;color:#fff;background:rgba(7,11,26,.75);padding:6px 14px;border-radius:999px}
+.zfx-ban.out{animation:zfxBanO .5s ease-in forwards}
+@keyframes zfxBan{to{opacity:1;transform:translate(-50%,-50%) scale(1)}}@keyframes zfxBanO{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(-50%,-80%) scale(1.1)}}
+.zfx-btn{position:fixed;right:12px;bottom:calc(var(--zfx-b,12px) + env(safe-area-inset-bottom));z-index:2147482990;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,14,32,.78);color:#fff;font-size:19px;display:grid;place-items:center;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s,opacity .2s;opacity:.85}
+.zfx-btn:hover{opacity:1;transform:scale(1.06)}
+.zfx-pan{position:fixed;right:12px;bottom:calc(var(--zfx-b,12px) + 52px + env(safe-area-inset-bottom));z-index:2147482991;background:rgba(10,14,32,.94);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px;display:grid;gap:6px;min-width:190px;color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.5);transform-origin:bottom right;animation:zfxPan .18s ease-out}
+@keyframes zfxPan{from{opacity:0;transform:scale(.9)}}
+.zfx-pan label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 6px;cursor:pointer}
+.zfx-pan input[type=checkbox]{appearance:none;-webkit-appearance:none;width:42px!important;height:24px!important;min-height:0!important;max-width:none!important;padding:0!important;border:0!important;border-radius:99px!important;background:rgba(255,255,255,.2)!important;position:relative;transition:background .2s;cursor:pointer;margin:0!important;flex:none;box-shadow:none!important}
+.zfx-pan input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.zfx-pan input[type=checkbox]:checked{background:#ffc53d!important}.zfx-pan input[type=checkbox]:checked::after{transform:translateX(18px)}
+.zfx-pan input[type=range]{width:100%!important;accent-color:#ffc53d;margin:8px 0 0!important;padding:0!important;height:auto!important;background:none!important;border:0!important}
+.zfx-intro{position:fixed;inset:0;z-index:2147483100;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 80% at 50% 30%,#1b2a66 0%,#070b1a 60%,#03050d 100%);cursor:pointer;animation:zfxIo .55s ease-in 1.75s forwards}
+.zfx-intro .zi-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,197,61,.07) 0 8deg,transparent 8deg 22deg);animation:zfxSpin 9s linear infinite}
+.zfx-intro .zi-in{position:relative;text-align:center;transform:scale(.4);opacity:0;animation:zfxPopIn .7s cubic-bezier(.2,1.5,.4,1) .15s forwards}
+.zfx-intro .zi-logo{width:96px;height:96px;margin:0 auto 14px;border-radius:26px;display:grid;place-items:center;font-size:52px;background:linear-gradient(145deg,#ffd76a,#ff9f1a);box-shadow:0 0 0 6px rgba(255,197,61,.18),0 18px 50px rgba(255,160,20,.45)}
+.zfx-intro h1{margin:0;font:900 clamp(34px,10vw,64px)/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 6px 30px rgba(76,201,240,.45)}
+.zfx-intro h1 i{font-style:normal;background:linear-gradient(90deg,#ffc53d,#ffe8a6,#ffc53d);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:zfxShine 1.4s linear .5s}
+.zfx-intro p{margin:12px 0 0;color:rgba(230,236,255,.75);font:600 14px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.zfx-intro .zi-bar{width:160px;height:4px;margin:22px auto 0;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.zfx-intro .zi-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cc9f0,#ffc53d);animation:zfxLoad 1.5s ease-out .2s forwards}
+.zfx-intro .zi-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffc53d;opacity:.0;animation:zfxDot 2.2s ease-out forwards}
+@keyframes zfxSpin{to{transform:rotate(360deg)}}@keyframes zfxPopIn{to{transform:scale(1);opacity:1}}@keyframes zfxShine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes zfxLoad{to{width:100%}}@keyframes zfxIo{to{opacity:0;visibility:hidden}}@keyframes zfxDot{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
+@media (prefers-reduced-motion: reduce){.zfx-intro{animation-delay:.3s}.zfx-intro *{animation-duration:.01s!important}}
+`;
+const st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).appendChild(st);
+
+/* ---------- intro bij het openen (1x per sessie, tik om over te slaan) ---------- */
+const INTRO={zonderplan:['🏆','ZONDER<i>PLAN</i>','Uitslagen · competities · ranks'],coach:['📋','COACH<i>CARRIÈRE</i>','Jij bent de coach'],zonderbord:['🃏','ZONDER<i>BORD</i>','Het kaartspel']};
+function intro(){if(SS.get('zfx-intro-'+APP))return;SS.set('zfx-intro-'+APP,'1');const I=INTRO[APP]||INTRO.zonderplan;const d=document.createElement('div');d.className='zfx-intro';d.setAttribute('aria-hidden','true');
+ d.innerHTML=`<div class="zi-rays"></div><div class="zi-in"><div class="zi-logo">${I[0]}</div><h1>${I[1]}</h1><p>${I[2]}</p><div class="zi-bar"><i></i></div></div>`;
+ for(let i=0;i<26;i++){const s=document.createElement('i');s.className='zi-dot';const a=Math.random()*Math.PI*2,r=120+Math.random()*260;s.style.cssText=`left:50%;top:45%;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${.2+Math.random()*.6}s;background:${i%3?'#ffc53d':'#4cc9f0'}`;d.appendChild(s)}
+ const go=()=>{d.style.animation='zfxIo .35s ease-in forwards';setTimeout(()=>d.remove(),400)};d.addEventListener('pointerdown',go);setTimeout(()=>d.remove(),2400);
+ (document.body||document.documentElement).appendChild(d)}
+
+/* ---------- knop voor geluid en muziek ---------- */
+function ui(){if(document.querySelector('.zfx-btn'))return;const b=document.createElement('button');b.className='zfx-btn';b.type='button';b.setAttribute('aria-label','Geluid en muziek');
+ const ic=()=>{b.textContent=!cfg.s&&!cfg.m?'🔇':cfg.m?'🎵':'🔊'};ic();let pan=null;
+ b.onclick=e=>{e.stopPropagation();if(pan){pan.remove();pan=null;return}pan=document.createElement('div');pan.className='zfx-pan';
+  pan.innerHTML=`<label>Geluidseffecten <input type="checkbox" data-k="s"${cfg.s?' checked':''}></label><label>Muziek <input type="checkbox" data-k="m"${cfg.m?' checked':''}></label><label style="display:block">Volume<input type="range" min="0" max="1" step=".05" value="${cfg.v}"></label>`;
+  pan.addEventListener('click',e=>e.stopPropagation());
+  pan.querySelectorAll('input[type=checkbox]').forEach(x=>x.onchange=()=>{cfg[x.dataset.k]=x.checked?1:0;save();ic();unlock();if(sfxBus)sfxBus.gain.value=cfg.s?1:0;if(x.dataset.k==='m'){if(cfg.m){musicStart();setMode(mus.mode)}else musicStop()}if(x.dataset.k==='s'&&!cfg.s)ambience(false);sfx('click')});
+  pan.querySelector('input[type=range]').oninput=e=>{cfg.v=+e.target.value;save();if(master)master.gain.value=cfg.v};
+  document.body.appendChild(pan)};
+ document.addEventListener('click',()=>{if(pan){pan.remove();pan=null}});
+ document.body.appendChild(b)}
+
+/* ---------- klikgeluid voor alle knoppen ---------- */
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('button,.btn,.opt,[data-go],.tab,.di,a[href],[role=button],.big,.mc,.slot,.c.hl');if(!t||t.closest('.zfx-pan,.pad,.joy'))return;
+ const back=t.matches('.back,[aria-label=Terug],#bHome')||/^(terug|sluit|annuleer)/i.test((t.innerText||'').trim());sfx(back?'back':t.matches('.tab,.di,[data-go]')?'tab':'click')},{passive:true});
+
+function note(m,kind){m=String(m==null?'':m);const ok=kind==='ok'||/opgeslagen|gelukt|toegevoegd|bewaard|verstuurd|klaar|gekopieerd/i.test(m),bad=kind==='err'||/mislukt|fout|niet gelukt|geen toegang|kan niet|lukte niet/i.test(m);
+ let box=document.querySelector('.zfx-notes');if(!box){box=document.createElement('div');box.className='zfx-notes';document.body.appendChild(box)}
+ const d=document.createElement('div');d.className='zfx-note'+(ok?' ok':bad?' bad':'');d.innerHTML='<i></i><span></span>';d.firstChild.textContent=ok?'✓':bad?'!':'i';d.lastChild.textContent=m;box.appendChild(d);
+ sfx(ok?'coin':bad?'error':'pop');const T=Math.min(7000,2200+m.length*45);d.onclick=()=>d.remove();setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},T)}
+function toggleAll(){const on=!(cfg.s||cfg.m);cfg.s=on?1:0;cfg.m=on?1:0;save();unlock();if(sfxBus)sfxBus.gain.value=cfg.s?1:0;if(on){musicStart();setMode(mus.mode)}else{musicStop();ambience(false)}const b=document.querySelector('.zfx-btn');if(b)b.textContent=on?'🎵':'🔇';return on}
+window.ZFX={note,toggleAll,sfx,confetti,flash,shake,banner,setMode,music:on=>{cfg.m=on?1:0;save();on?musicStart():musicStop()},get cfg(){return cfg},unlock};
+const boot=()=>{ui();intro()};if(document.body)boot();else addEventListener('DOMContentLoaded',boot);
+})();
+
+</script><script>
+/* ===== geluid en effecten voor Zonderplan ===== */
+(()=>{try{const _a=window.alert;window.alert=function(m){if(window.ZFX&&ZFX.note){ZFX.note(m);return}return _a.apply(this,arguments)}}catch(e){}
+ try{const _g=window.go;if(typeof _g==='function'){window.go=go=function(){const r=_g.apply(this,arguments);try{const m=document.querySelector('main');if(m&&m.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)m.animate([{opacity:.0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})}catch(e){}return r}}}catch(e){}
+})();
+
+</script><!--/ZFX-->
 </body>
 </html>
