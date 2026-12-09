@@ -689,7 +689,7 @@ html,body{background:#1b0f6b}
   </div>
   <div class="mprog" aria-hidden="true"><i id="mProg"></i></div>
   <div class="pwrap" id="pwrap"><canvas id="cv" role="img" aria-label="De wedstrijd van boven gezien. Jouw team speelt naar boven."></canvas><div class="pad hide" id="pad"><div class="pinfo" id="pinfo"></div><div class="joy" id="joy" aria-label="Joystick"><i id="joyK"></i></div><div class="pbs"><button class="pb sh" id="bShoot" type="button">SCHIET</button><button class="pb ps" id="bPassC" type="button">PASS</button></div></div><div class="gban" id="gban" aria-live="polite"></div><div class="tick" id="tick" aria-live="polite"></div></div>
-  <div class="mctl" id="mctl"><button class="opt" id="pause">Pauze</button><button class="opt" id="ctlTg" title="Zelf spelen met joystick">🎮</button><button class="opt" id="sndTg" title="Geluid aan/uit" onclick="this.textContent=window.ZFX&&ZFX.toggleAll()?'🔊':'🔇'">🔊</button><button class="opt on" data-sp="1">1×</button><button class="opt" data-sp="2">2×</button><button class="opt" data-sp="4">4×</button><button class="opt" id="skip" style="margin-left:auto">Overslaan</button></div>
+  <div class="mctl" id="mctl"><button class="opt" id="pause">Pauze</button><button class="opt" id="sndTg" title="Geluid aan/uit" onclick="this.textContent=window.ZFX&&ZFX.toggleAll()?'🔊':'🔇'">🔊</button><button class="opt on" data-sp="1">1×</button><button class="opt" data-sp="2">2×</button><button class="opt" data-sp="4">4×</button><button class="opt" id="skip" style="margin-left:auto">Overslaan</button></div>
   <div class="mst" id="mst"></div>
   <p class="note hide" id="liveNote" style="text-align:center;margin:8px 0 0"></p>
   <div id="half" class="card hide">
@@ -2008,9 +2008,9 @@ $('talk').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=
 $('resume').onclick=()=>{if(M&&M.live){olSubmit();return}if(M.talk==null){$('resume').textContent='Kies eerst een peptalk';return}$('half').classList.add('hide');addEv(46,M.talk+' Opstelling: '+SQ.form+'.');M.subLog.forEach(t=>addEv(46,'Wissel: '+t+'.'));M.subLog=[];
  const o=M.sim.sides[0],n=Object.assign(mySide([M.bA,M.bD]),{c1:o.c1,c2:o.c2,gk:o.gk});harvest(o);n.xi.forEach(p=>M.played.add(p.id));M.sim.sides[0]=n;SIM.secondHalf(M.sim);M.brk=false;acc=0;paused=false;$('pause').textContent='Pauze';$('mctl').classList.remove('hide');$('scr').scrollTo({top:0})};
 /* ===== zelf spelen: joystick, pass- en schietknop (alleen offline wedstrijden) ===== */
-const CTL={on:store.get('cc-ctl')!=='0'};
+const CTL={on:false};
 function ctlActive(){return !!(M&&M.sim&&!M.online&&!M.live&&CTL.on)}
-function ctlSetup(){const pad=$('pad');if(!pad)return;const act=ctlActive();pad.classList.toggle('hide',!act);$('ctlTg').classList.toggle('on',CTL.on);$('ctlTg').classList.toggle('hide',!!(M&&(M.online||M.live)));
+function ctlSetup(){const pad=$('pad');if(!pad)return;const act=ctlActive();pad.classList.toggle('hide',!act);
  if(M&&M.sim){M.sim.ctl=act?Object.assign(M.sim.ctl||{t:0,jx:0,jy:0,jm:0,req:null},{on:true}):(M.sim.ctl?Object.assign(M.sim.ctl,{on:false,a:null}):null)}
  document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('hide',act||!!(M&&(M.online||M.live))));
  if(act&&spd!==1){spd=1;document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',+x.dataset.sp===1))}}
@@ -2038,7 +2038,7 @@ function ctlSetup(){const pad=$('pad');if(!pad)return;const act=ctlActive();pad.
   if(e.repeat)return;if(K===' '){e.preventDefault();$('bShoot')._down({});return}if(K==='x'||K==='e'){$('bPassC')._down({});return}
   if(/^(Arrow|w$|a$|s$|d$|Shift)/.test(K)){keys.add(K);kv();if(K.startsWith('Arrow'))e.preventDefault()}});
  addEventListener('keyup',e=>{const K=e.key.length===1?e.key.toLowerCase():e.key;if(K===' ')$('bShoot')._up({});if(K==='x'||K==='e')$('bPassC')._up({});keys.delete(K);kv()});
- $('ctlTg').onclick=()=>{CTL.on=!CTL.on;store.set('cc-ctl',CTL.on?'1':'0');ctlSetup()};
+ 
 })();
 // knoppen en spelerinfo bijwerken tijdens de wedstrijd
 function ctlHud(){const c=M&&M.sim&&M.sim.ctl;if(!c||!c.on)return;const has=!!c.has,a=c.a;
