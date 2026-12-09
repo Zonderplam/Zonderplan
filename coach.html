@@ -509,7 +509,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 .mctl{display:flex;gap:6px;align-items:center}
 .pad{position:absolute;inset:auto 0 0 0;height:100%;pointer-events:none;display:block}
 .pad.hide{display:none}
-#pinfo{position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(7,11,26,.72);border:1px solid rgba(255,197,61,.45);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;backdrop-filter:blur(4px)}
+#pinfo{display:none!important;position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(7,11,26,.72);border:1px solid rgba(255,197,61,.45);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;backdrop-filter:blur(4px)}
 #pinfo:empty{display:none}#pinfo b{color:var(--light)}#pinfo span{opacity:.8;margin-left:4px;font-size:11px}
 .joy{position:absolute;left:10px;bottom:10px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.28);pointer-events:auto;touch-action:none;display:grid;place-items:center;transition:border-color .15s}
 .joy.act{border-color:rgba(255,197,61,.8)}
@@ -1725,13 +1725,13 @@ function cross(m,a,q){const t=a.t,x1=cl(q.x+rr(-1.5,1.5),CX-12,CX+12),y1=cl(q.y+
 /* ---------- schot ---------- */
 function shoot(m,a,xg,o){o=o||{};const t=a.t,b=m.ball,gy=gyOf(t),dirn=t===0?-1:1,S=m.st[t],gk=m.ag[1-t][0],[pr]=nearestOpp(m,a);S.shots++;
  let res,r=R();if(o.pen)xg=.76;
- if(r<xg)res='goal';else{r=R();const blk=pr<2.5&&!o.pen?.13:0;res=r<blk?'block':R()<.27+(gk.gkS-70)/200?'save':R()<.86?'miss':'post'}
+ if(r<xg)res='goal';else{r=R();const blk=pr<2.5&&!o.pen?.13:0;res=r<blk?'block':R()<.27+(gk.gkS-70)/200?'save':R()<.86?'miss':'post'}if(o.res)res=o.res;
  a.p.shotsM=(a.p.shotsM||0)+1;const side=R()<.5?-1:1,kx=gk.x-CX,aim=Math.abs(kx)>.7?(kx>0?-1:1):side;let x1,y1=gy-dirn*.9,lift=.5;
  if(res==='goal'){x1=o.ax!=null?CX+cl(o.ax,-.92,.92)*GW/2:CX+aim*rr(.55,.9)*GW/2}
- else if(res==='save'){x1=o.ax!=null?CX+cl(o.ax,-.8,.8)*GW/2:CX+side*rr(.15,.75)*GW/2;y1=gy+(-dirn)*-.2*0+(-dirn)*(-.3)}
- else if(res==='post'){x1=CX+side*GW/2}
+ else if(res==='save'){x1=o.ax!=null?CX+cl(o.ax,-.95,.95)*GW/2:CX+side*rr(.15,.75)*GW/2;y1=gy+(-dirn)*-.2*0+(-dirn)*(-.3)}
+ else if(res==='post'){x1=CX+(o.ax!=null?(o.ax<0?-1:1):side)*GW/2}
  else if(res==='block'){const o2=m.ag[1-t].filter(q=>q.pos!=='K').sort((p,q)=>segD(p.x,p.y,a.x,a.y,CX,gy)-segD(q.x,q.y,a.x,a.y,CX,gy))[0];x1=o2.x;y1=o2.y}
- else{const sd=o.ax!=null?(o.ax<0?-1:1):side;x1=CX+sd*(GW/2+rr(.6,4.2));if(o.hi||(o.ax==null&&R()<.4))lift=2.6}
+ else{x1=o.ax!=null?CX+o.ax*GW/2:CX+side*(GW/2+rr(.6,4.2));if(o.hi||(o.ax==null&&R()<.4))lift=2.6}
  if(res==='save')y1=gy-dirn*.2;
  const d=hyp(x1-a.x,y1-a.y),v=o.pow!=null?17+o.pow*18:rr(27,33);
  b.owner=null;b.lastT=t;b.lastA=a;b.fl={x0:b.x,y0:b.y,x1,y1,t:0,T:Math.max(.2,d/v),lift,type:'shot',from:a,to:null,tried:new Set(),res,xg,off:false};b.free=.3;
@@ -1845,13 +1845,14 @@ function ctlStep(m,dt){const c=m.ctl;if(!c||!c.on)return;const t=c.t,b=m.ball,ow
   // richting: gesleept op de knop, anders de joystick, anders recht op het doel / kijkrichting
   let dx,dy;if(A&&A.drag){dx=A.dx;dy=A.dy}else if(c.jm>.15){dx=c.jx;dy=c.jy}else if(req==='shoot'){const l=hyp(CX-a.x,gy-a.y)||1;dx=(CX-a.x)/l;dy=(gy-a.y)/l}else{dx=a.fx;dy=a.fy}
   const pow=A?A.pow:.55;
-  if(req==='shoot'){const [pr]=nearestOpp(m,a);let xg=xgOf(m,a,pr);xg=xg*dpow(a.sho/70,.9);
-   // waar gaat hij heen op de doellijn? hoek = moeilijk te houden, midden = makkelijk voor de keeper
-   let ax;if(dy*dirn>.05){const tt=(gy-a.y)/dy;ax=(a.x+dx*tt-CX)/(GW/2)}else ax=(dx<0?-1:1)*2.5;
-   ax+=(R()*2-1)*(1-a.sho/100)*.55*(.6+pow);// slordiger bij slechte schutters en harde schoten
-   const aa=Math.abs(ax);let mul=aa<.3?.7:aa<.55?1:aa<=.95?1.4:Math.max(0,1-(aa-.95)*2.2)*.6;
-   mul*=pow<.2?.45:pow<.35?.8:pow<=.85?1.1:pow<=.93?.95:.45;
-   xg=cl(xg*mul,.003,.75);shoot(m,a,xg,{ax:cl(ax,-2.5,2.5),pow,hi:pow>.93});a.dec=1;c.lastAct='shoot';return}
+  if(req==='shoot'){const [pr]=nearestOpp(m,a);let xg=xgOf(m,a,pr)*dpow(a.sho/70,.9);
+   // de bal gaat precies waar de pijl heen wijst (met een klein beetje afwijking bij slechte schutters)
+   let ax;if(dy*dirn>.05){const tt=(gy-a.y)/dy;ax=(a.x+dx*tt-CX)/(GW/2)}else ax=(dx<0?-1:1)*3;
+   ax+=(R()*2-1)*(1-a.sho/100)*.16*(.6+pow);
+   const gk=m.ag[1-t][0],kd=Math.abs(CX+ax*GW/2-gk.x);let res;
+   if(Math.abs(ax)>1.02||pow>.93)res='miss';
+   else{let mul=kd<1?.3:kd<2?.75:kd<3?1.25:1.6;mul*=pow<.2?.45:pow<.35?.8:pow<=.85?1.1:.95;xg=cl(xg*mul,.01,.85);res=R()<xg?'goal':(Math.abs(ax)>.88&&R()<.35?'post':'save')}
+   shoot(m,a,xg,{ax:cl(ax,-6,6),pow,hi:pow>.93,res});a.dec=1;c.lastAct='shoot';return}
   if(req==='pass'){const dir=[dx,dy];let best=null;
    for(const q of m.ag[t]){if(q===a)continue;const qx=q.x-a.x,qy=q.y-a.y,d=hyp(qx,qy);if(d<3||d>60)continue;const cos=(qx*dir[0]+qy*dir[1])/d;if(cos<.35)continue;
     let lane=10;for(const o of m.ag[1-t])lane=Math.min(lane,segD(o.x,o.y,a.x,a.y,q.x,q.y));const want=8+pow*38;const sc=cos*5+Math.min(lane,4)*.4-Math.abs(d-want)*.06;if(!best||sc>best.sc)best={q,sc,d}}
